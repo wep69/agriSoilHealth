@@ -1,0 +1,94 @@
+---
+title: "agriSoilHealth 1.0.0 — Cheatsheet (PT-BR)"
+subtitle: "Fluxo completo validado: dados -> diagnóstico"
+lang: pt
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: show
+    embed-resources: true
+    theme: cosmo
+execute:
+  freeze: auto
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriSoilHealth)
+```
+
+## Pergunta
+
+Como o manejo afeta a saúde do solo avaliada por múltiplos indicadores com referência empírica e diagnóstico auditável?
+
+## 1. Leitura e tipagem
+
+```{r}
+p <- system.file("extdata", "soilhealth_demo.csv", package = "agriSoilHealth")
+raw <- utils::read.csv(p, stringsAsFactors = FALSE)
+x <- soilhealth_data(raw)
+dim(x@data)
+```
+
+## 2. Design e harmonização
+
+```{r}
+design <- soilhealth_design(x, treatment = "treatment", block = "block", plot = "plot", time = "time", sample_unit = "plot")
+xh <- soilhealth_harmonize(x)
+```
+
+## 3. Referência e scoring
+
+```{r}
+ref <- soilhealth_reference_group(xh, group = "treatment", reference = "Conventional")
+rules <- list(
+  bulk_density = list(type = "less", low = 1.2, high = 1.7, unit = "Mg m-3"),
+  soc = list(type = "more", low = 10, high = 25, unit = "g kg-1"),
+  aggregate_stability = list(type = "more", low = 30, high = 70, unit = "%"),
+  ph = list(type = "range", outer_low = 4.0, ideal_low = 5.5, ideal_high = 6.5, outer_high = 8.0, unit = "pH"),
+  electrical_conductivity = list(type = "less", low = 0.1, high = 0.5, unit = "dS m-1"),
+  respiration = list(type = "more", low = 30, high = 80, unit = "mg CO2-C kg-1 d-1")
+)
+scores <- soilhealth_score(xh, method = "rules", rules = rules)
+head(scores@scores)
+```
+
+## 4. Funções, índice e diagnóstico
+
+```{r}
+funs <- soilhealth_functions(scores)
+idx <- soilhealth_index(funs)
+dx <- soilhealth_diagnose(funs, index = idx)
+head(dx@diagnosis)
+soilhealth_limiting(funs)
+```
+
+## 5. Relatório
+
+```{r}
+tmp <- tempfile(fileext = ".html")
+soilhealth_report(dx, "html", tmp, overwrite = TRUE)
+file.exists(tmp)
+```
+
+## Diagrama
+
+```{mermaid}
+flowchart LR
+  A[medições] --> B[contexto]
+  B --> C[scoring]
+  C --> D[MDS]
+  D --> E[funções]
+  E --> F[índice]
+  F --> G[diagnóstico]
+```
+
+## Como citar
+
+```{r}
+packageVersion("agriSoilHealth")
+R.version.string
+```
+
+Pacote: `r paste0("agriSoilHealth ", packageVersion("agriSoilHealth"))` em `r R.version.string`.
