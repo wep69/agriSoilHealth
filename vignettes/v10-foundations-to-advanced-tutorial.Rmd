@@ -1,0 +1,346 @@
+---
+title: "From soil-health data to an auditable diagnosis: a complete 1.0.0 tutorial"
+author: "agriSoilHealth development team"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{From soil-health data to an auditable diagnosis: a complete 1.0.0 tutorial}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriSoilHealth)
+```
+
+## Purpose
+
+Version 1.0.0 consolidates the full public workflow developed from 0.1.0 through 0.9.0. This tutorial connects the core layers in one reproducible analysis while preserving the package's central rule: soil health is a profile of measured and interpreted functions before it is an optional integrated number.
+
+All data used here are deterministic synthetic teaching data distributed with the package. They are not experimental evidence and must not be cited as field results.
+
+## 1. Read and type the soil data
+
+```{r read-data}
+p <- system.file("extdata", "soilhealth_demo.csv", package = "agriSoilHealth")
+raw <- utils::read.csv(p, stringsAsFactors = FALSE)
+x <- soilhealth_data(raw)
+```
+
+The data are long-format measurements from four blocks, three management treatments, two times, and six indicators. The dataset intentionally contains compatible mixed units for soil organic carbon and bulk density so that harmonisation is visible rather than hidden.
+
+```{r data-audit}
+dim(x@data)
+with(x@data, table(indicator, unit))
+soilhealth_metadata(x)
+```
+
+## 2. Declare the experimental and repeated-measures structure
+
+The persistent plot, not an indicator row, is the experimental unit. Each plot is measured at two times.
+
+```{r design}
+design <- soilhealth_design(
+  x,
+  treatment = "treatment",
+  block = "block",
+  plot = "plot",
+  time = "time",
+  sample_unit = "plot"
+)
+design@repeated
+```
+
+This declaration protects later inference and bootstrap analysis from treating repeated rows, indicators, or sampling occasions as independent replication.
+
+## 3. Validate and harmonise compatible units
+
+```{r validation}
+soilhealth_validate(x, design, quiet = TRUE)
+xh <- soilhealth_harmonize(x)
+soilhealth_validate(xh, design, quiet = TRUE)
+with(xh@data, table(indicator, unit))
+```
+
+Unit conversion is only a dimensional transformation. It does not make two laboratory methods equivalent.
+
+## 4. Inspect context and define a reference population
+
+```{r context}
+soilhealth_context(xh)
+ref <- soilhealth_reference_group(
+  xh,
+  group = "treatment",
+  reference = "Conventional"
+)
+soilhealth_benchmark(ref, eligible_only = TRUE)
+```
+
+The reference group is a declared comparison population. It is not automatically interpreted as a desirable or optimal condition.
+
+## 5. Score indicators with explicit rules
+
+For a stable tutorial, all six indicators receive explicit teaching rules. These anchors are synthetic analysis settings for this vignette and are not universal agronomic thresholds.
+
+```{r rules}
+rules <- list(
+  bulk_density = list(
+    type = "less", low = 1.2, high = 1.7, unit = "Mg m-3"
+  ),
+  soc = list(
+    type = "more", low = 10, high = 25, unit = "g kg-1"
+  ),
+  aggregate_stability = list(
+    type = "more", low = 30, high = 70, unit = "%"
+  ),
+  ph = list(
+    type = "range", outer_low = 4.0, ideal_low = 5.5,
+    ideal_high = 6.5, outer_high = 8.0, unit = "pH"
+  ),
+  electrical_conductivity = list(
+    type = "less", low = 0.1, high = 0.5, unit = "dS m-1"
+  ),
+  respiration = list(
+    type = "more", low = 30, high = 80,
+    unit = "mg CO2-C kg-1 d-1"
+  )
+)
+
+scores <- soilhealth_score(xh, method = "rules", rules = rules)
+table(scores@scores$score_status)
+range(scores@scores$score, na.rm = TRUE)
+```
+
+The scoring object retains the original measurements and the rule-level provenance. Reference-based percentile scoring remains available separately when its assumptions are scientifically appropriate.
+
+## 6. Examine redundancy and an optional minimum data set
+
+```{r redundancy}
+red <- soilhealth_redundancy(scores, threshold = 0.80)
+red$pairs
+```
+
+A minimum data set is optional. When dimension reduction is justified, several methods can be compared rather than treating a single PCA as an unquestioned truth.
+
+```{r mds}
+mds_cluster <- soilhealth_mds_cluster(scores, corr_threshold = 0.80)
+mds_cluster@selected
+```
+
+For a publication analysis, selection stability should also be evaluated with a declared bootstrap seed and a sufficiently large number of replicates. The small value below is used only to keep the vignette fast.
+
+```{r mds-stability}
+mds_stability <- soilhealth_mds_stability(
+  scores,
+  B = 20,
+  method = "cluster",
+  seed = 290826,
+  corr_threshold = 0.80
+)
+head(mds_stability)
+```
+
+## 7. Calculate soil-function profiles
+
+```{r functions}
+functions <- soilhealth_functions(scores)
+head(functions@scores)
+profile <- soilhealth_function_profile(functions)
+head(profile)
+```
+
+An indicator can inform more than one soil function. The mapping is explicit and does not imply statistical independence among function scores.
+
+```{r multifunction}
+soilhealth_multifunction(functions, threshold = 0.70)
+```
+
+## 8. Create an optional integrated index
+
+The integrated index is calculated as a separate object. It never replaces the score or function profile.
+
+```{r index}
+index <- soilhealth_index(
+  scores,
+  method = "weighted_mean",
+  id_col = "sample_id"
+)
+head(index@index)
+```
+
+Equal weights are transparent but do not establish equal agronomic importance. Data-driven PCA and entropy weights are descriptive alternatives and must be interpreted accordingly.
+
+## 9. Diagnose without inventing universal classes
+
+```{r diagnosis}
+diagnosis <- soilhealth_diagnose(scores, index = index)
+head(diagnosis@diagnosis)
+```
+
+Because no classification thresholds were supplied, the overall condition remains `not_classified_no_thresholds`. This is intentional. `agriSoilHealth` does not ship universal critical/low/moderate/good cutoffs.
+
+```{r limitations}
+head(soilhealth_drivers(scores))
+head(soilhealth_limiting(scores, threshold = 0.50, top_n = 2))
+```
+
+Diagnostic attribution and limiting pressure are descriptive decompositions of the score profile. They are not causal effects of the indicators on soil health.
+
+## 10. Experimental inference remains design aware
+
+The package can analyse individual indicators, function scores, or integrated indices with a design-compatible model. Because this teaching dataset observes persistent plots twice, a simple fixed-effect model at plot level is not appropriate for the repeated observations. The repeated-measures path is used when `nlme` is available.
+
+```{r repeated-model, eval=FALSE}
+fit_repeated <- soilhealth_repeated(
+  index,
+  design = design,
+  response = "soil_health_index",
+  subject = "plot",
+  time = "time",
+  correlation = "AR1"
+)
+soilhealth_anova(fit_repeated)
+```
+
+The optional `emmeans` backend can then be used for model-based marginal means and planned contrasts.
+
+```{r marginal-means, eval=FALSE}
+soilhealth_compare(fit_repeated, specs = "treatment")
+```
+
+## 11. Propagate uncertainty rather than resampling rows
+
+Independent resampling units must be declared explicitly. In this longitudinal example, a publication analysis would resample persistent plots or whole blocks according to the scientific design, never individual indicator rows.
+
+```{r uncertainty, eval=FALSE}
+unc <- soilhealth_uncertainty(
+  index@index,
+  value_col = "soil_health_index",
+  unit_col = "plot",
+  group = "treatment",
+  B = 2000,
+  seed = 290826
+)
+```
+
+MDS stability, reference scenarios, scoring scenarios, weight perturbation, bootstrap confidence intervals, and spatial prediction uncertainty are different quantities and should be reported separately.
+
+## 12. Temporal monitoring
+
+The longitudinal teaching dataset can be used to demonstrate baseline and paired change.
+
+```{r monitoring}
+p_long <- system.file("extdata", "soilhealth_longitudinal_demo.csv", package = "agriSoilHealth")
+long <- utils::read.csv(p_long, stringsAsFactors = FALSE)
+soc_long <- long[long$indicator == "soc", ]
+change <- soilhealth_change(
+  soc_long,
+  value_col = "value",
+  unit_col = "plot",
+  time_col = "time",
+  group = "treatment",
+  time_unit = "year"
+)
+head(change@changes)
+```
+
+The minimum detectable mean change workflow is a property of the paired monitoring design, not a laboratory detection threshold.
+
+## 13. Spatial analysis is a separate dependency-aware branch
+
+The spatial teaching data are already in a projected CRS. The spatial stack is optional so the core package remains lightweight.
+
+```{r spatial, eval=FALSE}
+p_sp <- system.file("extdata", "soilhealth_spatial_demo.csv", package = "agriSoilHealth")
+sp_dat <- utils::read.csv(p_sp, stringsAsFactors = FALSE)
+sp <- soilhealth_spatial(
+  sp_dat,
+  response = "soil_health_index",
+  coordinates = c("x_m", "y_m"),
+  crs = 31985
+)
+vg <- soilhealth_variogram(sp)
+vg_fit <- soilhealth_spatial_model(vg, model = "Sph")
+kr <- soilhealth_krige(vg_fit, cellsize = 20)
+soilhealth_map(kr)
+```
+
+Prediction variance and standard error must accompany the prediction surface. Interpolated cells do not create experimental replication.
+
+## 14. Biological and microbiological integration
+
+The biological layer retains assay-specific semantics rather than averaging incompatible raw measurements.
+
+```{r biology}
+p_bio <- system.file("extdata", "soilhealth_biology_demo.csv", package = "agriSoilHealth")
+bio <- utils::read.csv(p_bio, stringsAsFactors = FALSE)
+resp <- soilhealth_respiration(
+  bio,
+  co2_col = "co2_c_mg",
+  soil_mass_col = "soil_mass_g",
+  duration_col = "duration_h"
+)
+head(resp@estimates)
+```
+
+Fumigation-extraction coefficients are explicit user inputs because no universal coefficient is imposed by the package.
+
+```{r biomass}
+mbc <- soilhealth_microbial_biomass(
+  bio,
+  fumigated_col = "c_fumigated_mgkg",
+  nonfumigated_col = "c_nonfumigated_mgkg",
+  k = 0.45,
+  element = "C"
+)
+head(mbc@estimates)
+```
+
+PLFA marker assignments are user supplied, and microbiome functions accept only processed abundance tables. Raw sequencing bioinformatics remains outside package scope.
+
+## 15. Explain, report, and export the auditable result
+
+```{r explain}
+head(soilhealth_explain(diagnosis))
+head(soilhealth_table(diagnosis, "diagnosis"))
+soilhealth_provenance(diagnosis)
+```
+
+Markdown and self-contained HTML are core report formats. DOCX/PDF are optional rendering targets.
+
+```{r report, eval=FALSE}
+soilhealth_report(diagnosis, format = "markdown", file = "soil-health-report.md")
+soilhealth_report(diagnosis, format = "html", file = "soil-health-report.html")
+soilhealth_dashboard(diagnosis, file = "soil-health-dashboard.html")
+soilhealth_export(diagnosis, "soil-health-export", format = "csv_bundle")
+soilhealth_export(diagnosis, "soil-health-diagnosis.rds", format = "rds")
+```
+
+## 16. Reproducible release information
+
+A publication analysis should archive the final typed objects, scoring rules, reference definitions, model specifications, seeds, `sessionInfo()`, and the SHA-256 checksum of the validated package tarball.
+
+```{r session-info}
+utils::sessionInfo()
+```
+
+## Final workflow
+
+The stable 1.0.0 workflow is therefore:
+
+```text
+sampling and design
+  -> data typing and QC
+  -> unit, depth, and method harmonisation
+  -> context and reference definition
+  -> transparent indicator scoring
+  -> optional redundancy/MDS assessment
+  -> soil-function profiles
+  -> optional integrated synthesis
+  -> design-aware inference and uncertainty
+  -> temporal, spatial, and biological branches as scientifically required
+  -> auditable diagnosis
+  -> reporting, provenance, and export
+```
+
+The order matters. A final index or report cannot repair an incorrect sampling unit, incompatible laboratory methods, an inappropriate reference population, or pseudoreplication introduced earlier in the workflow.

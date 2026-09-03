@@ -1,0 +1,11 @@
+test_that("spatial data require explicit CRS and unique coordinate pairs", {
+  skip_if_not_installed("sf")
+  d <- make_spatial_demo()
+  expect_error(soilhealth_spatial(d, response = "soil_health_index", coordinates = c("x_m", "y_m")), "crs")
+  x <- soilhealth_spatial(d, response = "soil_health_index", coordinates = c("x_m", "y_m"), crs = 31985)
+  expect_s7_class(x, SoilHealthSpatial)
+  expect_equal(x@method, "points")
+  expect_equal(nrow(x@data), 100)
+  bad <- rbind(d, d[1, ])
+  expect_error(soilhealth_spatial(bad, response = "soil_health_index", coordinates = c("x_m", "y_m"), crs = 31985), "one response observation per coordinate pair")
+})

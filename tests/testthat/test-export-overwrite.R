@@ -1,0 +1,11 @@
+test_that("CSV overwrite removes stale bundle files", {
+  s <- data.frame(sample_id = rep("A", 2), indicator = c("soc", "respiration"), score = c(.8, .2))
+  z <- soilhealth_diagnose(s)
+  p <- tempfile("soilhealth-export-")
+  dir.create(p)
+  stale <- file.path(p, "stale.txt")
+  writeLines("old", stale)
+  on.exit(unlink(p, recursive = TRUE), add = TRUE)
+  soilhealth_export(z, p, "csv_bundle", overwrite = TRUE)
+  expect_false(file.exists(stale))
+})

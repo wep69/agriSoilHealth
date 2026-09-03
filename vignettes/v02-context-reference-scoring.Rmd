@@ -1,0 +1,106 @@
+---
+title: "Context, Reference Populations, and Indicator Scoring"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Context, Reference Populations, and Indicator Scoring}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriSoilHealth)
+```
+
+Version 0.2.0 introduced context-aware reference populations and transparent indicator-level scoring. This vignette deliberately stops at that layer; version 0.3.0 adds MDS, soil functions, and optional integrated synthesis in a separate workflow.
+
+## Load and harmonise the simulated example
+
+```{r}
+p <- system.file("extdata", "soilhealth_demo.csv", package = "agriSoilHealth")
+raw <- utils::read.csv(p, stringsAsFactors = FALSE)
+x <- soilhealth_data(raw)
+soilhealth_context(x)
+xh <- soilhealth_harmonize(x)
+```
+
+The demonstration data deliberately contain compatible mixed units for soil organic carbon and bulk density. Reference construction therefore requires explicit harmonisation.
+
+## Local reference population
+
+```{r}
+ref_local <- soilhealth_reference_local(xh)
+soilhealth_benchmark(ref_local, indicator = "soc")
+```
+
+The reference stores the empirical observations as well as context-stratified summaries and minimum sample-size eligibility.
+
+## Reference management group
+
+```{r}
+ref_conv <- soilhealth_reference_group(
+  xh,
+  group = "treatment",
+  reference = "Conventional"
+)
+soilhealth_benchmark(ref_conv, eligible_only = TRUE)
+```
+
+A declared reference group is not automatically interpreted as a desirable condition. It is only the comparison population specified by the analyst.
+
+## Empirical percentiles
+
+```{r}
+pct <- soilhealth_percentile(xh, ref_local)
+head(pct)
+```
+
+Percentiles are calculated within matching indicator and context strata. Units are converted only when a registered compatible conversion is available.
+
+## Reference-based scoring
+
+```{r}
+sr <- soilhealth_score_reference(xh, ref_local)
+head(sr)
+```
+
+Registered `more` indicators use the empirical percentile as the score. Registered `less` indicators use one minus the percentile. Indicators such as pH, whose registry direction is `optimum`, remain unscored because the empirical reference distribution alone cannot define the agronomic optimum.
+
+```{r}
+unique(sr[sr$indicator == "ph", c("direction", "score_status")])
+```
+
+## Explicit scoring rules
+
+```{r}
+rules <- list(
+  soc = list(type = "more", low = 10, high = 25),
+  bulk_density = list(type = "less", low = 1.2, high = 1.7),
+  ph = list(type = "range", outer_low = 4.0, ideal_low = 5.5,
+            ideal_high = 6.5, outer_high = 8.0)
+)
+sc <- soilhealth_score(xh, method = "rules", rules = rules)
+head(sc@scores[, c("indicator", "value", "unit", "score", "score_status")])
+```
+
+Each rule is explicit and therefore reviewable. The package does not infer pH thresholds or other optimum ranges from the demonstration data.
+
+## Scoring helpers
+
+```{r}
+soilhealth_score_more(c(10, 15, 20), 10, 20)
+soilhealth_score_less(c(1.2, 1.4, 1.6), 1.2, 1.6)
+soilhealth_score_optimum(c(5, 6, 7), optimum = 6, tolerance = 1)
+soilhealth_score_range(c(4, 5.5, 6.2, 8), 4, 5.5, 6.5, 8)
+soilhealth_score_fuzzy(c(0, 1, 2, 3, 4), 0, 1, 3, 4)
+```
+
+## Provenance
+
+```{r}
+soilhealth_metadata(ref_conv)
+soilhealth_metadata(sc)
+```
+
+The reference type, context strata, minimum reference size, scoring method, and package provenance remain attached to the resulting objects.
+

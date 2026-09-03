@@ -1,0 +1,12 @@
+test_that("kriging returns prediction and uncertainty on a regular grid", {
+  skip_if_not_installed("sf")
+  skip_if_not_installed("gstat")
+  m <- make_fitted_spatial_object()
+  g <- soilhealth_spatial_grid(m, cellsize = 20)
+  expect_true(inherits(g, "sf"))
+  expect_true(nrow(g) > 25)
+  k <- soilhealth_krige(m, newdata = g)
+  expect_equal(k@method, "krige")
+  expect_true(all(c("prediction", "prediction_variance", "prediction_se") %in% names(k@predictions)))
+  expect_true(all(k@predictions$prediction_variance >= 0, na.rm = TRUE))
+})

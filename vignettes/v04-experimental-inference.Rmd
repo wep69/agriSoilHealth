@@ -1,0 +1,246 @@
+---
+title: "Experimental Inference for Soil Health Outcomes"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Experimental Inference for Soil Health Outcomes}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriSoilHealth)
+```
+
+Version 0.4.0 adds inferential models after the package has established data semantics, reference construction, scoring, minimum-data-set selection, soil functions, and optional integrated synthesis. The inferential layer is deliberately separate because an index-construction decision and an experimental-design decision answer different scientific questions.
+
+## Longitudinal teaching data
+
+The package includes a deterministic synthetic dataset specifically for this vignette. It represents six blocks, three management treatments, eighteen persistent plots, four annual measurements, and six indicators.
+
+```{r}
+p <- system.file("extdata", "soilhealth_longitudinal_demo.csv", package = "agriSoilHealth")
+raw <- utils::read.csv(p, stringsAsFactors = FALSE)
+str(raw[c("sample_id", "plot", "block", "treatment", "time", "indicator", "value", "unit")])
+```
+
+These data are teaching data. They are not experimental evidence and should not be cited as measured treatment responses.
+
+## Declare the experimental design
+
+```{r}
+x <- soilhealth_data(raw)
+design <- soilhealth_design(
+  x,
+  treatment = "treatment",
+  block = "block",
+  plot = "plot",
+  time = "time",
+  sample_unit = "plot"
+)
+design@repeated
+```
+
+The persistent plot is the experimental unit and is measured repeatedly through time. The 72 sample occasions are therefore not 72 independent plot replicates.
+
+## Cross-sectional fixed-effect model
+
+A single year can be analysed as a randomized-block comparison when the scientific question is explicitly cross-sectional.
+
+```{r}
+soc_2027 <- raw[raw$indicator == "soc" & raw$time == 2027, ]
+fit_2027 <- soilhealth_model(
+  soc_2027,
+  indicator = "soc",
+  fixed = ~ treatment + block,
+  sample_unit = "plot"
+)
+fit_2027@anova
+```
+
+The block term is fixed in this example. This is a modelling choice, not a universal rule. If blocks represent a sampled population of environments and the scientific target requires random-block generalisation, a mixed model can be more appropriate.
+
+```{r}
+soilhealth_anova(fit_2027, type = "marginal")
+```
+
+Sequential and marginal tests answer different questions in unbalanced or interaction-rich models. The package exposes both rather than silently switching among sums-of-squares conventions.
+
+## Diagnostics without automatic pass/fail labels
+
+```{r}
+diag <- soilhealth_model_diagnostics(fit_2027)
+diag$metrics
+tail(diag$observations)
+```
+
+The package reports residual and influence information but does not convert one diagnostic threshold or normality p-value into an automatic decision. Interpretation must consider design, response scale, residual patterns, and scientific consequences.
+
+## Estimated marginal means and planned contrasts
+
+```{r}
+if (requireNamespace("emmeans", quietly = TRUE)) {
+  cmp <- soilhealth_compare(fit_2027, specs = "treatment")
+  cmp$emmeans
+  cmp$contrasts
+}
+```
+
+Pairwise comparison is not the only relevant treatment question. A pre-specified contrast can encode a more direct hypothesis.
+
+```{r}
+if (requireNamespace("emmeans", quietly = TRUE)) {
+  soilhealth_contrast(
+    fit_2027,
+    specs = "treatment",
+    method = list(
+      managed_vs_conventional = c(-1, 0.5, 0.5)
+    )
+  )
+}
+```
+
+Standardized effects retain the residual scale used in standardization.
+
+```{r}
+if (requireNamespace("emmeans", quietly = TRUE)) {
+  eff <- soilhealth_effect(fit_2027, specs = "treatment")
+  eff
+}
+```
+
+Statistical significance and agronomic relevance remain separate interpretations.
+
+## Mixed block model
+
+When the inferential target treats blocks as a random sample from a broader population, the random structure can be represented explicitly.
+
+```{r}
+if (requireNamespace("nlme", quietly = TRUE)) {
+  mixed_2027 <- soilhealth_mixed(
+    soc_2027,
+    indicator = "soc",
+    fixed = ~ treatment,
+    random = ~ 1 | block,
+    sample_unit = "plot"
+  )
+  soilhealth_anova(mixed_2027)
+}
+```
+
+The package does not decide whether block should be fixed or random solely from a test statistic. That decision follows the design and the population to which inference is intended to generalise.
+
+## Repeated measures
+
+The full SOC series contains four observations from each persistent plot. `soilhealth_model()` intentionally rejects this structure because a simple linear model would treat repeated plot measurements as independent.
+
+```{r error=TRUE}
+soilhealth_model(
+  raw[raw$indicator == "soc", ],
+  indicator = "soc",
+  fixed = ~ treatment * time + block,
+  sample_unit = "plot"
+)
+```
+
+The repeated-measures workflow declares subject, time, and residual correlation explicitly.
+
+```{r}
+if (requireNamespace("nlme", quietly = TRUE)) {
+  repeated_ar1 <- soilhealth_repeated(
+    raw,
+    design = design,
+    indicator = "soc",
+    subject = "plot",
+    time = "time",
+    correlation = "ar1"
+  )
+  soilhealth_anova(repeated_ar1, type = "marginal")
+}
+```
+
+AR(1) is not automatically better than compound symmetry. The selected covariance structure should be justified from measurement spacing, biological expectations, diagnostics, and model comparison rather than from one p-value.
+
+```{r}
+if (requireNamespace("nlme", quietly = TRUE)) {
+  repeated_cs <- soilhealth_repeated(
+    raw,
+    design = design,
+    indicator = "soc",
+    subject = "plot",
+    time = "time",
+    correlation = "compound_symmetry"
+  )
+  c(AR1 = stats::AIC(repeated_ar1@fit), CS = stats::AIC(repeated_cs@fit))
+}
+```
+
+Information criteria can support covariance-structure comparison, but the scientific plausibility of the structure remains part of the decision.
+
+## Split-plot experiments
+
+Version 0.4.0 includes an explicit split-plot wrapper because assigning whole-plot and subplot treatments creates two experimental error strata.
+
+```{r}
+if (requireNamespace("nlme", quietly = TRUE)) {
+  sp <- expand.grid(
+    block = paste0("B", 1:5),
+    whole_plot = 1:2,
+    subplot = 1:3,
+    KEEP.OUT.ATTRS = FALSE,
+    stringsAsFactors = FALSE
+  )
+  sp$whole_trt <- ifelse(sp$whole_plot == 1, "Conventional", "Cover")
+  sp$sub_trt <- paste0("N", sp$subplot)
+  sp$indicator <- "soc"
+  sp$unit <- "g kg-1"
+  sp$value <- 11 + as.numeric(factor(sp$whole_trt)) +
+    0.25 * as.numeric(factor(sp$sub_trt)) +
+    as.numeric(factor(sp$block)) * 0.05 +
+    0.03 * sin(seq_len(nrow(sp)) * 1.7)
+
+  split_fit <- soilhealth_splitplot(
+    sp,
+    indicator = "soc",
+    block = "block",
+    whole_plot = "whole_plot",
+    whole_treatment = "whole_trt",
+    subplot = "subplot",
+    subplot_treatment = "sub_trt"
+  )
+  soilhealth_anova(split_fit)
+}
+```
+
+The function first verifies that each whole plot receives one whole-plot treatment. It then fits the nested whole-plot random structure rather than analysing all subplots as independent treatment replicates.
+
+## Classical multivariate treatment response
+
+Multiple indicators can be tested jointly when they are observed on the same independent units and a classical fixed-effect MANOVA is appropriate.
+
+```{r}
+mv_2027 <- raw[raw$time == 2027 & raw$indicator %in% c("soc", "ph"), ]
+mv_fit <- soilhealth_multivariate(
+  mv_2027,
+  indicators = c("soc", "ph"),
+  id_col = "plot",
+  fixed = ~ treatment + block
+)
+soilhealth_anova(mv_fit, test = "Pillai")
+```
+
+MANOVA does not remove the need for indicator-level interpretation. It also does not model repeated measurements, nested plots, or spatial dependence. Those structures require the corresponding univariate or later multivariate hierarchical workflows.
+
+## Where inference belongs in the full soil-health workflow
+
+A typical research workflow now has two linked but distinguishable layers:
+
+```text
+measurements -> context -> scoring -> MDS -> soil functions -> optional index
+                                                          |
+                                                          v
+                                              experimental inference
+```
+
+Treatment inference can be applied to a scientifically defensible individual indicator, a scored indicator, a soil-function score, or an integrated index. The choice of response should follow the scientific question. A convenient global index should not replace a more interpretable function or indicator when the latter is the actual experimental endpoint.
+

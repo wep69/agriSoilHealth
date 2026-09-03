@@ -1,0 +1,43 @@
+Package: agriSoilHealth
+Type: Package
+Title: Design-Aware Soil Health Diagnosis, Monitoring and Reporting
+Version: 1.0.0
+Authors@R: c(
+    person(given = "Walter", family = "Esfrain Pereira", role = c("aut", "cre", "cph"),
+           email = "wep@cca.ufpb.br", comment = c(ORCID = "0000-0003-1085-0191")),
+    person(given = "Magali Haidee", family = "Pereira Martinez", role = "aut",
+           comment = c(ORCID = "0009-0009-5419-959X"))
+    )
+Description: Provides a design-aware workflow for soil-health data semantics,
+    unit and depth harmonisation, context-aware references, transparent indicator
+    scoring, minimum-data-set selection, soil-function profiles, optional
+    integrated indices, experimental inference, uncertainty and sensitivity,
+    temporal monitoring, spatial analysis, biological and microbiological
+    integration, and auditable diagnosis and reporting. Version 1.0.0 consolidates
+    the public API developed across versions 0.1.0--0.9.0, freezes deterministic
+    teaching datasets and release checks, and adds end-to-end validation and
+    reproducibility infrastructure. Integrated indices and categorical diagnostic
+    thresholds remain explicit analyst choices rather than package defaults.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Language: en-US
+Depends: R (>= 4.3.0)
+Imports:
+    S7 (>= 0.2.2),
+    graphics,
+    stats,
+    utils
+Suggests:
+    emmeans (>= 2.0.4),
+    knitr,
+    nlme (>= 3.1-170),
+    sf (>= 1.1-2),
+    terra (>= 1.9-46),
+    gstat (>= 2.1-6),
+    spdep (>= 1.4-2),
+    rmarkdown,
+    testthat (>= 3.0.0)
+URL: https://github.com/wep69/agriSoilHealth, https://wep69.github.io/agriSoilHealth/
+BugReports: https://github.com/wep69/agriSoilHealth/issues
+VignetteBuilder: knitr
+Config/testthat/edition: 3

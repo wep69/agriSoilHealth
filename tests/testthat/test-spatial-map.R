@@ -1,0 +1,12 @@
+test_that("spatial maps pair estimate with uncertainty rasters", {
+  skip_if_not_installed("sf")
+  skip_if_not_installed("gstat")
+  skip_if_not_installed("terra")
+  m <- make_fitted_spatial_object()
+  k <- soilhealth_krige(m, cellsize = 20)
+  z <- soilhealth_map(k)
+  expect_equal(z@method, "map")
+  expect_true(all(c("estimate", "variance", "standard_error") %in% names(z@predictions)))
+  expect_true(all(vapply(z@predictions, inherits, logical(1), what = "SpatRaster")))
+  expect_true(isTRUE(z@metadata$map_uncertainty_required))
+})

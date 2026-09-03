@@ -1,0 +1,192 @@
+---
+title: "Spatial Soil Health: Dependence, Variograms, Kriging, and Uncertainty"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Spatial Soil Health: Dependence, Variograms, Kriging, and Uncertainty}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriSoilHealth)
+has_sf <- requireNamespace("sf", quietly = TRUE)
+has_gstat <- requireNamespace("gstat", quietly = TRUE)
+has_spdep <- requireNamespace("spdep", quietly = TRUE)
+has_terra <- requireNamespace("terra", quietly = TRUE)
+```
+
+## Scope
+
+Version 0.7.0 adds a spatial layer without making spatial system libraries mandatory for the package core. The spatial workflow is intended for georeferenced soil-health indicators, soil-function scores, or integrated indices when the sampling support and coordinate reference system are scientifically defensible.
+
+The central sequence is:
+
+1. declare coordinates and CRS;
+2. preserve one response observation per location;
+3. diagnose global or local spatial association;
+4. estimate the empirical variogram;
+5. fit and inspect a variogram model;
+6. validate the geostatistical prediction model;
+7. krige to an explicit prediction grid;
+8. report uncertainty together with the prediction surface.
+
+Kriging does not create experimental replication. A smooth map is not evidence of a treatment effect.
+
+## Simulated teaching data
+
+The included spatial dataset is deterministic and explicitly simulated. It contains 100 sampling locations on a regular 20 m grid in a projected SIRGAS 2000 / UTM zone 25S coordinate system (EPSG:31985).
+
+```{r data}
+p <- system.file("extdata", "soilhealth_spatial_demo.csv",
+                 package = "agriSoilHealth")
+d <- utils::read.csv(p, stringsAsFactors = FALSE)
+head(d)
+```
+
+The file provides a simulated integrated soil-health index and two simulated component scores. It is for software teaching and regression testing only.
+
+## CRS-aware point data
+
+```{r spatial-object, eval=has_sf}
+s <- soilhealth_spatial(
+  d,
+  response = "soil_health_index",
+  coordinates = c("x_m", "y_m"),
+  crs = 31985
+)
+s@metadata
+```
+
+The package requires an explicit CRS. Longitude and latitude can be stored, but distance-based functions reject geographic coordinates until they are transformed to a projected CRS with meaningful linear units.
+
+```{r geographic-example, eval=has_sf}
+geo <- data.frame(
+  longitude = c(-35.70, -35.69, -35.68, -35.67),
+  latitude = c(-6.97, -6.96, -6.97, -6.96),
+  value = c(0.42, 0.51, 0.49, 0.61)
+)
+g <- soilhealth_spatial(
+  geo, response = "value",
+  coordinates = c("longitude", "latitude"),
+  crs = 4326, target_crs = 31985
+)
+g@crs
+```
+
+## Global spatial autocorrelation
+
+Global Moran's I is a diagnostic for dependence under a declared neighbour graph. It is not a causal test.
+
+```{r moran, eval=has_sf && has_spdep}
+moran <- soilhealth_spatial_autocorrelation(s, method = "knn", k = 4)
+moran@diagnostics
+```
+
+The neighbour definition is part of the result provenance because different spatial weights can answer different questions.
+
+## Empirical variogram
+
+```{r variogram, eval=has_sf && has_gstat}
+vg <- soilhealth_variogram(s)
+head(vg@variogram)
+```
+
+Variogram bins should be interpreted in relation to the sampling geometry. A fitted range that exceeds the spatial extent or a singular fit should not be accepted merely because software returned coefficients.
+
+Where directional structure is scientifically plausible, inspect it explicitly rather than allowing an isotropic model to hide it.
+
+```{r directional-variogram, eval=has_sf && has_gstat}
+vg_dir <- soilhealth_variogram(s, alpha = c(0, 45, 90, 135), tol_hor = 22.5)
+unique(vg_dir@variogram$dir.hor)
+```
+
+A multi-direction object is a diagnostic. `soilhealth_spatial_model()` requires the analyst to return to an omnidirectional variogram or select one defensible direction instead of silently averaging directions.
+
+## Variogram model
+
+```{r model, eval=has_sf && has_gstat}
+vm <- soilhealth_spatial_model(vg, model = "Exp")
+vm@model
+vm@diagnostics
+```
+
+The current API supports spherical, exponential, Gaussian, and Matern starting families through `gstat`. Model choice should consider empirical shape, scientific scale, validation, and stability rather than a single fit statistic.
+
+## Prediction grid and kriging
+
+```{r kriging, eval=has_sf && has_gstat}
+grid <- soilhealth_spatial_grid(vm, cellsize = 20)
+kr <- soilhealth_krige(vm, newdata = grid)
+head(kr@predictions[c("prediction", "prediction_variance", "prediction_se")])
+```
+
+The prediction variance is retained at every grid point. It should be inspected with the estimate rather than hidden from the final product.
+
+## Cross-validation
+
+```{r cv, eval=has_sf && has_gstat}
+cv_loo <- soilhealth_spatial_cv(vm)
+cv_loo@diagnostics
+cv_loo@metadata$folding
+```
+
+Leave-one-out validation is explicitly labelled as not spatially blocked. Where spatial transfer performance is important, users should supply folds that reflect the intended spatial separation. The diagnostic table includes prediction error, prediction R-squared, standardized-residual summaries, and empirical 95% interval coverage where kriging variances are available.
+
+```{r blocked-cv, eval=has_sf && has_gstat}
+# Five deterministic example folds. In research applications these should be
+# defined from the spatial validation design, not from row order.
+folds <- rep(1:5, length.out = nrow(vm@data))
+cv_fold <- soilhealth_spatial_cv(vm, folds = folds)
+cv_fold@metadata$folding
+```
+
+## Local spatial association
+
+```{r hotspots, eval=has_sf && has_spdep}
+hot <- soilhealth_hotspots(s, k = 4, alpha = 0.05, p_adjust = "BH")
+table(hot@predictions$cluster)
+```
+
+The high-high and low-low labels identify local association patterns after multiplicity adjustment. They are not evidence that management caused a local cluster.
+
+## Estimate and uncertainty maps
+
+```{r maps, eval=has_sf && has_gstat && has_terra}
+map_obj <- soilhealth_map(kr)
+names(map_obj@predictions)
+terra::global(map_obj@predictions$estimate, "mean", na.rm = TRUE)
+terra::global(map_obj@predictions$standard_error, "mean", na.rm = TRUE)
+```
+
+The mapping function returns three raster layers together: estimate, variance, and standard error. This pairing is intentional and is part of the scientific contract of the 0.7.0 spatial module.
+
+## Working with component scores
+
+Spatial analysis does not require an integrated index. The same support can be analysed for a component score.
+
+```{r component, eval=has_sf}
+soc_space <- soilhealth_spatial(
+  d, response = "soc_score",
+  coordinates = c("x_m", "y_m"), crs = 31985
+)
+soc_space@response
+```
+
+This is generally preferable when the scientific question concerns a specific soil function or indicator rather than an aggregate health score.
+
+## Interpretation checklist
+
+Before publishing a spatial soil-health map, verify that:
+
+- the CRS and units are explicit;
+- coordinates correspond to the actual sampling support;
+- duplicate coordinates have not been silently averaged;
+- anisotropy or directional structure has been considered when scientifically plausible;
+- the empirical variogram has adequate lag support;
+- the fitted model is not accepted solely from software convergence;
+- validation reflects the intended prediction task;
+- estimate and uncertainty maps are reported together;
+- interpolation is not presented as additional experimental replication;
+- treatment inference is performed with an experimental model appropriate to the design.
+

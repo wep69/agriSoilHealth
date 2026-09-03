@@ -1,0 +1,195 @@
+---
+title: "Data Design, Units, Provenance and Quality Control"
+author: "W_Pacotes Project"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Data Design, Units, Provenance and Quality Control}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriSoilHealth)
+```
+
+## 1. Canonical long format
+
+The minimum valid record has four fields:
+
+```{r dictionary}
+dict <- soilhealth_dictionary()
+dict[dict$required, ]
+```
+
+One row represents one measured indicator for one sample identity. Additional columns describe experimental units, repeated times, sampling depth, analytical methods, and context.
+
+A small user dataset can therefore be created directly:
+
+```{r small-data}
+small <- data.frame(
+  sample_id = c("P1-Y1", "P1-Y1", "P2-Y1", "P2-Y1"),
+  indicator = c("soc", "ph", "soc", "ph"),
+  value = c(1.8, 5.6, 21, 6.0),
+  unit = c("%", "pH", "g kg-1", "pH"),
+  depth_top = 0,
+  depth_bottom = 10,
+  plot = c("P1", "P1", "P2", "P2"),
+  treatment = c("A", "A", "B", "B"),
+  stringsAsFactors = FALSE
+)
+
+x <- soilhealth_data(small)
+x@data
+```
+
+## 2. Experimental unit versus measurement row
+
+The two indicators measured on `P1` do not create two replicates. If the treatment was applied to the plot, the plot is the experimental unit.
+
+```{r design-small}
+d <- soilhealth_design(
+  x,
+  treatment = "treatment",
+  plot = "plot",
+  sample_unit = "plot",
+  repeated = FALSE
+)
+d@metadata
+```
+
+For repeated monitoring, a persistent plot or other persistent subject should normally be the sample unit used to recognize within-unit dependence.
+
+```{r repeated-design}
+path <- system.file("extdata", "soilhealth_demo.csv", package = "agriSoilHealth")
+demo <- soilhealth_data(read.csv(path, stringsAsFactors = FALSE))
+demo_design <- soilhealth_design(
+  demo,
+  treatment = "treatment",
+  block = "block",
+  plot = "plot",
+  time = "time",
+  sample_unit = "plot"
+)
+demo_design@repeated
+```
+
+## 3. Unit dimensions
+
+`soilhealth_units()` is a conversion registry rather than a biological interpretation table.
+
+```{r units}
+head(soilhealth_units(), 12)
+```
+
+A conversion is accepted only if source and target share a physical dimension.
+
+```{r safe-conversion}
+soilhealth_convert(1.25, "g/cm3", "Mg m-3")
+soilhealth_convert(15, "g/kg", "%", dimension = "mass_fraction")
+soilhealth_convert(10, "cmolc/kg", "mmolc kg-1")
+```
+
+An incompatible request fails instead of guessing:
+
+```{r unsafe-conversion}
+try(soilhealth_convert(2, "MPa", "g kg-1"))
+```
+
+This behavior is particularly important for soil health data because identical indicator labels can coexist with different laboratory protocols, and unit conversion alone cannot resolve protocol differences.
+
+## 4. Harmonisation retains an audit trail
+
+```{r harmonisation-audit}
+demo_h <- soilhealth_harmonize(demo)
+meta <- soilhealth_metadata(demo_h)
+length(meta$last_harmonisation$events)
+head(meta$last_harmonisation$events, 3)
+```
+
+The data retain the converted values and target units while metadata record the last harmonisation operation.
+
+## 5. Analytical method provenance
+
+If method labels are absent, they can be added explicitly:
+
+```{r method}
+method_example <- data.frame(
+  sample_id = "S1",
+  indicator = "ph",
+  value = 5.8,
+  unit = "pH",
+  stringsAsFactors = FALSE
+)
+method_example <- soilhealth_method(
+  method_example,
+  indicator = "ph",
+  method = "1:2.5 soil:water",
+  laboratory = "Example laboratory"
+)
+method_example
+```
+
+Existing method labels are not replaced unless `overwrite = TRUE` is explicitly requested.
+
+## 6. Conservative quality control
+
+The built-in QC layer checks structural or physical impossibilities for a small set of measurements. It does not label an agronomic condition as good or bad.
+
+```{r qc}
+bad <- data.frame(
+  sample_id = c("A", "B", "C"),
+  indicator = c("ph", "aggregate_stability", "bulk_density"),
+  value = c(15, 120, -1),
+  unit = c("pH", "%", "Mg m-3"),
+  depth_top = c(0, 0, 10),
+  depth_bottom = c(10, 10, 5),
+  stringsAsFactors = FALSE
+)
+soilhealth_qc(bad)
+```
+
+User-defined QC limits can be supplied when they are scientifically justified for a particular project. They are returned as user rules rather than package health thresholds.
+
+```{r user-qc}
+soilhealth_qc(
+  data.frame(sample_id = "A", indicator = "soc", value = 250, unit = "g kg-1"),
+  rules = list(soc = c(0, 200))
+)
+```
+
+## 7. Registering a project-specific indicator
+
+A project may use an indicator not shipped in the default registry.
+
+```{r custom-indicator}
+custom <- soilhealth_indicator(
+  name = "custom_lab_marker",
+  domain = "biological",
+  functions = "biological_activity",
+  unit = "marker unit",
+  unit_dimension = "project_specific_marker",
+  direction = "more",
+  context = c("method", "temperature"),
+  description = "Project-specific laboratory marker."
+)
+soilhealth_register(custom)
+soilhealth_indicators()[soilhealth_indicators()$name == "custom_lab_marker", ]
+```
+
+The registration is session-local through 0.5.0. This avoids writing hidden package settings into a user's project.
+
+## 8. Planning without over-interpreting
+
+```{r planning}
+p <- soilhealth_plan(demo_h, demo_design)
+p@warnings
+p@recommendations
+```
+
+The recommendations explicitly stop before scoring, treatment-effect inference, and spatial or temporal modelling. That boundary is a feature of the foundation release, not an incomplete scientific interpretation presented as final.
+
+
+## Depth and compositing semantics
+
+Depth is represented by `depth_top`, `depth_bottom`, and `depth_unit`. The package does not assume centimetres when the unit is absent. Optional `composite_id` and `subsample_id` preserve sampling hierarchy and should never be treated automatically as independent replicates.

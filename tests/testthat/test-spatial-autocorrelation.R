@@ -1,0 +1,10 @@
+test_that("global spatial autocorrelation returns Moran diagnostics", {
+  skip_if_not_installed("sf")
+  skip_if_not_installed("spdep")
+  x <- make_spatial_object()
+  a <- soilhealth_spatial_autocorrelation(x, k = 4)
+  expect_s7_class(a, SoilHealthSpatial)
+  expect_equal(a@method, "autocorrelation")
+  expect_true(all(c("moran_i", "p_value") %in% a@diagnostics$metric))
+  expect_true(is.finite(a@diagnostics$value[a@diagnostics$metric == "moran_i"]))
+})

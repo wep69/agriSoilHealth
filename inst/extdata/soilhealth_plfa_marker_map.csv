@@ -1,0 +1,9 @@
+marker,group,simulated
+plfa_01,bacteria,TRUE
+plfa_02,bacteria,TRUE
+plfa_03,bacteria,TRUE
+plfa_04,fungi,TRUE
+plfa_05,fungi,TRUE
+plfa_06,actinomycetes,TRUE
+plfa_07,amf,TRUE
+plfa_08,other,TRUE

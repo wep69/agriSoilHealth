@@ -1,0 +1,69 @@
+url: https://wep69.github.io/agriSoilHealth/
+template:
+  bootstrap: 5
+  bootswatch: flatly
+
+navbar:
+  structure:
+    left:  [intro, reference, articles, tutorials, news]
+    right: [search, github]
+  components:
+    tutorials:
+      text: Cheatsheets
+      href: articles/cheatsheets.html
+
+articles:
+- title: Get started
+  contents:
+  - v00-overview
+  - v10-foundations-to-advanced-tutorial
+- title: Core workflow
+  contents:
+  - v01-data-design-and-qc
+  - v02-context-reference-scoring
+  - v03-mds-functions-indices
+  - v04-experimental-inference
+- title: Advanced
+  contents:
+  - v05-uncertainty-sensitivity
+  - v06-temporal-monitoring
+  - v07-spatial-soil-health
+  - v08-biological-microbiological-soil-health
+  - v09-integrated-diagnosis-reporting
+
+reference:
+- title: Data and design
+  contents:
+  - soilhealth_data
+  - soilhealth_design
+  - soilhealth_units
+  - soilhealth_plan
+- title: Context and scoring
+  contents:
+  - soilhealth_context
+  - soilhealth_reference
+  - soilhealth_scoring
+- title: MDS and functions
+  contents:
+  - soilhealth_mds
+  - soilhealth_functions
+  - soilhealth_index
+- title: Inference
+  contents:
+  - soilhealth_inference
+- title: Uncertainty
+  contents:
+  - soilhealth_uncertainty
+- title: Monitoring
+  contents:
+  - soilhealth_monitoring
+- title: Spatial
+  contents:
+  - soilhealth_spatial
+- title: Biology
+  contents:
+  - soilhealth_biology
+- title: Diagnosis and reporting
+  contents:
+  - soilhealth_diagnosis
+  - soilhealth_reporting

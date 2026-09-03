@@ -1,0 +1,433 @@
+sample_id,composite_id,subsample_id,indicator,value,unit,depth_top,depth_bottom,depth_unit,site,field,plot,block,treatment,replicate,time,soil_class,texture,crop,system,method,laboratory,censored
+B1-CONV-2024,B1-CONV-2024,,bulk_density,1.46480,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2024,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B1-CONV-2024,B1-CONV-2024,,soc,12.65269,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2024,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B1-CONV-2024,B1-CONV-2024,,aggregate_stability,42.48038,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2024,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B1-CONV-2024,B1-CONV-2024,,ph,5.43958,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2024,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B1-CONV-2024,B1-CONV-2024,,poxc,307.59035,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2024,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B1-CONV-2024,B1-CONV-2024,,respiration,37.37807,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2024,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B1-CONV-2025,B1-CONV-2025,,bulk_density,1.46514,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B1-CONV-2025,B1-CONV-2025,,soc,12.69943,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B1-CONV-2025,B1-CONV-2025,,aggregate_stability,42.61387,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B1-CONV-2025,B1-CONV-2025,,ph,5.44858,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B1-CONV-2025,B1-CONV-2025,,poxc,310.09151,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B1-CONV-2025,B1-CONV-2025,,respiration,37.77830,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,bulk_density,1.46784,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,soc,12.86456,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,aggregate_stability,42.98411,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,ph,5.46114,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,poxc,314.36836,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,respiration,38.53367,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B1-CONV-2027,B1-CONV-2027,,bulk_density,1.46632,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2027,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B1-CONV-2027,B1-CONV-2027,,soc,12.81839,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2027,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B1-CONV-2027,B1-CONV-2027,,aggregate_stability,42.93177,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2027,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B1-CONV-2027,B1-CONV-2027,,ph,5.46735,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2027,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B1-CONV-2027,B1-CONV-2027,,poxc,315.47578,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2027,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B1-CONV-2027,B1-CONV-2027,,respiration,38.65516,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-CONV,B1,Conventional,1,2027,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B1-COV-2024,B1-COV-2024,,bulk_density,1.42134,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B1-COV-2024,B1-COV-2024,,soc,13.82942,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B1-COV-2024,B1-COV-2024,,aggregate_stability,47.63384,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B1-COV-2024,B1-COV-2024,,ph,5.54188,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B1-COV-2024,B1-COV-2024,,poxc,363.74132,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B1-COV-2024,B1-COV-2024,,respiration,45.60826,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B1-COV-2025,B1-COV-2025,,bulk_density,1.40820,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B1-COV-2025,B1-COV-2025,,soc,14.02226,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B1-COV-2025,B1-COV-2025,,aggregate_stability,48.41951,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B1-COV-2025,B1-COV-2025,,ph,5.55217,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B1-COV-2025,B1-COV-2025,,poxc,379.38384,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B1-COV-2025,B1-COV-2025,,respiration,47.33677,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B1-COV-2026,B1-COV-2026,,bulk_density,1.40107,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B1-COV-2026,B1-COV-2026,,soc,14.51619,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B1-COV-2026,B1-COV-2026,,aggregate_stability,49.80737,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B1-COV-2026,B1-COV-2026,,ph,5.57149,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B1-COV-2026,B1-COV-2026,,poxc,399.54279,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B1-COV-2026,B1-COV-2026,,respiration,49.96856,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B1-COV-2027,B1-COV-2027,,bulk_density,1.38883,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B1-COV-2027,B1-COV-2027,,soc,14.75378,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B1-COV-2027,B1-COV-2027,,aggregate_stability,50.68257,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B1-COV-2027,B1-COV-2027,,ph,5.58311,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B1-COV-2027,B1-COV-2027,,poxc,415.85674,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B1-COV-2027,B1-COV-2027,,respiration,51.83135,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-COV,B1,CoverCrop,1,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B1-ORG-2024,B1-ORG-2024,,bulk_density,1.39018,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2024,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B1-ORG-2024,B1-ORG-2024,,soc,14.67167,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2024,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B1-ORG-2024,B1-ORG-2024,,aggregate_stability,50.51834,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2024,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B1-ORG-2024,B1-ORG-2024,,ph,5.62015,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2024,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B1-ORG-2024,B1-ORG-2024,,poxc,397.87509,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2024,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B1-ORG-2024,B1-ORG-2024,,respiration,50.43502,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2024,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B1-ORG-2025,B1-ORG-2025,,bulk_density,1.37588,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2025,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B1-ORG-2025,B1-ORG-2025,,soc,15.15672,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2025,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B1-ORG-2025,B1-ORG-2025,,aggregate_stability,51.93844,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2025,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B1-ORG-2025,B1-ORG-2025,,ph,5.63970,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2025,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B1-ORG-2025,B1-ORG-2025,,poxc,422.65077,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2025,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B1-ORG-2025,B1-ORG-2025,,respiration,53.39015,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2025,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B1-ORG-2026,B1-ORG-2026,,bulk_density,1.36106,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2026,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B1-ORG-2026,B1-ORG-2026,,soc,15.61575,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2026,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B1-ORG-2026,B1-ORG-2026,,aggregate_stability,53.30649,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2026,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B1-ORG-2026,B1-ORG-2026,,ph,5.65847,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2026,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B1-ORG-2026,B1-ORG-2026,,poxc,447.03618,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2026,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B1-ORG-2026,B1-ORG-2026,,respiration,56.26724,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2026,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B1-ORG-2027,B1-ORG-2027,,bulk_density,1.34890,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2027,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B1-ORG-2027,B1-ORG-2027,,soc,16.20744,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2027,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B1-ORG-2027,B1-ORG-2027,,aggregate_stability,54.93988,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2027,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B1-ORG-2027,B1-ORG-2027,,ph,5.68122,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2027,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B1-ORG-2027,B1-ORG-2027,,poxc,473.41157,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2027,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B1-ORG-2027,B1-ORG-2027,,respiration,59.54231,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B1-ORG,B1,Organic,1,2027,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B2-CONV-2024,B2-CONV-2024,,bulk_density,1.46574,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2024,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B2-CONV-2024,B2-CONV-2024,,soc,12.74195,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2024,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B2-CONV-2024,B2-CONV-2024,,aggregate_stability,42.57390,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2024,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B2-CONV-2024,B2-CONV-2024,,ph,5.44226,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2024,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B2-CONV-2024,B2-CONV-2024,,poxc,307.56925,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2024,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B2-CONV-2024,B2-CONV-2024,,respiration,37.44185,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2024,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,bulk_density,1.46964,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,soc,12.96693,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,aggregate_stability,43.06386,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,ph,5.45661,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,poxc,312.74399,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,respiration,38.37680,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,bulk_density,1.46835,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,soc,12.93269,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,aggregate_stability,43.03538,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,ph,5.46318,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,poxc,314.03037,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,respiration,38.53407,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B2-CONV-2027,B2-CONV-2027,,bulk_density,1.47073,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2027,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B2-CONV-2027,B2-CONV-2027,,soc,13.08167,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2027,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B2-CONV-2027,B2-CONV-2027,,aggregate_stability,43.37334,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2027,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B2-CONV-2027,B2-CONV-2027,,ph,5.47525,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2027,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B2-CONV-2027,B2-CONV-2027,,poxc,318.06509,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2027,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B2-CONV-2027,B2-CONV-2027,,respiration,39.24102,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-CONV,B2,Conventional,2,2027,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B2-COV-2024,B2-COV-2024,,bulk_density,1.42241,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B2-COV-2024,B2-COV-2024,,soc,13.92538,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B2-COV-2024,B2-COV-2024,,aggregate_stability,47.74075,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B2-COV-2024,B2-COV-2024,,ph,5.54476,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B2-COV-2024,B2-COV-2024,,poxc,363.82065,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B2-COV-2024,B2-COV-2024,,respiration,45.69213,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B2-COV-2025,B2-COV-2025,,bulk_density,1.41164,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B2-COV-2025,B2-COV-2025,,soc,14.23697,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B2-COV-2025,B2-COV-2025,,aggregate_stability,48.76393,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B2-COV-2025,B2-COV-2025,,ph,5.55861,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B2-COV-2025,B2-COV-2025,,poxc,381.24449,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B2-COV-2025,B2-COV-2025,,respiration,47.77690,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B2-COV-2026,B2-COV-2026,,bulk_density,1.40343,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B2-COV-2026,B2-COV-2026,,soc,14.67649,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B2-COV-2026,B2-COV-2026,,aggregate_stability,50.04299,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B2-COV-2026,B2-COV-2026,,ph,5.57629,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B2-COV-2026,B2-COV-2026,,poxc,400.58740,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B2-COV-2026,B2-COV-2026,,respiration,50.24548,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B2-COV-2027,B2-COV-2027,,bulk_density,1.39084,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B2-COV-2027,B2-COV-2027,,soc,14.89723,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B2-COV-2027,B2-COV-2027,,aggregate_stability,50.88445,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B2-COV-2027,B2-COV-2027,,ph,5.58742,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B2-COV-2027,B2-COV-2027,,poxc,416.64840,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B2-COV-2027,B2-COV-2027,,respiration,52.05768,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-COV,B2,CoverCrop,2,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B2-ORG-2024,B2-ORG-2024,,bulk_density,1.39389,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2024,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B2-ORG-2024,B2-ORG-2024,,soc,14.89970,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2024,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B2-ORG-2024,B2-ORG-2024,,aggregate_stability,50.88940,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2024,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B2-ORG-2024,B2-ORG-2024,,ph,5.62699,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2024,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B2-ORG-2024,B2-ORG-2024,,poxc,399.93549,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2024,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B2-ORG-2024,B2-ORG-2024,,respiration,50.91510,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2024,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B2-ORG-2025,B2-ORG-2025,,bulk_density,1.37676,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2025,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B2-ORG-2025,B2-ORG-2025,,soc,15.24293,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2025,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B2-ORG-2025,B2-ORG-2025,,aggregate_stability,52.02587,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2025,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B2-ORG-2025,B2-ORG-2025,,ph,5.64229,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2025,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B2-ORG-2025,B2-ORG-2025,,poxc,422.58402,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2025,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B2-ORG-2025,B2-ORG-2025,,respiration,53.44480,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2025,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B2-ORG-2026,B2-ORG-2026,,bulk_density,1.36559,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2026,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B2-ORG-2026,B2-ORG-2026,,soc,15.88464,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2026,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B2-ORG-2026,B2-ORG-2026,,aggregate_stability,53.75928,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2026,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B2-ORG-2026,B2-ORG-2026,,ph,5.66654,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2026,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B2-ORG-2026,B2-ORG-2026,,poxc,449.70957,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2026,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B2-ORG-2026,B2-ORG-2026,,respiration,56.86991,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2026,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B2-ORG-2027,B2-ORG-2027,,bulk_density,1.34942,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2027,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B2-ORG-2027,B2-ORG-2027,,soc,16.27600,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2027,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B2-ORG-2027,B2-ORG-2027,,aggregate_stability,54.99201,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2027,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B2-ORG-2027,B2-ORG-2027,,ph,5.68328,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2027,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B2-ORG-2027,B2-ORG-2027,,poxc,473.08007,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2027,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B2-ORG-2027,B2-ORG-2027,,respiration,59.54401,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B2-ORG,B2,Organic,2,2027,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B3-CONV-2024,B3-CONV-2024,,bulk_density,1.46861,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2024,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B3-CONV-2024,B3-CONV-2024,,soc,12.91820,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2024,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B3-CONV-2024,B3-CONV-2024,,aggregate_stability,42.86139,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2024,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B3-CONV-2024,B3-CONV-2024,,ph,5.44755,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2024,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B3-CONV-2024,B3-CONV-2024,,poxc,309.17293,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2024,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B3-CONV-2024,B3-CONV-2024,,respiration,37.81459,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2024,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,bulk_density,1.47136,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,soc,13.08553,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,aggregate_stability,43.23607,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,ph,5.46017,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,poxc,313.48300,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,respiration,38.57660,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,bulk_density,1.46981,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,soc,13.03780,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,aggregate_stability,43.18059,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,ph,5.46633,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,poxc,314.56693,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,respiration,38.69339,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B3-CONV-2027,B3-CONV-2027,,bulk_density,1.47384,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2027,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B3-CONV-2027,B3-CONV-2027,,soc,13.26970,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2027,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B3-CONV-2027,B3-CONV-2027,,aggregate_stability,43.68440,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2027,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B3-CONV-2027,B3-CONV-2027,,ph,5.48089,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2027,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B3-CONV-2027,B3-CONV-2027,,poxc,319.84549,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2027,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B3-CONV-2027,B3-CONV-2027,,respiration,39.64910,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-CONV,B3,Conventional,3,2027,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B3-COV-2024,B3-COV-2024,,bulk_density,1.42270,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B3-COV-2024,B3-COV-2024,,soc,13.97258,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B3-COV-2024,B3-COV-2024,,aggregate_stability,47.77017,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B3-COV-2024,B3-COV-2024,,ph,5.54618,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B3-COV-2024,B3-COV-2024,,poxc,363.48876,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B3-COV-2024,B3-COV-2024,,respiration,45.67775,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B3-COV-2025,B3-COV-2025,,bulk_density,1.41556,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B3-COV-2025,B3-COV-2025,,soc,14.46542,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B3-COV-2025,B3-COV-2025,,aggregate_stability,49.15584,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B3-COV-2025,B3-COV-2025,,ph,5.56546,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B3-COV-2025,B3-COV-2025,,poxc,383.63132,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B3-COV-2025,B3-COV-2025,,respiration,48.30626,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B3-COV-2026,B3-COV-2026,,bulk_density,1.40335,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B3-COV-2026,B3-COV-2026,,soc,14.70489,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B3-COV-2026,B3-COV-2026,,aggregate_stability,50.03477,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B3-COV-2026,B3-COV-2026,,ph,5.57715,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B3-COV-2026,B3-COV-2026,,poxc,399.97331,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B3-COV-2026,B3-COV-2026,,respiration,50.17466,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B3-COV-2027,B3-COV-2027,,bulk_density,1.39463,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B3-COV-2027,B3-COV-2027,,soc,15.11907,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B3-COV-2027,B3-COV-2027,,aggregate_stability,51.26314,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B3-COV-2027,B3-COV-2027,,ph,5.59407,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B3-COV-2027,B3-COV-2027,,poxc,418.93606,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B3-COV-2027,B3-COV-2027,,respiration,52.56721,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-COV,B3,CoverCrop,3,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B3-ORG-2024,B3-ORG-2024,,bulk_density,1.39441,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2024,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B3-ORG-2024,B3-ORG-2024,,soc,14.95806,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2024,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B3-ORG-2024,B3-ORG-2024,,aggregate_stability,50.94111,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2024,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B3-ORG-2024,B3-ORG-2024,,ph,5.62874,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2024,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B3-ORG-2024,B3-ORG-2024,,poxc,399.77086,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2024,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B3-ORG-2024,B3-ORG-2024,,respiration,50.93417,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2024,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B3-ORG-2025,B3-ORG-2025,,bulk_density,1.37954,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2025,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B3-ORG-2025,B3-ORG-2025,,soc,15.41453,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2025,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B3-ORG-2025,B3-ORG-2025,,aggregate_stability,52.30407,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2025,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B3-ORG-2025,B3-ORG-2025,,ph,5.64744,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2025,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B3-ORG-2025,B3-ORG-2025,,poxc,424.11802,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2025,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B3-ORG-2025,B3-ORG-2025,,respiration,53.80360,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2025,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B3-ORG-2026,B3-ORG-2026,,bulk_density,1.36742,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2026,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B3-ORG-2026,B3-ORG-2026,,soc,16.00837,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2026,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B3-ORG-2026,B3-ORG-2026,,aggregate_stability,53.94173,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2026,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B3-ORG-2026,B3-ORG-2026,,ph,5.67025,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2026,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B3-ORG-2026,B3-ORG-2026,,poxc,450.52549,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2026,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B3-ORG-2026,B3-ORG-2026,,respiration,57.08510,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2026,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B3-ORG-2027,B3-ORG-2027,,bulk_density,1.35077,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2027,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B3-ORG-2027,B3-ORG-2027,,soc,16.37615,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2027,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B3-ORG-2027,B3-ORG-2027,,aggregate_stability,55.12730,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2027,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B3-ORG-2027,B3-ORG-2027,,ph,5.68628,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2027,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B3-ORG-2027,B3-ORG-2027,,poxc,473.54226,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2027,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B3-ORG-2027,B3-ORG-2027,,respiration,59.68845,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B3-ORG,B3,Organic,3,2027,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B4-CONV-2024,B4-CONV-2024,,bulk_density,1.47252,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2024,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B4-CONV-2024,B4-CONV-2024,,soc,13.14619,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2024,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B4-CONV-2024,B4-CONV-2024,,aggregate_stability,43.25237,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2024,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B4-CONV-2024,B4-CONV-2024,,ph,5.45439,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2024,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B4-CONV-2024,B4-CONV-2024,,poxc,311.55279,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2024,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B4-CONV-2024,B4-CONV-2024,,respiration,38.34256,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2024,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,bulk_density,1.47128,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,soc,13.11378,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,aggregate_stability,43.22757,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,ph,5.46101,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,poxc,312.86674,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,respiration,38.50535,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,bulk_density,1.47361,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,soc,13.26037,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,aggregate_stability,43.56075,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,ph,5.47301,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,poxc,316.86562,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,respiration,39.20512,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B4-CONV-2027,B4-CONV-2027,,bulk_density,1.47436,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2027,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B4-CONV-2027,B4-CONV-2027,,soc,13.32806,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2027,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B4-CONV-2027,B4-CONV-2027,,aggregate_stability,43.73611,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2027,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B4-CONV-2027,B4-CONV-2027,,ph,5.48264,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2027,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B4-CONV-2027,B4-CONV-2027,,poxc,319.68086,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2027,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B4-CONV-2027,B4-CONV-2027,,respiration,39.66817,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-CONV,B4,Conventional,4,2027,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B4-COV-2024,B4-COV-2024,,bulk_density,1.42551,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B4-COV-2024,B4-COV-2024,,soc,14.14575,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B4-COV-2024,B4-COV-2024,,aggregate_stability,48.05149,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B4-COV-2024,B4-COV-2024,,ph,5.55137,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B4-COV-2024,B4-COV-2024,,poxc,365.04618,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B4-COV-2024,B4-COV-2024,,respiration,46.04124,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B4-COV-2025,B4-COV-2025,,bulk_density,1.41735,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B4-COV-2025,B4-COV-2025,,soc,14.58744,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B4-COV-2025,B4-COV-2025,,aggregate_stability,49.33488,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B4-COV-2025,B4-COV-2025,,ph,5.56912,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B4-COV-2025,B4-COV-2025,,poxc,384.42157,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B4-COV-2025,B4-COV-2025,,respiration,48.51631,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B4-COV-2026,B4-COV-2026,,bulk_density,1.40473,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B4-COV-2026,B4-COV-2026,,soc,14.80668,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B4-COV-2026,B4-COV-2026,,aggregate_stability,50.17336,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B4-COV-2026,B4-COV-2026,,ph,5.58020,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B4-COV-2026,B4-COV-2026,,poxc,400.46017,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B4-COV-2026,B4-COV-2026,,respiration,50.32403,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B4-COV-2027,B4-COV-2027,,bulk_density,1.39780,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B4-COV-2027,B4-COV-2027,,soc,15.30989,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B4-COV-2027,B4-COV-2027,,aggregate_stability,51.57977,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B4-COV-2027,B4-COV-2027,,ph,5.59980,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B4-COV-2027,B4-COV-2027,,poxc,420.75831,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B4-COV-2027,B4-COV-2027,,respiration,52.98366,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-COV,B4,CoverCrop,4,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B4-ORG-2024,B4-ORG-2024,,bulk_density,1.39467,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2024,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B4-ORG-2024,B4-ORG-2024,,soc,15.00331,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2024,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B4-ORG-2024,B4-ORG-2024,,aggregate_stability,50.96661,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2024,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B4-ORG-2024,B4-ORG-2024,,ph,5.63010,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2024,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B4-ORG-2024,B4-ORG-2024,,poxc,399.40959,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2024,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B4-ORG-2024,B4-ORG-2024,,respiration,50.91392,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2024,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B4-ORG-2025,B4-ORG-2025,,bulk_density,1.38348,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2025,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B4-ORG-2025,B4-ORG-2025,,soc,15.64384,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2025,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B4-ORG-2025,B4-ORG-2025,,aggregate_stability,52.69767,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2025,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B4-ORG-2025,B4-ORG-2025,,ph,5.65432,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2025,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B4-ORG-2025,B4-ORG-2025,,poxc,426.51754,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2025,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B4-ORG-2025,B4-ORG-2025,,respiration,54.33551,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2025,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B4-ORG-2026,B4-ORG-2026,,bulk_density,1.36734,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2026,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B4-ORG-2026,B4-ORG-2026,,soc,16.03713,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2026,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B4-ORG-2026,B4-ORG-2026,,aggregate_stability,53.93427,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2026,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B4-ORG-2026,B4-ORG-2026,,ph,5.67111,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2026,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B4-ORG-2026,B4-ORG-2026,,poxc,449.91701,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2026,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B4-ORG-2026,B4-ORG-2026,,respiration,57.01540,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2026,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B4-ORG-2027,B4-ORG-2027,,bulk_density,1.35453,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2027,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B4-ORG-2027,B4-ORG-2027,,soc,16.59645,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2027,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B4-ORG-2027,B4-ORG-2027,,aggregate_stability,55.50290,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2027,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B4-ORG-2027,B4-ORG-2027,,ph,5.69289,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2027,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B4-ORG-2027,B4-ORG-2027,,poxc,475.80672,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2027,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B4-ORG-2027,B4-ORG-2027,,respiration,60.19334,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B4-ORG,B4,Organic,4,2027,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B5-CONV-2024,B5-CONV-2024,,bulk_density,1.47413,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2024,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B5-CONV-2024,B5-CONV-2024,,soc,13.25649,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2024,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B5-CONV-2024,B5-CONV-2024,,aggregate_stability,43.41299,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2024,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B5-CONV-2024,B5-CONV-2024,,ph,5.45769,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2024,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B5-CONV-2024,B5-CONV-2024,,poxc,312.24740,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2024,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B5-CONV-2024,B5-CONV-2024,,respiration,38.52948,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2024,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B5-CONV-2025,B5-CONV-2025,,bulk_density,1.47254,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2025,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B5-CONV-2025,B5-CONV-2025,,soc,13.20723,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2025,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B5-CONV-2025,B5-CONV-2025,,aggregate_stability,43.35445,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2025,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B5-CONV-2025,B5-CONV-2025,,ph,5.46382,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B5-CONV-2025,B5-CONV-2025,,poxc,313.30840,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2025,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B5-CONV-2025,B5-CONV-2025,,respiration,38.64168,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2025,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B5-CONV-2026,B5-CONV-2026,,bulk_density,1.47660,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2026,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B5-CONV-2026,B5-CONV-2026,,soc,13.43980,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2026,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B5-CONV-2026,B5-CONV-2026,,aggregate_stability,43.85961,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2026,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B5-CONV-2026,B5-CONV-2026,,ph,5.47839,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B5-CONV-2026,B5-CONV-2026,,poxc,318.59707,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2026,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B5-CONV-2026,B5-CONV-2026,,respiration,39.59941,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2026,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B5-CONV-2027,B5-CONV-2027,,bulk_density,1.47447,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2027,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B5-CONV-2027,B5-CONV-2027,,soc,13.36331,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2027,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B5-CONV-2027,B5-CONV-2027,,aggregate_stability,43.74661,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2027,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B5-CONV-2027,B5-CONV-2027,,ph,5.48370,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2027,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B5-CONV-2027,B5-CONV-2027,,poxc,319.24959,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2027,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B5-CONV-2027,B5-CONV-2027,,respiration,39.62992,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-CONV,B5,Conventional,5,2027,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B5-COV-2024,B5-COV-2024,,bulk_density,1.42929,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B5-COV-2024,B5-COV-2024,,soc,14.36464,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B5-COV-2024,B5-COV-2024,,aggregate_stability,48.42928,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B5-COV-2024,B5-COV-2024,,ph,5.55794,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B5-COV-2024,B5-COV-2024,,poxc,367.36957,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B5-COV-2024,B5-COV-2024,,respiration,46.55391,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B5-COV-2025,B5-COV-2025,,bulk_density,1.41712,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B5-COV-2025,B5-COV-2025,,soc,14.60600,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B5-COV-2025,B5-COV-2025,,aggregate_stability,49.31201,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B5-COV-2025,B5-COV-2025,,ph,5.56968,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B5-COV-2025,B5-COV-2025,,poxc,383.74007,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B5-COV-2025,B5-COV-2025,,respiration,48.42801,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B5-COV-2026,B5-COV-2026,,bulk_density,1.40836,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B5-COV-2026,B5-COV-2026,,soc,15.01776,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B5-COV-2026,B5-COV-2026,,aggregate_stability,50.53552,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B5-COV-2026,B5-COV-2026,,ph,5.58653,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B5-COV-2026,B5-COV-2026,,poxc,402.66643,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B5-COV-2026,B5-COV-2026,,respiration,50.81329,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B5-COV-2027,B5-COV-2027,,bulk_density,1.39821,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B5-COV-2027,B5-COV-2027,,soc,15.36073,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B5-COV-2027,B5-COV-2027,,aggregate_stability,51.62146,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B5-COV-2027,B5-COV-2027,,ph,5.60132,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B5-COV-2027,B5-COV-2027,,poxc,420.56093,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B5-COV-2027,B5-COV-2027,,respiration,52.99219,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-COV,B5,CoverCrop,5,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B5-ORG-2024,B5-ORG-2024,,bulk_density,1.39727,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2024,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B5-ORG-2024,B5-ORG-2024,,soc,15.16333,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2024,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B5-ORG-2024,B5-ORG-2024,,aggregate_stability,51.22667,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2024,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B5-ORG-2024,B5-ORG-2024,,ph,5.63490,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2024,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B5-ORG-2024,B5-ORG-2024,,poxc,400.85001,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2024,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B5-ORG-2024,B5-ORG-2024,,respiration,51.25000,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2024,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B5-ORG-2025,B5-ORG-2025,,bulk_density,1.38519,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2025,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B5-ORG-2025,B5-ORG-2025,,soc,15.75928,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2025,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B5-ORG-2025,B5-ORG-2025,,aggregate_stability,52.86856,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2025,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B5-ORG-2025,B5-ORG-2025,,ph,5.65778,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2025,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B5-ORG-2025,B5-ORG-2025,,poxc,427.28917,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2025,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B5-ORG-2025,B5-ORG-2025,,respiration,54.53783,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2025,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B5-ORG-2026,B5-ORG-2026,,bulk_density,1.36851,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2026,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B5-ORG-2026,B5-ORG-2026,,soc,16.12564,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2026,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B5-ORG-2026,B5-ORG-2026,,aggregate_stability,54.05129,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2026,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B5-ORG-2026,B5-ORG-2026,,ph,5.67377,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2026,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B5-ORG-2026,B5-ORG-2026,,poxc,450.28466,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2026,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B5-ORG-2026,B5-ORG-2026,,respiration,57.13693,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2026,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B5-ORG-2027,B5-ORG-2027,,bulk_density,1.35760,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2027,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B5-ORG-2027,B5-ORG-2027,,soc,16.77998,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2027,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B5-ORG-2027,B5-ORG-2027,,aggregate_stability,55.80997,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2027,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B5-ORG-2027,B5-ORG-2027,,ph,5.69840,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2027,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B5-ORG-2027,B5-ORG-2027,,poxc,477.59977,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2027,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B5-ORG-2027,B5-ORG-2027,,respiration,60.59995,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B5-ORG,B5,Organic,5,2027,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B6-CONV-2024,B6-CONV-2024,,bulk_density,1.47390,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2024,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B6-CONV-2024,B6-CONV-2024,,soc,13.27489,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2024,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B6-CONV-2024,B6-CONV-2024,,aggregate_stability,43.38977,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2024,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B6-CONV-2024,B6-CONV-2024,,ph,5.45825,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2024,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B6-CONV-2024,B6-CONV-2024,,poxc,311.56331,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2024,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B6-CONV-2024,B6-CONV-2024,,respiration,38.44066,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2024,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B6-CONV-2025,B6-CONV-2025,,bulk_density,1.47618,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2025,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B6-CONV-2025,B6-CONV-2025,,soc,13.41907,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2025,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B6-CONV-2025,B6-CONV-2025,,aggregate_stability,43.71814,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2025,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B6-CONV-2025,B6-CONV-2025,,ph,5.47017,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B6-CONV-2025,B6-CONV-2025,,poxc,315.52606,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2025,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B6-CONV-2025,B6-CONV-2025,,respiration,39.13321,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2025,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B6-CONV-2026,B6-CONV-2026,,bulk_density,1.47699,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2026,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B6-CONV-2026,B6-CONV-2026,,soc,13.48939,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2026,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B6-CONV-2026,B6-CONV-2026,,aggregate_stability,43.89879,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2026,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B6-CONV-2026,B6-CONV-2026,,ph,5.47988,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B6-CONV-2026,B6-CONV-2026,,poxc,318.38092,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2026,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B6-CONV-2026,B6-CONV-2026,,respiration,39.60418,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2026,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B6-CONV-2027,B6-CONV-2027,,bulk_density,1.47707,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2027,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B6-CONV-2027,B6-CONV-2027,,soc,13.52333,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2027,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B6-CONV-2027,B6-CONV-2027,,aggregate_stability,44.00667,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2027,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B6-CONV-2027,B6-CONV-2027,,ph,5.48850,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2027,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B6-CONV-2027,B6-CONV-2027,,poxc,320.69001,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2027,simulated_tropical_soil,clay_loam,maize,Conventional,permanganate oxidation,SIM_LAB,FALSE
+B6-CONV-2027,B6-CONV-2027,,respiration,39.96600,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-CONV,B6,Conventional,6,2027,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B6-COV-2024,B6-COV-2024,,bulk_density,1.43097,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B6-COV-2024,B6-COV-2024,,soc,14.47837,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B6-COV-2024,B6-COV-2024,,aggregate_stability,48.59673,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B6-COV-2024,B6-COV-2024,,ph,5.56135,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B6-COV-2024,B6-COV-2024,,poxc,368.11549,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B6-COV-2024,B6-COV-2024,,respiration,46.75110,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2024,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B6-COV-2025,B6-COV-2025,,bulk_density,1.41832,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B6-COV-2025,B6-COV-2025,,soc,14.69615,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B6-COV-2025,B6-COV-2025,,aggregate_stability,49.43230,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B6-COV-2025,B6-COV-2025,,ph,5.57238,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B6-COV-2025,B6-COV-2025,,poxc,384.13226,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B6-COV-2025,B6-COV-2025,,respiration,48.55445,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B6-COV-2026,B6-COV-2026,,bulk_density,1.41140,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B6-COV-2026,B6-COV-2026,,soc,15.19995,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B6-COV-2026,B6-COV-2026,,aggregate_stability,50.83989,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B6-COV-2026,B6-COV-2026,,ph,5.59200,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B6-COV-2026,B6-COV-2026,,poxc,404.43921,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B6-COV-2026,B6-COV-2026,,respiration,51.21584,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B6-COV-2027,B6-COV-2027,,bulk_density,1.39828,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B6-COV-2027,B6-COV-2027,,soc,15.39411,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B6-COV-2027,B6-COV-2027,,aggregate_stability,51.62823,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B6-COV-2027,B6-COV-2027,,ph,5.60232,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B6-COV-2027,B6-COV-2027,,poxc,420.10172,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,permanganate oxidation,SIM_LAB,FALSE
+B6-COV-2027,B6-COV-2027,,respiration,52.94834,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-COV,B6,CoverCrop,6,2027,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B6-ORG-2024,B6-ORG-2024,,bulk_density,1.40106,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2024,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B6-ORG-2024,B6-ORG-2024,,soc,15.38302,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2024,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B6-ORG-2024,B6-ORG-2024,,aggregate_stability,51.60603,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2024,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B6-ORG-2024,B6-ORG-2024,,ph,5.64149,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2024,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B6-ORG-2024,B6-ORG-2024,,poxc,403.18525,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2024,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B6-ORG-2024,B6-ORG-2024,,respiration,51.76505,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2024,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B6-ORG-2025,B6-ORG-2025,,bulk_density,1.38497,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2025,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B6-ORG-2025,B6-ORG-2025,,soc,15.77828,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2025,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B6-ORG-2025,B6-ORG-2025,,aggregate_stability,52.84655,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2025,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B6-ORG-2025,B6-ORG-2025,,ph,5.65835,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2025,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B6-ORG-2025,B6-ORG-2025,,poxc,426.61414,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2025,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B6-ORG-2025,B6-ORG-2025,,respiration,54.45083,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2025,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B6-ORG-2026,B6-ORG-2026,,bulk_density,1.37210,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2026,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B6-ORG-2026,B6-ORG-2026,,soc,16.33513,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2026,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B6-ORG-2026,B6-ORG-2026,,aggregate_stability,54.41026,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2026,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B6-ORG-2026,B6-ORG-2026,,ph,5.68005,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2026,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B6-ORG-2026,B6-ORG-2026,,poxc,452.46694,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2026,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B6-ORG-2026,B6-ORG-2026,,respiration,57.62139,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2026,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE
+B6-ORG-2027,B6-ORG-2027,,bulk_density,1.35807,Mg m-3,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2027,simulated_tropical_soil,clay_loam,maize,Organic,"core method, oven dry",SIM_LAB,FALSE
+B6-ORG-2027,B6-ORG-2027,,soc,16.83339,g kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2027,simulated_tropical_soil,clay_loam,maize,Organic,dry combustion,SIM_LAB,FALSE
+B6-ORG-2027,B6-ORG-2027,,aggregate_stability,55.85678,%,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2027,simulated_tropical_soil,clay_loam,maize,Organic,wet sieving,SIM_LAB,FALSE
+B6-ORG-2027,B6-ORG-2027,,ph,5.70000,pH,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2027,simulated_tropical_soil,clay_loam,maize,Organic,1:2.5 soil:water,SIM_LAB,FALSE
+B6-ORG-2027,B6-ORG-2027,,poxc,477.44083,mg kg-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2027,simulated_tropical_soil,clay_loam,maize,Organic,permanganate oxidation,SIM_LAB,FALSE
+B6-ORG-2027,B6-ORG-2027,,respiration,60.61617,mg CO2-C kg-1 d-1,0,10,cm,SIM_LONG_A,SIM_FIELD_LONG_1,B6-ORG,B6,Organic,6,2027,simulated_tropical_soil,clay_loam,maize,Organic,24 h laboratory incubation,SIM_LAB,FALSE

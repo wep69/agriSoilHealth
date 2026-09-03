@@ -1,0 +1,160 @@
+---
+title: "Uncertainty, sensitivity, and ranking stability"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Uncertainty, sensitivity, and ranking stability}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriSoilHealth)
+```
+
+## Why uncertainty is layered
+
+A soil-health result can change because sampling units differ, the reference
+population changes, indicator scoring rules change, a minimum data set is
+unstable, feature weights change, or an inferential model is refitted on a new
+sample. Version 0.5.0 keeps these sources identifiable rather than combining
+all variability into an unexplained interval.
+
+Bootstrap intervals represent repeated resampling of declared independent
+units or complete blocks. In contrast, alternative references and scoring
+rules are deterministic scenarios. Their ranges should not be reported as
+confidence intervals.
+
+## Cluster-aware bootstrap
+
+```{r bootstrap}
+d <- data.frame(
+  sample_id = paste0("S", 1:18),
+  treatment = rep(c("Control", "Cover", "Organic"), each = 6),
+  soil_health_index = c(
+    0.42, 0.45, 0.47, 0.44, 0.46, 0.43,
+    0.59, 0.61, 0.63, 0.60, 0.62, 0.64,
+    0.70, 0.72, 0.74, 0.71, 0.75, 0.73
+  )
+)
+
+u <- soilhealth_bootstrap(
+  d,
+  value_col = "soil_health_index",
+  unit_col = "sample_id",
+  group = "treatment",
+  B = 50,
+  seed = 25
+)
+u@estimates
+```
+
+The resampling unit is `sample_id`. The function never samples individual
+long-format indicator rows as if they were independent replicates.
+
+## Complete-pipeline propagation
+
+`soilhealth_propagate()` accepts a deterministic analysis function. The
+function may rebuild references, rescore indicators, repeat MDS selection,
+aggregate functions, recalculate indices, and refit experimental models.
+Every bootstrap replicate reruns the entire declared workflow.
+
+```{r pipeline}
+raw <- data.frame(
+  sample_id = paste0("S", 1:12),
+  treatment = rep(c("Control", "Cover"), each = 6),
+  value = c(10, 11, 12, 11, 13, 12, 15, 16, 15, 17, 16, 18)
+)
+
+pipe <- function(z) {
+  c(
+    overall_mean = mean(z$value),
+    treatment_difference =
+      mean(z$value[z$treatment == "Cover"]) -
+      mean(z$value[z$treatment == "Control"])
+  )
+}
+
+p <- soilhealth_propagate(
+  raw,
+  pipeline = pipe,
+  unit_col = "sample_id",
+  strata = "treatment",
+  B = 50,
+  seed = 26
+)
+p@estimates
+```
+
+For a production workflow the same function can call the existing
+`soilhealth_reference()`, `soilhealth_score()`, `soilhealth_mds()`,
+`soilhealth_functions()`, `soilhealth_weights()`, `soilhealth_index()`, and
+experimental-inference functions.
+
+## Weight sensitivity
+
+Weight perturbation asks whether an integrated conclusion depends strongly on
+one specific feature-weight vector. The Dirichlet concentration controls the
+size of perturbations around the baseline weights. It is a sensitivity device,
+not automatically a calibrated probability distribution for expert beliefs.
+
+```{r weights}
+sc <- expand.grid(
+  sample_id = paste0("S", 1:8),
+  indicator = c("soc", "aggregate_stability", "respiration"),
+  KEEP.OUT.ATTRS = FALSE,
+  stringsAsFactors = FALSE
+)
+sc$value <- NA_real_
+sc$unit <- "score"
+base <- rep(seq(0.40, 0.80, length.out = 8), 3)
+sc$score <- pmin(1, pmax(0, base + rep(c(0.00, 0.05, -0.03), each = 8)))
+sc$score_status <- "ok"
+scores <- SoilHealthScores(scores = sc, scoring = "rules", reference = list(), metadata = list())
+
+ws <- soilhealth_weight_sensitivity(
+  scores,
+  method = "weighted_mean",
+  B = 50,
+  concentration = 50,
+  seed = 27
+)
+head(ws@estimates)
+```
+
+## Reference and scoring-rule scenarios
+
+Use `soilhealth_reference_sensitivity()` to compare alternative empirical
+reference populations and `soilhealth_scoring_sensitivity()` to compare
+scientifically defensible scoring-rule sets. The resulting scenario spread is
+reported as a scenario range, not as a confidence interval.
+
+## Ranking stability and probability of superiority
+
+```{r ranking}
+rk <- soilhealth_rank_stability(
+  d,
+  group = "treatment",
+  value_col = "soil_health_index",
+  unit_col = "sample_id",
+  B = 50,
+  seed = 28
+)
+rk@estimates
+
+soilhealth_superiority(
+  d,
+  group = "treatment",
+  value_col = "soil_health_index",
+  unit_col = "sample_id",
+  reference_group = "Control",
+  B = 50,
+  seed = 28
+)
+```
+
+In randomized complete-block experiments, provide `block` so complete blocks
+are resampled and the treatment structure inside each block is preserved.
+Probability of superiority supplements, rather than replaces, treatment-effect
+estimates, confidence intervals, model diagnostics, and agronomic relevance.
+

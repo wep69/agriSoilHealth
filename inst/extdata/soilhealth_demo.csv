@@ -1,0 +1,145 @@
+sample_id,composite_id,subsample_id,indicator,value,unit,depth_top,depth_bottom,depth_unit,site,field,plot,block,treatment,replicate,time,soil_class,texture,crop,system,method,laboratory,censored
+B1-CONV-2025,B1-CONV-2025,,bulk_density,1.47206,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B1-CONV-2025,B1-CONV-2025,,soc,13.84999,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B1-CONV-2025,B1-CONV-2025,,aggregate_stability,44.03891,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B1-CONV-2025,B1-CONV-2025,,ph,5.45002,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B1-CONV-2025,B1-CONV-2025,,electrical_conductivity,0.1517,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:5 soil:water extract,SIM_LAB,FALSE
+B1-CONV-2025,B1-CONV-2025,,respiration,38.37817,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2025,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,bulk_density,1.45658,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,soc,1.40118,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,aggregate_stability,44.60527,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,ph,5.48856,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,electrical_conductivity,0.161,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:5 soil:water extract,SIM_LAB,FALSE
+B1-CONV-2026,B1-CONV-2026,,respiration,38.56284,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-CONV,B1,Conventional,1,2026,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B1-COVER-2025,B1-COVER-2025,,bulk_density,1.42246,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B1-COVER-2025,B1-COVER-2025,,soc,16.70266,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B1-COVER-2025,B1-COVER-2025,,aggregate_stability,53.66387,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B1-COVER-2025,B1-COVER-2025,,ph,5.60412,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B1-COVER-2025,B1-COVER-2025,,electrical_conductivity,0.17591,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:5 soil:water extract,SIM_LAB,FALSE
+B1-COVER-2025,B1-COVER-2025,,respiration,53.61401,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B1-COVER-2026,B1-COVER-2026,,bulk_density,1.39653,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B1-COVER-2026,B1-COVER-2026,,soc,1.79005,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B1-COVER-2026,B1-COVER-2026,,aggregate_stability,55.79353,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B1-COVER-2026,B1-COVER-2026,,ph,5.62801,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B1-COVER-2026,B1-COVER-2026,,electrical_conductivity,0.18392,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:5 soil:water extract,SIM_LAB,FALSE
+B1-COVER-2026,B1-COVER-2026,,respiration,56.62797,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COVER,B1,CoverCrop,1,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B1-COMP-2025,B1-COMP-2025,,bulk_density,1.36406,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2025,simulated_tropical_soil,clay_loam,maize,Compost,"core method, oven dry",SIM_LAB,FALSE
+B1-COMP-2025,B1-COMP-2025,,soc,19.55004,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2025,simulated_tropical_soil,clay_loam,maize,Compost,dry combustion,SIM_LAB,FALSE
+B1-COMP-2025,B1-COMP-2025,,aggregate_stability,60.85856,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2025,simulated_tropical_soil,clay_loam,maize,Compost,wet sieving,SIM_LAB,FALSE
+B1-COMP-2025,B1-COMP-2025,,ph,6.0249,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2025,simulated_tropical_soil,clay_loam,maize,Compost,1:2.5 soil:water,SIM_LAB,FALSE
+B1-COMP-2025,B1-COMP-2025,,electrical_conductivity,0.24632,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2025,simulated_tropical_soil,clay_loam,maize,Compost,1:5 soil:water extract,SIM_LAB,FALSE
+B1-COMP-2025,B1-COMP-2025,,respiration,63.0255,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2025,simulated_tropical_soil,clay_loam,maize,Compost,24 h laboratory incubation,SIM_LAB,FALSE
+B1-COMP-2026,B1-COMP-2026,,bulk_density,1.35454,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2026,simulated_tropical_soil,clay_loam,maize,Compost,"core method, oven dry",SIM_LAB,FALSE
+B1-COMP-2026,B1-COMP-2026,,soc,2.04891,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2026,simulated_tropical_soil,clay_loam,maize,Compost,dry combustion,SIM_LAB,FALSE
+B1-COMP-2026,B1-COMP-2026,,aggregate_stability,62.29334,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2026,simulated_tropical_soil,clay_loam,maize,Compost,wet sieving,SIM_LAB,FALSE
+B1-COMP-2026,B1-COMP-2026,,ph,6.04631,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2026,simulated_tropical_soil,clay_loam,maize,Compost,1:2.5 soil:water,SIM_LAB,FALSE
+B1-COMP-2026,B1-COMP-2026,,electrical_conductivity,0.257,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2026,simulated_tropical_soil,clay_loam,maize,Compost,1:5 soil:water extract,SIM_LAB,FALSE
+B1-COMP-2026,B1-COMP-2026,,respiration,65.84095,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B1-COMP,B1,Compost,1,2026,simulated_tropical_soil,clay_loam,maize,Compost,24 h laboratory incubation,SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,bulk_density,1.48876,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,soc,1.38606,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,aggregate_stability,44.35007,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,ph,5.48293,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,electrical_conductivity,0.16048,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:5 soil:water extract,SIM_LAB,FALSE
+B2-CONV-2025,B2-CONV-2025,,respiration,39.74825,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2025,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,bulk_density,1.4858,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,soc,14.16542,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,aggregate_stability,44.82825,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,ph,5.50467,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,electrical_conductivity,0.16876,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:5 soil:water extract,SIM_LAB,FALSE
+B2-CONV-2026,B2-CONV-2026,,respiration,40.34978,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-CONV,B2,Conventional,2,2026,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B2-COVER-2025,B2-COVER-2025,,bulk_density,1.40818,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B2-COVER-2025,B2-COVER-2025,,soc,1.67551,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B2-COVER-2025,B2-COVER-2025,,aggregate_stability,54.64203,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B2-COVER-2025,B2-COVER-2025,,ph,5.65177,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B2-COVER-2025,B2-COVER-2025,,electrical_conductivity,0.1797,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:5 soil:water extract,SIM_LAB,FALSE
+B2-COVER-2025,B2-COVER-2025,,respiration,54.11655,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B2-COVER-2026,B2-COVER-2026,,bulk_density,1.39351,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B2-COVER-2026,B2-COVER-2026,,soc,17.86531,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B2-COVER-2026,B2-COVER-2026,,aggregate_stability,56.44697,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B2-COVER-2026,B2-COVER-2026,,ph,5.67521,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B2-COVER-2026,B2-COVER-2026,,electrical_conductivity,0.19091,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:5 soil:water extract,SIM_LAB,FALSE
+B2-COVER-2026,B2-COVER-2026,,respiration,57.41593,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COVER,B2,CoverCrop,2,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B2-COMP-2025,B2-COMP-2025,,bulk_density,1.36317,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2025,simulated_tropical_soil,clay_loam,maize,Compost,"core method, oven dry",SIM_LAB,FALSE
+B2-COMP-2025,B2-COMP-2025,,soc,1.99381,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2025,simulated_tropical_soil,clay_loam,maize,Compost,dry combustion,SIM_LAB,FALSE
+B2-COMP-2025,B2-COMP-2025,,aggregate_stability,61.94986,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2025,simulated_tropical_soil,clay_loam,maize,Compost,wet sieving,SIM_LAB,FALSE
+B2-COMP-2025,B2-COMP-2025,,ph,6.0422,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2025,simulated_tropical_soil,clay_loam,maize,Compost,1:2.5 soil:water,SIM_LAB,FALSE
+B2-COMP-2025,B2-COMP-2025,,electrical_conductivity,0.24553,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2025,simulated_tropical_soil,clay_loam,maize,Compost,1:5 soil:water extract,SIM_LAB,FALSE
+B2-COMP-2025,B2-COMP-2025,,respiration,64.04924,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2025,simulated_tropical_soil,clay_loam,maize,Compost,24 h laboratory incubation,SIM_LAB,FALSE
+B2-COMP-2026,B2-COMP-2026,,bulk_density,1.34122,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2026,simulated_tropical_soil,clay_loam,maize,Compost,"core method, oven dry",SIM_LAB,FALSE
+B2-COMP-2026,B2-COMP-2026,,soc,20.73338,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2026,simulated_tropical_soil,clay_loam,maize,Compost,dry combustion,SIM_LAB,FALSE
+B2-COMP-2026,B2-COMP-2026,,aggregate_stability,63.46996,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2026,simulated_tropical_soil,clay_loam,maize,Compost,wet sieving,SIM_LAB,FALSE
+B2-COMP-2026,B2-COMP-2026,,ph,6.0804,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2026,simulated_tropical_soil,clay_loam,maize,Compost,1:2.5 soil:water,SIM_LAB,FALSE
+B2-COMP-2026,B2-COMP-2026,,electrical_conductivity,0.25726,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2026,simulated_tropical_soil,clay_loam,maize,Compost,1:5 soil:water extract,SIM_LAB,FALSE
+B2-COMP-2026,B2-COMP-2026,,respiration,66.45036,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B2-COMP,B2,Compost,2,2026,simulated_tropical_soil,clay_loam,maize,Compost,24 h laboratory incubation,SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,bulk_density,1.47291,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,soc,13.97167,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,aggregate_stability,45.42615,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,ph,5.52749,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,electrical_conductivity,0.16294,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:5 soil:water extract,SIM_LAB,FALSE
+B3-CONV-2025,B3-CONV-2025,,respiration,40.23018,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2025,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,bulk_density,1.47728,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,soc,1.41522,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,aggregate_stability,45.61677,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,ph,5.5535,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,electrical_conductivity,0.17458,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:5 soil:water extract,SIM_LAB,FALSE
+B3-CONV-2026,B3-CONV-2026,,respiration,40.98964,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-CONV,B3,Conventional,3,2026,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B3-COVER-2025,B3-COVER-2025,,bulk_density,1.41385,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B3-COVER-2025,B3-COVER-2025,,soc,17.1771,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B3-COVER-2025,B3-COVER-2025,,aggregate_stability,55.64051,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B3-COVER-2025,B3-COVER-2025,,ph,5.66303,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B3-COVER-2025,B3-COVER-2025,,electrical_conductivity,0.17916,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:5 soil:water extract,SIM_LAB,FALSE
+B3-COVER-2025,B3-COVER-2025,,respiration,55.34198,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B3-COVER-2026,B3-COVER-2026,,bulk_density,1.38409,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B3-COVER-2026,B3-COVER-2026,,soc,1.81736,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B3-COVER-2026,B3-COVER-2026,,aggregate_stability,57.6182,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B3-COVER-2026,B3-COVER-2026,,ph,5.70275,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B3-COVER-2026,B3-COVER-2026,,electrical_conductivity,0.19048,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:5 soil:water extract,SIM_LAB,FALSE
+B3-COVER-2026,B3-COVER-2026,,respiration,58.16326,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COVER,B3,CoverCrop,3,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B3-COMP-2025,B3-COMP-2025,,bulk_density,1.395,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2025,simulated_tropical_soil,clay_loam,maize,Compost,"core method, oven dry",SIM_LAB,FALSE
+B3-COMP-2025,B3-COMP-2025,,soc,20.22901,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2025,simulated_tropical_soil,clay_loam,maize,Compost,dry combustion,SIM_LAB,FALSE
+B3-COMP-2025,B3-COMP-2025,,aggregate_stability,62.27642,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2025,simulated_tropical_soil,clay_loam,maize,Compost,wet sieving,SIM_LAB,FALSE
+B3-COMP-2025,B3-COMP-2025,,ph,6.04751,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2025,simulated_tropical_soil,clay_loam,maize,Compost,1:2.5 soil:water,SIM_LAB,FALSE
+B3-COMP-2025,B3-COMP-2025,,electrical_conductivity,0.25104,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2025,simulated_tropical_soil,clay_loam,maize,Compost,1:5 soil:water extract,SIM_LAB,FALSE
+B3-COMP-2025,B3-COMP-2025,,respiration,65.96753,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2025,simulated_tropical_soil,clay_loam,maize,Compost,24 h laboratory incubation,SIM_LAB,FALSE
+B3-COMP-2026,B3-COMP-2026,,bulk_density,1.36559,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2026,simulated_tropical_soil,clay_loam,maize,Compost,"core method, oven dry",SIM_LAB,FALSE
+B3-COMP-2026,B3-COMP-2026,,soc,2.11475,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2026,simulated_tropical_soil,clay_loam,maize,Compost,dry combustion,SIM_LAB,FALSE
+B3-COMP-2026,B3-COMP-2026,,aggregate_stability,64.08561,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2026,simulated_tropical_soil,clay_loam,maize,Compost,wet sieving,SIM_LAB,FALSE
+B3-COMP-2026,B3-COMP-2026,,ph,6.08159,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2026,simulated_tropical_soil,clay_loam,maize,Compost,1:2.5 soil:water,SIM_LAB,FALSE
+B3-COMP-2026,B3-COMP-2026,,electrical_conductivity,0.25941,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2026,simulated_tropical_soil,clay_loam,maize,Compost,1:5 soil:water extract,SIM_LAB,FALSE
+B3-COMP-2026,B3-COMP-2026,,respiration,68.2065,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B3-COMP,B3,Compost,3,2026,simulated_tropical_soil,clay_loam,maize,Compost,24 h laboratory incubation,SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,bulk_density,1.48534,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,soc,1.441,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,aggregate_stability,46.30802,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,ph,5.53382,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,electrical_conductivity,0.163,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,1:5 soil:water extract,SIM_LAB,FALSE
+B4-CONV-2025,B4-CONV-2025,,respiration,41.65527,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2025,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,bulk_density,1.47315,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,"core method, oven dry",SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,soc,14.5159,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,dry combustion,SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,aggregate_stability,46.74508,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,wet sieving,SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,ph,5.57428,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:2.5 soil:water,SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,electrical_conductivity,0.17382,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,1:5 soil:water extract,SIM_LAB,FALSE
+B4-CONV-2026,B4-CONV-2026,,respiration,41.91095,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-CONV,B4,Conventional,4,2026,simulated_tropical_soil,clay_loam,maize,Conventional,24 h laboratory incubation,SIM_LAB,FALSE
+B4-COVER-2025,B4-COVER-2025,,bulk_density,1.44541,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B4-COVER-2025,B4-COVER-2025,,soc,1.74025,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B4-COVER-2025,B4-COVER-2025,,aggregate_stability,55.89809,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B4-COVER-2025,B4-COVER-2025,,ph,5.67294,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B4-COVER-2025,B4-COVER-2025,,electrical_conductivity,0.18587,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:5 soil:water extract,SIM_LAB,FALSE
+B4-COVER-2025,B4-COVER-2025,,respiration,57.22545,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2025,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B4-COVER-2026,B4-COVER-2026,,bulk_density,1.41269,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,"core method, oven dry",SIM_LAB,FALSE
+B4-COVER-2026,B4-COVER-2026,,soc,18.54922,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,dry combustion,SIM_LAB,FALSE
+B4-COVER-2026,B4-COVER-2026,,aggregate_stability,58.10543,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,wet sieving,SIM_LAB,FALSE
+B4-COVER-2026,B4-COVER-2026,,ph,5.70415,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:2.5 soil:water,SIM_LAB,FALSE
+B4-COVER-2026,B4-COVER-2026,,electrical_conductivity,0.19393,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,1:5 soil:water extract,SIM_LAB,FALSE
+B4-COVER-2026,B4-COVER-2026,,respiration,60.02442,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COVER,B4,CoverCrop,4,2026,simulated_tropical_soil,clay_loam,maize,CoverCrop,24 h laboratory incubation,SIM_LAB,FALSE
+B4-COMP-2025,B4-COMP-2025,,bulk_density,1.39878,g cm-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2025,simulated_tropical_soil,clay_loam,maize,Compost,"core method, oven dry",SIM_LAB,FALSE
+B4-COMP-2025,B4-COMP-2025,,soc,2.01909,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2025,simulated_tropical_soil,clay_loam,maize,Compost,dry combustion,SIM_LAB,FALSE
+B4-COMP-2025,B4-COMP-2025,,aggregate_stability,62.79063,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2025,simulated_tropical_soil,clay_loam,maize,Compost,wet sieving,SIM_LAB,FALSE
+B4-COMP-2025,B4-COMP-2025,,ph,6.09105,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2025,simulated_tropical_soil,clay_loam,maize,Compost,1:2.5 soil:water,SIM_LAB,FALSE
+B4-COMP-2025,B4-COMP-2025,,electrical_conductivity,0.259,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2025,simulated_tropical_soil,clay_loam,maize,Compost,1:5 soil:water extract,SIM_LAB,FALSE
+B4-COMP-2025,B4-COMP-2025,,respiration,66.9485,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2025,simulated_tropical_soil,clay_loam,maize,Compost,24 h laboratory incubation,SIM_LAB,FALSE
+B4-COMP-2026,B4-COMP-2026,,bulk_density,1.3859,Mg m-3,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2026,simulated_tropical_soil,clay_loam,maize,Compost,"core method, oven dry",SIM_LAB,FALSE
+B4-COMP-2026,B4-COMP-2026,,soc,21.18542,g kg-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2026,simulated_tropical_soil,clay_loam,maize,Compost,dry combustion,SIM_LAB,FALSE
+B4-COMP-2026,B4-COMP-2026,,aggregate_stability,64.35541,%,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2026,simulated_tropical_soil,clay_loam,maize,Compost,wet sieving,SIM_LAB,FALSE
+B4-COMP-2026,B4-COMP-2026,,ph,6.1106,pH,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2026,simulated_tropical_soil,clay_loam,maize,Compost,1:2.5 soil:water,SIM_LAB,FALSE
+B4-COMP-2026,B4-COMP-2026,,electrical_conductivity,0.26816,dS m-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2026,simulated_tropical_soil,clay_loam,maize,Compost,1:5 soil:water extract,SIM_LAB,FALSE
+B4-COMP-2026,B4-COMP-2026,,respiration,69.69103,mg CO2-C kg-1 d-1,0,10,cm,SIM_SITE_A,SIM_FIELD_1,B4-COMP,B4,Compost,4,2026,simulated_tropical_soil,clay_loam,maize,Compost,24 h laboratory incubation,SIM_LAB,FALSE

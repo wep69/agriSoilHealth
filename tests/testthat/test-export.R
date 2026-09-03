@@ -1,0 +1,22 @@
+test_that("CSV export preserves separate semantic tables", {
+  s <- data.frame(sample_id = rep("A", 2), indicator = c("soc", "respiration"), score = c(.8, .2))
+  z <- soilhealth_diagnose(s)
+  p <- tempfile("soilhealth-export-")
+  on.exit(unlink(p, recursive = TRUE), add = TRUE)
+  out <- soilhealth_export(z, p, "csv_bundle")
+  expect_true(file.exists(file.path(p, "diagnosis.csv")))
+  expect_true(file.exists(file.path(p, "drivers.csv")))
+  expect_true(file.exists(file.path(p, "EXPORT_MANIFEST.txt")))
+  expect_equal(out@format, "export_bundle")
+})
+
+test_that("RDS export preserves the complete typed object", {
+  s <- data.frame(sample_id = rep("A", 2), indicator = c("soc", "respiration"), score = c(.8, .2))
+  z <- soilhealth_diagnose(s)
+  f <- tempfile(fileext = ".rds")
+  on.exit(unlink(f), add = TRUE)
+  soilhealth_export(z, f, "rds")
+  expect_true(file.exists(f))
+  zz <- readRDS(f)
+  expect_true(S7::S7_inherits(zz, SoilHealthDiagnosis))
+})

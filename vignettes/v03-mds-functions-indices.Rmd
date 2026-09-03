@@ -1,0 +1,145 @@
+---
+title: "Minimum Data Sets, Soil Functions, and Integrated Indices"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Minimum Data Sets, Soil Functions, and Integrated Indices}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriSoilHealth)
+```
+
+Version 0.3.0 adds the synthesis layer after data semantics, contextual reference construction, and indicator scoring. The workflow deliberately keeps three distinct objects: the selected indicator set, the soil-function profile, and any optional integrated index.
+
+## Prepare contextual scores
+
+```{r}
+p <- system.file("extdata", "soilhealth_demo.csv", package = "agriSoilHealth")
+raw <- utils::read.csv(p, stringsAsFactors = FALSE)
+x <- soilhealth_data(raw)
+xh <- soilhealth_harmonize(x)
+ref <- soilhealth_reference_group(
+  xh,
+  group = "treatment",
+  reference = "Conventional"
+)
+scores <- soilhealth_score(xh, reference = ref)
+```
+
+The simulated demonstration has six indicators. Empirical reference scoring remains automatic only for indicators registered as monotonic `more` or `less`. pH and electrical conductivity therefore illustrate the rule that an empirical distribution cannot manufacture an agronomic optimum or acceptable range.
+
+```{r}
+table(scores@scores$indicator, scores@scores$score_status)
+```
+
+## Screen indicators and diagnose redundancy
+
+```{r}
+soilhealth_screen(scores)
+red <- soilhealth_redundancy(scores, threshold = 0.80)
+red$pairs
+```
+
+Screening is descriptive. The original score object is not modified.
+
+## Minimum data set by PCA
+
+```{r}
+mds_pca <- soilhealth_mds_pca(
+  scores,
+  cumulative = 0.80,
+  eigen_min = 1,
+  loading_fraction = 0.90,
+  corr_threshold = 0.80
+)
+mds_pca@selected
+mds_pca@diagnostics$retained_components
+```
+
+The PCA algorithm first declares which components are retained, then identifies high-loading candidates, and only then resolves high correlation among candidates. Selection is therefore reproducible from the stored settings and diagnostics.
+
+## Alternative factor and correlation-cluster MDS
+
+```{r}
+mds_factor <- soilhealth_mds_factor(scores, factors = 1, corr_threshold = 0.80)
+mds_cluster <- soilhealth_mds_cluster(scores, corr_threshold = 0.80)
+mds_factor@selected
+mds_cluster@selected
+soilhealth_mds_compare(pca = mds_pca, factor = mds_factor, cluster = mds_cluster)$pairwise
+```
+
+Common-factor analysis and correlation clustering provide independent descriptive selection strategies. Agreement between methods is reported rather than assumed, and factor loadings or cluster structure remain available in diagnostics.
+
+## Selection stability
+
+```{r}
+stability <- soilhealth_mds_stability(
+  scores,
+  B = 20,
+  method = "cluster",
+  seed = 290826,
+  corr_threshold = 0.80
+)
+stability
+```
+
+The bootstrap resamples sampling units and estimates indicator inclusion probability. This addresses MDS selection stability only. Full propagation of sampling, reference, scoring, weighting, and model uncertainty is reserved for a later package milestone.
+
+## Soil-function scores
+
+```{r}
+fun <- soilhealth_functions(scores, mds = mds_pca)
+head(fun@scores)
+soilhealth_function_profile(fun)
+```
+
+The registry permits one indicator to contribute to more than one function. This many-to-many mapping is retained explicitly and is not interpreted as statistical independence among functions.
+
+```{r}
+soilhealth_multifunction(fun, threshold = 0.70)
+```
+
+Threshold-based multifunctionality is a complementary descriptive summary. It does not replace the function profile.
+
+## Optional integrated indices
+
+Equal-weight linear synthesis can be calculated directly from the successful indicator scores.
+
+```{r}
+idx_equal <- soilhealth_index_linear(scores)
+head(idx_equal@index)
+```
+
+Data-driven weighting methods are also available, but their interpretation is deliberately restricted. PCA-derived weights describe multivariate loading structure, and entropy weights describe between-unit information dispersion. Neither represents agronomic importance.
+
+```{r}
+idx_pca <- soilhealth_index_pca(scores)
+idx_entropy <- soilhealth_index_entropy(scores)
+soilhealth_index_compare(
+  equal = idx_equal,
+  pca = idx_pca,
+  entropy = idx_entropy
+)$pairwise
+```
+
+TOPSIS is available as a relative synthesis over the observed alternatives.
+
+```{r}
+idx_topsis <- soilhealth_index_topsis(scores)
+head(idx_topsis@index)
+```
+
+## Function-level synthesis
+
+An overall summary can also be computed from soil-function scores rather than directly from indicators.
+
+```{r}
+idx_functions <- soilhealth_index_linear(fun)
+head(idx_functions@index)
+```
+
+For scientific reporting, the recommended order is indicator scores, MDS and its stability, soil-function profiles, and only then any integrated index. Version 0.4.0 adds experimental inference in a separate layer so synthesis choices remain distinct from treatment-effect modelling.
+

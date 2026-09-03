@@ -1,0 +1,10 @@
+test_that("dashboard is a static self-contained audit snapshot", {
+  s <- data.frame(sample_id = rep(c("A", "B"), each = 2), indicator = rep(c("soc", "respiration"), 2), score = c(.8, .2, .6, .4))
+  z <- soilhealth_diagnose(s)
+  f <- tempfile(fileext = ".html")
+  on.exit(unlink(f), add = TRUE)
+  out <- soilhealth_dashboard(z, file = f)
+  expect_true(file.exists(f))
+  expect_false(out@metadata$interactive)
+  expect_true(out@metadata$self_contained)
+})

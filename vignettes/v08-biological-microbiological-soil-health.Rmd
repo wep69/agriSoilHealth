@@ -1,0 +1,152 @@
+---
+title: "Biological and Microbiological Soil Health"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Biological and Microbiological Soil Health}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriSoilHealth)
+```
+
+## Scope
+
+Version 0.8.0 adds an auditable layer for biological and microbiological soil-health measurements. The layer is deliberately narrower than a raw bioinformatics workflow. It accepts laboratory measurements and already processed abundance tables, retains method provenance, and avoids automatic biological interpretations that are not defensible across protocols.
+
+The main sequence is:
+
+1. validate biological observations;
+2. calculate method-specific quantities only when required inputs are explicit;
+3. retain laboratory units and method metadata;
+4. score indicators using the context-aware scoring layer when a defensible reference or rule exists;
+5. aggregate only those scores into biological functions.
+
+## Synthetic teaching data
+
+All datasets in this vignette are deterministic simulations and are not empirical evidence.
+
+```{r data}
+bio <- utils::read.csv(system.file("extdata", "soilhealth_biology_demo.csv",
+                                   package = "agriSoilHealth"), stringsAsFactors = FALSE)
+plfa <- utils::read.csv(system.file("extdata", "soilhealth_plfa_demo.csv",
+                                    package = "agriSoilHealth"), stringsAsFactors = FALSE)
+plfa_map <- utils::read.csv(system.file("extdata", "soilhealth_plfa_marker_map.csv",
+                                        package = "agriSoilHealth"), stringsAsFactors = FALSE)
+micro <- utils::read.csv(system.file("extdata", "soilhealth_microbiome_demo.csv",
+                                     package = "agriSoilHealth"), stringsAsFactors = FALSE)
+```
+
+## Incubation respiration
+
+The respiration calculator needs cumulative gas production, dry soil mass, incubation duration, and an explicit statement of whether the gas value is CO2-C or molecular CO2.
+
+```{r respiration}
+resp <- soilhealth_respiration(
+  bio,
+  co2_col = "co2_c_mg",
+  soil_mass_col = "soil_mass_g",
+  duration_col = "duration_h",
+  co2_basis = "CO2-C"
+)
+head(resp@estimates)
+```
+
+The standardized output is mg CO2-C kg-1 dry soil d-1. If microbial biomass C is supplied in mg C kg-1, the same function can report qCO2. qCO2 remains context dependent and is not automatically treated as lower-is-better.
+
+## Microbial biomass by fumigation-extraction
+
+No universal extraction coefficient is inserted automatically. The analyst must supply the coefficient that corresponds to the analytical protocol.
+
+```{r biomass}
+mbc <- soilhealth_microbial_biomass(
+  bio,
+  fumigated_col = "c_fumigated_mgkg",
+  nonfumigated_col = "c_nonfumigated_mgkg",
+  k = 0.45,
+  element = "C"
+)
+head(mbc@estimates)
+
+mbn <- soilhealth_microbial_biomass(
+  bio,
+  fumigated_col = "n_fumigated_mgkg",
+  nonfumigated_col = "n_nonfumigated_mgkg",
+  k = 0.54,
+  element = "N"
+)
+```
+
+The coefficients above are examples supplied explicitly for the synthetic exercise. They are not package defaults.
+
+## Extracellular enzymes
+
+Enzyme activities are kept separate by default. Aggregation across enzymes is allowed only when the user declares a process mapping and the activities use compatible units and analytical methods.
+
+```{r enzymes}
+enz_long <- rbind(
+  data.frame(sample_id = bio$sample_id, enzyme = "beta_glucosidase", activity = bio$beta_glucosidase),
+  data.frame(sample_id = bio$sample_id, enzyme = "nag", activity = bio$nag),
+  data.frame(sample_id = bio$sample_id, enzyme = "phosphatase", activity = bio$phosphatase),
+  data.frame(sample_id = bio$sample_id, enzyme = "arylsulfatase", activity = bio$arylsulfatase)
+)
+enz <- soilhealth_enzymes(enz_long, unit = "umol pNP g-1 h-1")
+head(enz@estimates)
+```
+
+The package does not calculate ecological enzyme stoichiometric vectors automatically because interpretation depends on assay chemistry, substrate definitions, and environmental context.
+
+## PLFA profiles
+
+PLFA marker assignments are user supplied. The package contains no universal marker-to-group dictionary.
+
+```{r plfa}
+plfa_summary <- soilhealth_plfa(
+  plfa,
+  marker_map = plfa_map[, c("marker", "group")],
+  unit_col = "unit"
+)
+head(plfa_summary@estimates)
+```
+
+The synthetic marker labels are intentionally generic. They demonstrate the workflow without implying that a particular real phospholipid fatty acid is universally specific to one microbial group.
+
+## Processed microbiome abundances
+
+`soilhealth_microbiome()` starts from an already processed feature table. It does not perform demultiplexing, quality filtering, denoising, ASV or OTU inference, taxonomy assignment, or differential-abundance analysis.
+
+```{r microbiome}
+mic <- soilhealth_microbiome(
+  micro,
+  taxon_col = "taxon",
+  abundance_col = "abundance",
+  transform = "relative",
+  distance = "bray_curtis"
+)
+head(mic@estimates)
+head(mic@components$dissimilarity)
+```
+
+Alpha-diversity values are descriptive summaries of observed processed abundances. The function does not rarefy the input or estimate unobserved taxa. Sampling depth is retained to make this limitation visible.
+
+## From biological indicators to biological functions
+
+Raw laboratory quantities must not be averaged merely because they are biological. They first need scientifically defensible scoring rules or reference distributions.
+
+```{r biofunction}
+sc <- data.frame(
+  sample_id = rep(bio$sample_id, each = 3),
+  indicator = rep(c("respiration", "microbial_biomass_c", "beta_glucosidase"), times = nrow(bio)),
+  score = rep(c(0.65, 0.72, 0.68), times = nrow(bio))
+)
+bf <- soilhealth_biofunction(sc)
+head(bf@estimates)
+```
+
+The resulting biological-function profile remains separate from the optional integrated soil-health index. This preserves the distinction between measured processes, scoring assumptions, biological-function summaries, and whole-system synthesis.
+
+## Interpretation boundaries
+
+Biological soil measurements are strongly affected by sampling time, moisture, temperature, storage, extraction, incubation, and assay method. Enzyme activity is informative about potential nutrient transformations but should not be interpreted in isolation from soil physicochemical context. Similarly, microbial community composition is not equivalent to process rate, and the presence or relative abundance of a taxon or gene does not by itself demonstrate functional activity.

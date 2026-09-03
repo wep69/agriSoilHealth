@@ -1,0 +1,188 @@
+---
+title: "Temporal monitoring, trajectories, and detectable change"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Temporal monitoring, trajectories, and detectable change}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriSoilHealth)
+```
+
+## Monitoring is not a sequence of independent surveys
+
+Repeated measurements from the same field, plot, or monitoring point are
+linked through time. Version 0.6.0 therefore requires the monitoring unit and
+time columns to be declared explicitly. Duplicate unit-by-time responses are
+rejected rather than being interpreted as independent observations.
+
+The teaching data used below are simulated and deterministic. They are included
+only to demonstrate the workflow.
+
+```{r data}
+p <- system.file("extdata", "soilhealth_longitudinal_demo.csv",
+                 package = "agriSoilHealth")
+d <- utils::read.csv(p, stringsAsFactors = FALSE)
+soc <- d[d$indicator == "soc", ]
+head(soc[c("plot", "block", "treatment", "time", "value", "unit")])
+```
+
+## Baseline
+
+A common calendar baseline is preferable when the scientific design defines
+one. If no baseline time is supplied, the earliest defensibly ordered
+observation is used within each monitoring unit and this choice is retained in
+provenance.
+
+```{r baseline}
+b <- soilhealth_baseline(
+  soc,
+  value_col = "value",
+  unit_col = "plot",
+  time_col = "time",
+  group = c("treatment", "block"),
+  baseline_time = min(soc$time)
+)
+head(b@baseline)
+```
+
+## Paired change
+
+Absolute, relative, and percent changes are calculated within the same
+monitoring unit. Relative change is left undefined when a baseline is zero.
+
+```{r change}
+ch <- soilhealth_change(
+  soc,
+  value_col = "value",
+  unit_col = "plot",
+  time_col = "time",
+  group = "treatment",
+  baseline_time = min(soc$time),
+  followup_time = max(soc$time)
+)
+head(ch@changes)
+```
+
+A paired change table is descriptive. In a randomized experiment, a treatment
+conclusion should be based on a model that represents blocking, repeated
+measurement, and the treatment-by-time interaction rather than on separate
+within-treatment tests against baseline.
+
+## Unit-level trajectories
+
+`soilhealth_trajectory()` estimates one descriptive linear slope per monitoring
+unit. It is useful for identifying heterogeneous trajectories and for quality
+control before fitting a population-level longitudinal model.
+
+```{r trajectory}
+tr <- soilhealth_trajectory(
+  soc,
+  value_col = "value",
+  unit_col = "plot",
+  time_col = "time",
+  group = "treatment",
+  min_times = 3
+)
+head(tr@estimates)
+```
+
+These slopes are descriptive. They are not independent treatment tests and
+should not be averaged without considering the experimental design.
+
+## Monitoring summaries
+
+`soilhealth_monitor()` combines time-specific descriptive summaries, the
+baseline table, and paired first-to-last or requested changes.
+
+```{r monitor}
+mon <- soilhealth_monitor(
+  soc,
+  value_col = "value",
+  unit_col = "plot",
+  time_col = "time",
+  group = "treatment",
+  baseline_time = min(soc$time),
+  followup_time = max(soc$time)
+)
+mon@estimates
+```
+
+The reported time-specific intervals describe uncertainty around a mean under
+the observed sampling structure. They do not replace design-aware longitudinal
+inference.
+
+## Linear temporal trend
+
+For repeatedly measured plots, `soilhealth_trend()` uses `nlme` when available.
+The default `auto` engine selects a mixed trend when monitoring units repeat and
+an ordinary linear model only when units are independent across times.
+
+```{r trend, eval=FALSE}
+trend <- soilhealth_trend(
+  soc,
+  value_col = "value",
+  unit_col = "plot",
+  time_col = "time",
+  group = "treatment",
+  block = "block",
+  method = "mixed",
+  correlation = "ar1"
+)
+trend@estimates
+```
+
+For nonlinear or clearly nonstationary trajectories, a linear slope should not
+be forced merely because it is available. Version 0.6.0 deliberately limits
+this function to transparent linear trend models. More complex temporal models
+can be supplied through the broader R ecosystem and validated against the
+scientific question.
+
+## Minimum detectable mean change
+
+A small observed difference may be real but too small to distinguish from the
+within-unit variability available in a monitoring program. `soilhealth_mdc()`
+uses paired differences, sample size, Type I error, and target power to estimate
+the smallest detectable group mean change through `stats::power.t.test()`.
+
+```{r mdc}
+md <- soilhealth_mdc(
+  soc,
+  value_col = "value",
+  unit_col = "plot",
+  time_col = "time",
+  group = "treatment",
+  baseline_time = min(soc$time),
+  followup_time = max(soc$time),
+  alpha = 0.05,
+  power = 0.80
+)
+md@estimates
+```
+
+This quantity is a minimum detectable **mean** change for a paired design. It is
+not a laboratory repeatability threshold and is not an individual-sample
+classification limit.
+
+```{r classify}
+cls <- soilhealth_change_classify(md, direction = "higher_better")
+cls@estimates
+```
+
+The direction must be justified for the analysed outcome. For example, higher
+soil organic carbon may be interpreted as beneficial within an appropriate
+context, whereas lower bulk density can be beneficial only within texture- and
+depth-dependent bounds.
+
+## Connecting 0.6.0 to the earlier uncertainty layer
+
+The temporal functions do not replace the 0.5.0 uncertainty tools. A complete
+analysis may use `soilhealth_propagate()` to repeat baseline construction,
+scoring, MDS selection, function aggregation, index calculation, and the
+monitoring estimand within each resampled dataset. This is preferable when the
+scientific conclusion depends on uncertainty accumulated across the full
+workflow.
+

@@ -1,0 +1,146 @@
+---
+title: "Integrated diagnosis, explainability, reporting, and interoperability"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Integrated diagnosis, explainability, reporting, and interoperability}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriSoilHealth)
+```
+
+## Scope of version 0.9.0
+
+Version 0.9.0 consolidates the analytical layers built from 0.1.0 through 0.8.0 into an auditable diagnostic and reporting workflow. It does not replace the underlying indicator scores, soil-function profiles, experimental models, uncertainty analyses, monitoring results, spatial products, or biological measurements.
+
+A central rule is preserved: an overall soil-health condition is reported only when the analyst explicitly supplies a `SoilHealthIndex`. If no index is supplied, the diagnosis remains profile based.
+
+## A small deterministic score profile
+
+The following scores are synthetic teaching values. They are not experimental evidence.
+
+```{r}
+scores <- data.frame(
+  sample_id = rep(c("M01", "M02", "M03"), each = 5),
+  indicator = rep(c("soc", "aggregate_stability", "respiration", "bulk_density", "ph"), 3),
+  score = c(
+    0.82, 0.76, 0.48, 0.62, 0.72,
+    0.67, 0.58, 0.31, 0.44, 0.69,
+    0.91, 0.84, 0.73, 0.78, 0.80
+  )
+)
+```
+
+## Profile-only diagnosis
+
+```{r}
+d_profile <- soilhealth_diagnose(scores)
+d_profile@diagnosis
+```
+
+Because no index was supplied, `overall_score` is missing and `overall_condition` is `profile_only_no_integrated_index`. This is intentional.
+
+## Explicit integrated diagnosis
+
+An integrated index may be calculated separately when the scientific question justifies that synthesis.
+
+```{r}
+idx <- soilhealth_index(scores, method = "weighted_mean", id_col = "sample_id")
+d <- soilhealth_diagnose(
+  scores,
+  index = idx,
+  thresholds = c(0.25, 0.50, 0.75),
+  labels = c("critical", "low", "moderate", "good")
+)
+d@diagnosis
+```
+
+The index does not replace the component profile. Both are retained in the diagnosis object. The four condition labels above are explicit teaching settings, not universal agronomic thresholds.
+
+## Diagnostic attribution and limiting components
+
+```{r}
+soilhealth_drivers(scores)
+soilhealth_limiting(scores, threshold = 0.50, top_n = 2)
+```
+
+`attained_contribution` represents the weighted share of the available component score. `limiting_pressure` represents the corresponding weighted deficit to the upper score bound. These are descriptive diagnostic attributions. They are not causal effects.
+
+## Plain-language explanation
+
+```{r}
+soilhealth_explain(d)
+```
+
+The explanation is deliberately concise and always includes the non-causal interpretation of component attribution.
+
+## Standard tables and plots
+
+```{r}
+soilhealth_table(d, "diagnosis")
+soilhealth_table(d, "limitations")
+```
+
+```{r plot-profile, fig.width=7, fig.height=5}
+soilhealth_plot(d, "profile", id = "M01")
+```
+
+## Provenance and interoperable tables
+
+```{r}
+soilhealth_provenance(d)
+head(soilhealth_as_tidy(d, "components"))
+```
+
+These functions return plain data frames so that results can be passed to other R packages without discarding the typed source object.
+
+## Reports
+
+Markdown and self-contained HTML reports do not require an additional reporting framework.
+
+```{r eval=FALSE}
+soilhealth_report(d, format = "markdown", file = "soil-health-report.md")
+soilhealth_report(d, format = "html", file = "soil-health-report.html")
+```
+
+DOCX and PDF rendering are optional and use `rmarkdown` plus the local Pandoc and, for PDF, LaTeX toolchain.
+
+```{r eval=FALSE}
+soilhealth_report(d, format = "docx", file = "soil-health-report.docx")
+soilhealth_report(d, format = "pdf", file = "soil-health-report.pdf")
+```
+
+## Static dashboard
+
+```{r eval=FALSE}
+soilhealth_dashboard(d, file = "soil-health-dashboard.html")
+```
+
+The dashboard is a static, self-contained audit snapshot. It is not a reactive application and does not add hidden recalculation.
+
+## Export
+
+```{r eval=FALSE}
+soilhealth_export(d, "soil-health-export", format = "csv_bundle")
+soilhealth_export(d, "soil-health-diagnosis.rds", format = "rds")
+```
+
+The CSV bundle preserves diagnosis, components, drivers, limitations, uncertainty, and provenance as separate files. The RDS route preserves the full typed R object.
+
+## Recommended reporting sequence
+
+A defensible workflow is therefore:
+
+1. validate sampling and experimental structure;
+2. harmonise methods and units;
+3. define context and reference populations;
+4. score indicators transparently;
+5. evaluate redundancy and MDS stability when reduction is needed;
+6. report soil-function profiles;
+7. create an integrated index only if scientifically justified;
+8. carry experimental, temporal, spatial, and biological uncertainty through the appropriate layer;
+9. diagnose limitations and diagnostic contributions;
+10. export or report the complete auditable result.

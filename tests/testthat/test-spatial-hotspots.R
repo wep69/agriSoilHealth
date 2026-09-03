@@ -1,0 +1,10 @@
+test_that("local spatial diagnostics adjust p values and classify clusters", {
+  skip_if_not_installed("sf")
+  skip_if_not_installed("spdep")
+  x <- make_spatial_object()
+  h <- soilhealth_hotspots(x, k = 4, p_adjust = "BH")
+  expect_equal(h@method, "hotspots")
+  expect_true(all(c("local_moran_i", "local_moran_p_adjusted", "cluster") %in% names(h@predictions)))
+  expect_true(all(h@predictions$local_moran_p_adjusted >= 0 & h@predictions$local_moran_p_adjusted <= 1, na.rm = TRUE))
+  expect_true(all(h@predictions$cluster %in% c("not_significant", "high_high", "low_low", "high_low", "low_high")))
+})

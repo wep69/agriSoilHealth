@@ -1,0 +1,12 @@
+test_that("empirical variogram and fitted model retain provenance", {
+  skip_if_not_installed("sf")
+  skip_if_not_installed("gstat")
+  x <- make_spatial_object()
+  v <- soilhealth_variogram(x)
+  expect_equal(v@method, "variogram")
+  expect_true(nrow(v@variogram) > 1)
+  m <- soilhealth_spatial_model(v, model = "Exp")
+  expect_equal(m@method, "spatial_model")
+  expect_true(inherits(m@model, "variogramModel"))
+  expect_equal(m@metadata$variogram_model, "Exp")
+})
