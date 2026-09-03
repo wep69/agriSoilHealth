@@ -32,6 +32,12 @@ articles:
   - v09-integrated-diagnosis-reporting
 
 reference:
+- title: Package
+  contents:
+  - agriSoilHealth-package
+  - SoilHealthData
+  - SoilHealthDiagnosis
+  - SoilHealthReport
 - title: Data and design
   contents:
   - soilhealth_data
@@ -67,5 +73,10 @@ reference:
   contents:
   - soilhealth_diagnose
   - soilhealth_report
+- title: Indicators and validation
+  contents:
+  - soilhealth_indicators
+  - soilhealth_validate
+
 
 
