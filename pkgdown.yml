@@ -1,0 +1,19 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  v00-overview: v00-overview.html
+  v01-data-design-and-qc: v01-data-design-and-qc.html
+  v02-context-reference-scoring: v02-context-reference-scoring.html
+  v03-mds-functions-indices: v03-mds-functions-indices.html
+  v04-experimental-inference: v04-experimental-inference.html
+  v05-uncertainty-sensitivity: v05-uncertainty-sensitivity.html
+  v06-temporal-monitoring: v06-temporal-monitoring.html
+  v07-spatial-soil-health: v07-spatial-soil-health.html
+  v08-biological-microbiological-soil-health: v08-biological-microbiological-soil-health.html
+  v09-integrated-diagnosis-reporting: v09-integrated-diagnosis-reporting.html
+  v10-foundations-to-advanced-tutorial: v10-foundations-to-advanced-tutorial.html
+last_built: 2026-09-03T02:30Z
+urls:
+  reference: https://wep69.github.io/agriSoilHealth/reference
+  article: https://wep69.github.io/agriSoilHealth/articles
