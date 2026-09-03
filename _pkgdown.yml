@@ -42,7 +42,7 @@ reference:
   contents:
   - soilhealth_context
   - soilhealth_reference
-  - soilhealth_scoring
+  - soilhealth_score
 - title: MDS and functions
   contents:
   - soilhealth_mds
@@ -67,3 +67,4 @@ reference:
   contents:
   - soilhealth_diagnosis
   - soilhealth_reporting
+
