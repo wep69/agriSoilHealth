@@ -253,7 +253,7 @@ soilhealth_provenance(d)
 #> 13                          uncertainty_aligned
 #>                                value
 #> 1                              1.0.0
-#> 2            2026-09-03 04:09:49 UTC
+#> 2            2026-09-03 04:38:00 UTC
 #> 3               integrated_diagnosis
 #> 4                                  1
 #> 5                          sample_id

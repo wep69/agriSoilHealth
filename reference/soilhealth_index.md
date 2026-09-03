@@ -117,7 +117,7 @@ soilhealth_index(d)
 #>  .. $ weight : num  0.333 0.333 0.333
 #>  @ metadata:List of 7
 #>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:08:48 UTC"
+#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -136,7 +136,7 @@ soilhealth_index_linear(d)
 #>  .. $ weight : num  0.333 0.333 0.333
 #>  @ metadata:List of 7
 #>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:08:48 UTC"
+#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -155,7 +155,7 @@ soilhealth_index_pca(d)
 #>  .. $ weight : num  0.333 0.333 0.333
 #>  @ metadata:List of 7
 #>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:08:48 UTC"
+#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -174,7 +174,7 @@ soilhealth_index_entropy(d)
 #>  .. $ weight : num  0.336 0.171 0.493
 #>  @ metadata:List of 7
 #>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:08:48 UTC"
+#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -193,7 +193,7 @@ soilhealth_index_fuzzy(d)
 #>  .. $ weight : num  0.333 0.333 0.333
 #>  @ metadata:List of 8
 #>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:08:48 UTC"
+#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -213,7 +213,7 @@ soilhealth_index_topsis(d)
 #>  .. $ weight : num  0.333 0.333 0.333
 #>  @ metadata:List of 7
 #>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:08:48 UTC"
+#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -230,7 +230,7 @@ soilhealth_index_custom(d, mean)
 #>  @ weights :'data.frame':    0 obs. of  0 variables
 #>  @ metadata:List of 7
 #>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:08:48 UTC"
+#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"

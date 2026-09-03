@@ -44,7 +44,7 @@ soilhealth_metadata(x)
 #> [1] "1.0.0"
 #> 
 #> $created
-#> [1] "2026-09-03 04:09:52 UTC"
+#> [1] "2026-09-03 04:38:02 UTC"
 #> 
 #> $source
 #> [1] "user"
@@ -750,7 +750,7 @@ soilhealth_provenance(diagnosis)
 #> 13                          uncertainty_aligned
 #>                                value
 #> 1                              1.0.0
-#> 2            2026-09-03 04:09:54 UTC
+#> 2            2026-09-03 04:38:04 UTC
 #> 3               integrated_diagnosis
 #> 4                                  1
 #> 5                          sample_id

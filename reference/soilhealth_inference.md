@@ -396,7 +396,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  ..  .. ..- attr(*, "order")= int [1:3] 1 1 2
 #>  ..  .. ..- attr(*, "intercept")= int 1
 #>  ..  .. ..- attr(*, "response")= int 1
-#>  ..  .. ..- attr(*, ".Environment")=<environment: 0x564c270686f0> 
+#>  ..  .. ..- attr(*, ".Environment")=<environment: 0x55e95c8900e8> 
 #>  ..  .. ..- attr(*, "predvars")= language list(value, whole_trt, sub_trt)
 #>  ..  .. ..- attr(*, "dataClasses")= Named chr [1:3] "numeric" "factor" "factor"
 #>  ..  .. .. ..- attr(*, "names")= chr [1:3] "value" "whole_trt" "sub_trt"
@@ -468,7 +468,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  .. $ p-value: num  0.00 1.36e-04 7.64e-10 5.53e-04
 #>  @ metadata     :List of 12
 #>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:08:48 UTC"
+#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
 #>  .. $ source            : chr "splitplot_model"
 #>  .. $ provenance_version: int 1
 #>  .. $ design            : list()

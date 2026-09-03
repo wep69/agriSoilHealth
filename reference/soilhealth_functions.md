@@ -130,7 +130,7 @@ soilhealth_function_score(d, mapping = m)
 #>  @ method  : chr "weighted_mean"
 #>  @ metadata:List of 7
 #>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:08:47 UTC"
+#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
 #>  .. $ source            : chr "soil_functions"
 #>  .. $ provenance_version: int 1
 #>  .. $ id_col            : chr "sample_id"
