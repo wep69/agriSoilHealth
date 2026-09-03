@@ -195,7 +195,7 @@ soilhealth_metadata(ref_conv)
 #> [1] "1.0.0"
 #> 
 #> $created
-#> [1] "2026-09-03 02:31:42 UTC"
+#> [1] "2026-09-03 04:09:14 UTC"
 #> 
 #> $source
 #> [1] "reference"
@@ -228,7 +228,7 @@ soilhealth_metadata(sc)
 #> [1] "1.0.0"
 #> 
 #> $created
-#> [1] "2026-09-03 02:31:42 UTC"
+#> [1] "2026-09-03 04:09:14 UTC"
 #> 
 #> $source
 #> [1] "scoring"

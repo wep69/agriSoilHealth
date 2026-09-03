@@ -223,7 +223,7 @@ soilhealth_score(d, reference = ref)
 #>  .. .. .. $ reference: NULL
 #>  ..  ..@ metadata:List of 9
 #>  .. .. .. $ package_version    : chr "1.0.0"
-#>  .. .. .. $ created            : chr "2026-09-03 02:31:19 UTC"
+#>  .. .. .. $ created            : chr "2026-09-03 04:08:50 UTC"
 #>  .. .. .. $ source             : chr "reference"
 #>  .. .. .. $ provenance_version : int 1
 #>  .. .. .. $ type               : chr "local"
@@ -235,7 +235,7 @@ soilhealth_score(d, reference = ref)
 #>  .. $ strata: chr [1:4] "texture" "depth_top" "depth_bottom" "depth_unit"
 #>  @ metadata :List of 8
 #>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 02:31:19 UTC"
+#>  .. $ created           : chr "2026-09-03 04:08:50 UTC"
 #>  .. $ source            : chr "scoring"
 #>  .. $ provenance_version: int 1
 #>  .. $ method            : chr "percentile"
@@ -265,7 +265,7 @@ soilhealth_score(d, method = "rules", rules = list(soc = list(type = "more", low
 #>  @ reference: list()
 #>  @ metadata :List of 8
 #>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 02:31:19 UTC"
+#>  .. $ created           : chr "2026-09-03 04:08:50 UTC"
 #>  .. $ source            : chr "scoring"
 #>  .. $ provenance_version: int 1
 #>  .. $ method            : chr "rules"
