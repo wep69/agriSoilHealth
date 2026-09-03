@@ -50,7 +50,7 @@ reference:
   - soilhealth_index
 - title: Inference
   contents:
-  - soilhealth_inference
+  - soilhealth_model
 - title: Uncertainty
   contents:
   - soilhealth_uncertainty
@@ -65,6 +65,7 @@ reference:
   - soilhealth_biology
 - title: Diagnosis and reporting
   contents:
-  - soilhealth_diagnosis
-  - soilhealth_reporting
+  - soilhealth_diagnose
+  - soilhealth_report
+
 
