@@ -10,3 +10,7 @@
 *.Rbuildignore text eol=lf
 *.gitignore text eol=lf
 *.qmd text eol=lf
+
+cheatsheet/*.html binary
+cheatsheet/*.qmd text eol=lf
+
