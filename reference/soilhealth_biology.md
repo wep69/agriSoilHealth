@@ -417,7 +417,7 @@ soilhealth_biology(bio_long)
 #>  @ unit      : chr "mixed"
 #>  @ metadata  : List of 10
 #>  .. $ package_version              : chr "1.2.0"
-#>  .. $ created                      : chr "2026-12-23 03:18:06 UTC"
+#>  .. $ created                      : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                       : chr "biology_biology"
 #>  .. $ provenance_version           : int 1
 #>  .. $ id_col                       : chr "sample_id"
@@ -561,7 +561,7 @@ soilhealth_biology(bio_long, id_col = "sample_id", strict_registry = TRUE)
 #>  @ unit      : chr "mixed"
 #>  @ metadata  : List of 10
 #>  .. $ package_version              : chr "1.2.0"
-#>  .. $ created                      : chr "2026-12-23 03:18:06 UTC"
+#>  .. $ created                      : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                       : chr "biology_biology"
 #>  .. $ provenance_version           : int 1
 #>  .. $ id_col                       : chr "sample_id"
@@ -708,7 +708,7 @@ soilhealth_biology(bio_rep, replicate_col = "replicate")
 #>  @ unit      : chr "mixed"
 #>  @ metadata  : List of 11
 #>  .. $ package_version              : chr "1.2.0"
-#>  .. $ created                      : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                      : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                       : chr "biology_biology"
 #>  .. $ provenance_version           : int 1
 #>  .. $ id_col                       : chr "sample_id"
@@ -740,7 +740,7 @@ soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass",
 #>  @ unit      : chr "mg CO2-C kg-1 d-1"
 #>  @ metadata  : List of 11
 #>  .. $ package_version       : chr "1.2.0"
-#>  .. $ created               : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created               : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                : chr "biology_respiration"
 #>  .. $ provenance_version    : int 1
 #>  .. $ id_col                : chr "sample_id"
@@ -770,7 +770,7 @@ soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass",
 #>  @ unit      : chr "mg CO2-C kg-1 d-1"
 #>  @ metadata  : List of 11
 #>  .. $ package_version       : chr "1.2.0"
-#>  .. $ created               : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created               : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                : chr "biology_respiration"
 #>  .. $ provenance_version    : int 1
 #>  .. $ id_col                : chr "sample_id"
@@ -798,7 +798,7 @@ soilhealth_respiration(transform(inc, co2 = co2 * 44/12), co2_col = "co2",
 #>  @ unit      : chr "mg CO2-C kg-1 d-1"
 #>  @ metadata  : List of 11
 #>  .. $ package_version       : chr "1.2.0"
-#>  .. $ created               : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created               : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                : chr "biology_respiration"
 #>  .. $ provenance_version    : int 1
 #>  .. $ id_col                : chr "sample_id"
@@ -830,7 +830,7 @@ soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf"
 #>  @ unit      : chr "mg C kg-1"
 #>  @ metadata  : List of 10
 #>  .. $ package_version                           : chr "1.2.0"
-#>  .. $ created                                   : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                                   : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                                    : chr "biology_microbial_biomass"
 #>  .. $ provenance_version                        : int 1
 #>  .. $ id_col                                    : chr "sample_id"
@@ -858,7 +858,7 @@ soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf"
 #>  @ unit      : chr "mg N kg-1"
 #>  @ metadata  : List of 10
 #>  .. $ package_version                           : chr "1.2.0"
-#>  .. $ created                                   : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                                   : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                                    : chr "biology_microbial_biomass"
 #>  .. $ provenance_version                        : int 1
 #>  .. $ id_col                                    : chr "sample_id"
@@ -886,7 +886,7 @@ soilhealth_microbial_biomass(transform(fe, fum = c(55, 220)), fumigated_col = "f
 #>  @ unit      : chr "mg C kg-1"
 #>  @ metadata  : List of 10
 #>  .. $ package_version                           : chr "1.2.0"
-#>  .. $ created                                   : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                                   : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                                    : chr "biology_microbial_biomass"
 #>  .. $ provenance_version                        : int 1
 #>  .. $ id_col                                    : chr "sample_id"
@@ -928,7 +928,7 @@ soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1")
 #>  @ unit      : chr "umol pNP g-1 h-1"
 #>  @ metadata  : List of 9
 #>  .. $ package_version                      : chr "1.2.0"
-#>  .. $ created                              : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                              : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                               : chr "biology_enzymes"
 #>  .. $ provenance_version                   : int 1
 #>  .. $ id_col                               : chr "sample_id"
@@ -970,7 +970,7 @@ soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1", method = "synthetic_assay",
 #>  @ unit      : chr "umol pNP g-1 h-1"
 #>  @ metadata  : List of 9
 #>  .. $ package_version                      : chr "1.2.0"
-#>  .. $ created                              : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                              : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                               : chr "biology_enzymes"
 #>  .. $ provenance_version                   : int 1
 #>  .. $ id_col                               : chr "sample_id"
@@ -1008,7 +1008,7 @@ soilhealth_enzymes(subset(enz, enzyme == "beta_glucosidase"), unit = "umol pNP g
 #>  @ unit      : chr "umol pNP g-1 h-1"
 #>  @ metadata  : List of 9
 #>  .. $ package_version                      : chr "1.2.0"
-#>  .. $ created                              : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                              : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                               : chr "biology_enzymes"
 #>  .. $ provenance_version                   : int 1
 #>  .. $ id_col                               : chr "sample_id"
@@ -1049,7 +1049,7 @@ soilhealth_plfa(pl, marker_map = pm, unit = "nmol g-1")
 #>  @ unit      : chr "nmol g-1"
 #>  @ metadata  : List of 10
 #>  .. $ package_version                 : chr "1.2.0"
-#>  .. $ created                         : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                         : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                          : chr "biology_plfa"
 #>  .. $ provenance_version              : int 1
 #>  .. $ id_col                          : chr "sample_id"
@@ -1086,7 +1086,7 @@ soilhealth_plfa(subset(pl, marker != "M3"), marker_map = pm, unit = "nmol g-1")
 #>  @ unit      : chr "nmol g-1"
 #>  @ metadata  : List of 10
 #>  .. $ package_version                 : chr "1.2.0"
-#>  .. $ created                         : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                         : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                          : chr "biology_plfa"
 #>  .. $ provenance_version              : int 1
 #>  .. $ id_col                          : chr "sample_id"
@@ -1124,7 +1124,7 @@ soilhealth_plfa(transform(pl, marker = ifelse(marker == "M3", "UNKNOWN", marker)
 #>  @ unit      : chr "nmol g-1"
 #>  @ metadata  : List of 10
 #>  .. $ package_version                 : chr "1.2.0"
-#>  .. $ created                         : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                         : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                          : chr "biology_plfa"
 #>  .. $ provenance_version              : int 1
 #>  .. $ id_col                          : chr "sample_id"
@@ -1161,7 +1161,7 @@ soilhealth_diversity(ab)
 #>  @ unit      : chr "dimensionless"
 #>  @ metadata  : List of 11
 #>  .. $ package_version          : chr "1.2.0"
-#>  .. $ created                  : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                  : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                   : chr "biology_diversity"
 #>  .. $ provenance_version       : int 1
 #>  .. $ id_col                   : chr "sample_id"
@@ -1192,7 +1192,7 @@ soilhealth_diversity(ab, measures = c("richness", "shannon"))
 #>  @ unit      : chr "dimensionless"
 #>  @ metadata  : List of 11
 #>  .. $ package_version          : chr "1.2.0"
-#>  .. $ created                  : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                  : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                   : chr "biology_diversity"
 #>  .. $ provenance_version       : int 1
 #>  .. $ id_col                   : chr "sample_id"
@@ -1223,7 +1223,7 @@ soilhealth_diversity(ab, measures = c("shannon", "pielou"), log_base = 2)
 #>  @ unit      : chr "dimensionless"
 #>  @ metadata  : List of 11
 #>  .. $ package_version          : chr "1.2.0"
-#>  .. $ created                  : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                  : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                   : chr "biology_diversity"
 #>  .. $ provenance_version       : int 1
 #>  .. $ id_col                   : chr "sample_id"
@@ -1265,7 +1265,7 @@ soilhealth_microbiome(ab)
 #>  @ unit      : chr "relative_abundance"
 #>  @ metadata  : List of 13
 #>  .. $ package_version        : chr "1.2.0"
-#>  .. $ created                : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                 : chr "biology_microbiome"
 #>  .. $ provenance_version     : int 1
 #>  .. $ id_col                 : chr "sample_id"
@@ -1307,7 +1307,7 @@ soilhealth_microbiome(ab, transform = "none", distance = "none")
 #>  @ unit      : chr "processed_abundance"
 #>  @ metadata  : List of 13
 #>  .. $ package_version        : chr "1.2.0"
-#>  .. $ created                : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                 : chr "biology_microbiome"
 #>  .. $ provenance_version     : int 1
 #>  .. $ id_col                 : chr "sample_id"
@@ -1349,7 +1349,7 @@ soilhealth_microbiome(ab, transform = "relative", distance = "jaccard")
 #>  @ unit      : chr "relative_abundance"
 #>  @ metadata  : List of 13
 #>  .. $ package_version        : chr "1.2.0"
-#>  .. $ created                : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                 : chr "biology_microbiome"
 #>  .. $ provenance_version     : int 1
 #>  .. $ id_col                 : chr "sample_id"
@@ -1394,7 +1394,7 @@ soilhealth_biofunction(sc)
 #>  @ unit      : chr "score_0_1"
 #>  @ metadata  : List of 7
 #>  .. $ package_version                : chr "1.2.0"
-#>  .. $ created                        : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                        : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                         : chr "biology_biofunction"
 #>  .. $ provenance_version             : int 1
 #>  .. $ id_col                         : chr "sample_id"
@@ -1428,7 +1428,7 @@ soilhealth_biofunction(sc, id_col = "sample_id")
 #>  @ unit      : chr "score_0_1"
 #>  @ metadata  : List of 7
 #>  .. $ package_version                : chr "1.2.0"
-#>  .. $ created                        : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                        : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                         : chr "biology_biofunction"
 #>  .. $ provenance_version             : int 1
 #>  .. $ id_col                         : chr "sample_id"
@@ -1464,7 +1464,7 @@ soilhealth_biofunction(subset(sc, indicator != "beta_glucosidase"), mapping = bm
 #>  @ unit      : chr "score_0_1"
 #>  @ metadata  : List of 7
 #>  .. $ package_version                : chr "1.2.0"
-#>  .. $ created                        : chr "2026-12-23 03:18:07 UTC"
+#>  .. $ created                        : chr "2026-12-23 03:22:03 UTC"
 #>  .. $ source                         : chr "biology_biofunction"
 #>  .. $ provenance_version             : int 1
 #>  .. $ id_col                         : chr "sample_id"

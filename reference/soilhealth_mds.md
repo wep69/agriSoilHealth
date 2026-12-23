@@ -249,7 +249,7 @@ soilhealth_mds_pca(d, value_col = "score")
 #>  ..  ..$ value_col       : chr "score"
 #>  @ metadata   : List of 4
 #>  .. $ package_version   : chr "1.2.0"
-#>  .. $ created           : chr "2026-12-23 03:18:10 UTC"
+#>  .. $ created           : chr "2026-12-23 03:22:06 UTC"
 #>  .. $ source            : chr "mds_pca"
 #>  .. $ provenance_version: int 1
 # Factor analysis requires a non-singular correlation matrix; the synthetic
@@ -302,7 +302,7 @@ soilhealth_mds_factor(d_factor, value_col = "score", factors = 1)
 #>  ..  ..$ value_col       : chr "score"
 #>  @ metadata   : List of 4
 #>  .. $ package_version   : chr "1.2.0"
-#>  .. $ created           : chr "2026-12-23 03:18:10 UTC"
+#>  .. $ created           : chr "2026-12-23 03:22:06 UTC"
 #>  .. $ source            : chr "mds_factor"
 #>  .. $ provenance_version: int 1
 soilhealth_mds_cluster(d, value_col = "score", corr_threshold = 0.7)
@@ -339,7 +339,7 @@ soilhealth_mds_cluster(d, value_col = "score", corr_threshold = 0.7)
 #>  .. $ value_col         : chr "score"
 #>  @ metadata   : List of 4
 #>  .. $ package_version   : chr "1.2.0"
-#>  .. $ created           : chr "2026-12-23 03:18:10 UTC"
+#>  .. $ created           : chr "2026-12-23 03:22:06 UTC"
 #>  .. $ source            : chr "mds_cluster"
 #>  .. $ provenance_version: int 1
 soilhealth_mds(d, method = "pca", value_col = "score")
@@ -384,7 +384,7 @@ soilhealth_mds(d, method = "pca", value_col = "score")
 #>  ..  ..$ value_col       : chr "score"
 #>  @ metadata   : List of 4
 #>  .. $ package_version   : chr "1.2.0"
-#>  .. $ created           : chr "2026-12-23 03:18:10 UTC"
+#>  .. $ created           : chr "2026-12-23 03:22:06 UTC"
 #>  .. $ source            : chr "mds_pca"
 #>  .. $ provenance_version: int 1
 soilhealth_mds_stability(d, B = 20, method = "cluster", value_col = "score")

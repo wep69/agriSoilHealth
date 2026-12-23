@@ -69,7 +69,7 @@ s@metadata
 #> [1] "1.2.0"
 #> 
 #> $created
-#> [1] "2026-12-23 03:18:55 UTC"
+#> [1] "2026-12-23 03:22:50 UTC"
 #> 
 #> $source
 #> [1] "spatial_analysis"
