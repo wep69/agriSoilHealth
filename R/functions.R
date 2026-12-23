@@ -147,7 +147,7 @@ soilhealth_function_profile <- function(x, by = NULL) {
   d <- x@scores
   if (!is.null(by)) .sh_assert_columns(d, by, "profile grouping columns")
   grp <- c(by, "function_name")
-  key <- do.call(interaction, c(d[grp], list(drop = TRUE, lex.order = TRUE)))
+  key <- .sh_safe_key(d, grp)
   spl <- split(seq_len(nrow(d)), key)
   rows <- lapply(spl, function(ii) {
     z <- d$function_score[ii]; z <- z[is.finite(z)]

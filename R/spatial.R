@@ -217,7 +217,109 @@ soilhealth_variogram <- function(x, formula = NULL, cutoff = NULL, width = NULL,
                                                                   tol_hor = tol_hor)))
 }
 
+# Empirical starting values for variogram fitting. Pure logic over the
+# binned empirical variogram (dist/gamma columns), testable without
+# gstat. User-supplied values (non-NA) are always respected; missing
+# ones are filled from the empirical variogram instead of being left
+# as NA for gstat to guess: sill = largest binned semivariance,
+# nugget = first-bin semivariance capped at half the sill (the first
+# bin already contains spatial variation, and a decreasing empirical
+# variogram must not swallow the whole sill), psill = sill - nugget,
+# range = first distance reaching nugget + half the psill (the
+# half-sill distance), falling back to a third of the largest lag.
+# These are starting values only; they do not fix a variogram whose
+# sill is not reached within the cutoff (for example under a trend),
+# which is why non-convergence is captured and reported separately.
+.sh_variogram_initial <- function(variogram, nugget = NA_real_,
+                                  psill = NA_real_, range = NA_real_) {
+  if (!is.data.frame(variogram) ||
+      !all(c("dist", "gamma") %in% names(variogram))) {
+    stop("`variogram` must be a data frame with `dist` and `gamma` columns.",
+         call. = FALSE)
+  }
+  vg <- variogram[is.finite(variogram$dist) & is.finite(variogram$gamma) &
+                    variogram$dist >= 0 & variogram$gamma >= 0, ,
+                  drop = FALSE]
+  if ("np" %in% names(vg)) vg <- vg[!is.finite(vg$np) | vg$np > 0, , drop = FALSE]
+  if (!nrow(vg)) {
+    stop("The empirical variogram has no finite non-negative lag bins to derive starting values from.",
+         call. = FALSE)
+  }
+  vg <- vg[order(vg$dist), , drop = FALSE]
+  sill <- max(vg$gamma)
+  max_dist <- max(vg$dist)
+  source <- c(nugget = "user", psill = "user", range = "user")
+  if (is.na(nugget)) {
+    nugget <- if (sill > 0) min(vg$gamma[1L], 0.5 * sill) else 0
+    source[["nugget"]] <- "empirical_first_bin_capped_at_half_sill"
+  }
+  if (is.na(psill)) {
+    psill <- sill - nugget
+    if (!is.finite(psill) || psill <= 0) {
+      psill <- max(0.05 * sill, .Machine$double.eps)
+    }
+    source[["psill"]] <- "empirical_sill_minus_nugget"
+  }
+  if (is.na(range)) {
+    target <- nugget + 0.5 * psill
+    reached <- which(vg$dist > 0 & vg$gamma >= target)
+    range <- if (length(reached)) vg$dist[reached[1L]] else max_dist / 3
+    if (!is.finite(range) || range <= 0) {
+      positive <- vg$dist[vg$dist > 0]
+      range <- if (length(positive)) min(positive) else 1
+    }
+    source[["range"]] <- "empirical_half_sill_distance"
+  }
+  list(nugget = as.numeric(nugget), psill = as.numeric(psill),
+       range = as.numeric(range), sill = as.numeric(sill),
+       max_distance = as.numeric(max_dist),
+       initial_parameters = data.frame(
+         parameter = c("nugget", "psill", "range"),
+         value = c(as.numeric(nugget), as.numeric(psill),
+                   as.numeric(range)),
+         source = unname(source[c("nugget", "psill", "range")]),
+         stringsAsFactors = FALSE))
+}
+
+# Run a variogram fit, capturing gstat's non-convergence warning so it
+# can be re-emitted as a package warning with context and recorded as
+# a status, instead of surfacing as a bare optimiser message. Only the
+# "No convergence after N iterations" warning is muffled (and then
+# re-emitted by the caller); every other warning propagates untouched.
+# Pure logic: `fun` is any zero-argument function, so tests can mock
+# the gstat warning without gstat installed.
+.sh_capture_variogram_fit <- function(fun) {
+  if (!is.function(fun)) stop("`fun` must be a function.", call. = FALSE)
+  warnings_seen <- character()
+  value <- withCallingHandlers(
+    fun(),
+    warning = function(w) {
+      msg <- conditionMessage(w)
+      warnings_seen <<- c(warnings_seen, msg)
+      if (grepl("No convergence after [0-9]+ iterations", msg)) {
+        invokeRestart("muffleWarning")
+      }
+    })
+  converged <- !any(grepl("No convergence after [0-9]+ iterations",
+                          warnings_seen))
+  list(value = value, converged = converged,
+       status = if (converged) "converged" else "no_convergence",
+       warnings = warnings_seen)
+}
+
 #' Fit a geostatistical variogram model
+#'
+#' Initial `nugget`/`psill`/`range` values that are not supplied are
+#' derived from the empirical variogram (first-bin semivariance capped
+#' at half the sill, sill minus nugget, and the half-sill distance)
+#' and recorded in `metadata$initial_parameters` with their source;
+#' supplied values are always respected. If gstat reports
+#' non-convergence, it is re-emitted as a package warning with context
+#' and recorded in `metadata$variogram_fit_status`
+#' (`"no_convergence"`), `metadata$variogram_fit_warnings` and the
+#' `fit_converged` diagnostic; the fitted parameters are then not
+#' reliable without further inspection (for example a sill not reached
+#' within the cutoff, or an unmodelled trend).
 #'
 #' @param x A `SoilHealthSpatial` object containing an empirical variogram.
 #' @param model Variogram family passed to `gstat::vgm()`.
@@ -246,17 +348,47 @@ soilhealth_spatial_model <- function(x, model = c("Sph", "Exp", "Gau", "Mat"),
   if (!is.na(range0) && range0 <= 0) stop("`range` must be positive when supplied.", call. = FALSE)
   fit_method <- as.integer(fit_method)
   if (length(fit_method) != 1L || is.na(fit_method) || fit_method < 0L) stop("`fit_method` must be one non-negative integer.", call. = FALSE)
-  initial <- gstat::vgm(psill = psill0, model = model, range = range0, nugget = nugget0)
-  fit <- gstat::fit.variogram(x@variogram, model = initial, fit.method = fit_method)
+  start <- .sh_variogram_initial(x@variogram, nugget = nugget0,
+                                 psill = psill0, range = range0)
+  initial <- gstat::vgm(psill = start$psill, model = model,
+                        range = start$range, nugget = start$nugget)
+  captured <- .sh_capture_variogram_fit(function() {
+    gstat::fit.variogram(x@variogram, model = initial,
+                         fit.method = fit_method)
+  })
+  fit <- captured$value
+  if (!captured$converged) {
+    warning(sprintf(
+      paste0("Variogram model fitting did not converge (model = %s, ",
+             "fit_method = %d; gstat reported: %s). The fitted ",
+             "parameters may be unreliable -- a common cause is a ",
+             "sill not reached within the cutoff or an unmodelled ",
+             "trend. Inspect the empirical variogram, consider a ",
+             "larger cutoff, a trend formula, another model or ",
+             "fit_method, or supply nugget/psill/range starting ",
+             "values. Status recorded in ",
+             "metadata$variogram_fit_status = \"no_convergence\"."),
+      model, fit_method,
+      paste(captured$warnings[grepl(
+        "No convergence after [0-9]+ iterations", captured$warnings)],
+        collapse = "; ")),
+      call. = FALSE)
+  }
   singular <- isTRUE(attr(fit, "singular"))
   sse <- attr(fit, "SSErr")
   if (is.null(sse)) sse <- NA_real_
-  diag <- data.frame(metric = c("fit_sse", "singular_fit"), value = c(as.numeric(sse), as.numeric(singular)), stringsAsFactors = FALSE)
+  diag <- data.frame(metric = c("fit_sse", "singular_fit", "fit_converged"),
+                     value = c(as.numeric(sse), as.numeric(singular),
+                               as.numeric(captured$converged)),
+                     stringsAsFactors = FALSE)
   .sh_spatial_object(x@data, predictions = x@predictions, variogram = x@variogram, model = fit,
                      diagnostics = diag, method = "spatial_model", response = x@response,
                      coordinates = x@coordinates,
                      metadata = utils::modifyList(x@metadata, list(variogram_model = model, fit_method = fit_method,
-                                                                  singular_fit = singular)))
+                                                                  singular_fit = singular,
+                                                                  variogram_fit_status = captured$status,
+                                                                  variogram_fit_warnings = captured$warnings,
+                                                                  initial_parameters = start$initial_parameters)))
 }
 
 #' Create a regular prediction grid

@@ -12,7 +12,7 @@
 
 #' Build a design-aware analysis plan
 #'
-#' Version 1.0.0 returns the consolidated staged workflow from data semantics
+#' Version 1.2.0 returns the consolidated staged workflow from data semantics
 #' through diagnosis, reporting, and reproducibility while preserving explicit
 #' scientific choices at every analytical layer.
 #'
@@ -74,7 +74,7 @@ soilhealth_plan <- function(x, design = NULL) {
     "Interpret soilhealth_drivers() as diagnostic attribution and limiting pressure, never as causal effect decomposition.",
     "Use soilhealth_provenance() and soilhealth_export() when moving results into manuscripts, external workflows, or other packages.",
     "Generate soilhealth_report() or soilhealth_dashboard() only from an auditable SoilHealthDiagnosis object so component profiles and provenance remain visible.",
-    "For publication or audit, archive final typed objects, session information, random seeds, scoring/reference definitions, and the checksum of the validated 1.0.0 tarball."
+    "For publication or audit, archive final typed objects, session information, random seeds, scoring/reference definitions, and the checksum of the validated 1.2.0 tarball."
   )
 
   warnings <- unique(audit$message[audit$severity %in% c("error", "warning")])
@@ -110,6 +110,6 @@ soilhealth_plan <- function(x, design = NULL) {
     design_summary = design_summary,
     recommendations = unique(rec),
     warnings = unique(warnings),
-    metadata = utils::modifyList(.sh_default_metadata("analysis_plan"), list(package_stage = "1.0.0-stable-consolidated-workflow"))
+    metadata = utils::modifyList(.sh_default_metadata("analysis_plan"), list(package_stage = "1.2.0-stable-consolidated-workflow"))
   )
 }

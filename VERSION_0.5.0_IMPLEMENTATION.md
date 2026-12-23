@@ -1,5 +1,13 @@
 # agriSoilHealth 0.5.0 implementation specification
 
+> **Historical record (marked 2026-12-22).** This document describes the
+> construction of that version as it stood then. Counts, versions and validation claims below
+> are not the current state of the package (135 exports, 12 vignettes,
+> development version in `DESCRIPTION`); see `RELEASE_STATUS.md` for the
+> executed current numbers. Kept for provenance; excluded from the
+> built tarball.
+
+
 ## Release objective
 
 Version 0.5.0 adds an explicit uncertainty and sensitivity layer without changing the scientific semantics of the data, reference, scoring, MDS, soil-function, index, or experimental-inference layers implemented previously. The central rule is that uncertainty must be attached to a declared source and resampling unit. Individual rows from long-format indicator data are never treated automatically as independent bootstrap replicates.

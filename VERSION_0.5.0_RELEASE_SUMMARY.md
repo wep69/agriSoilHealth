@@ -1,5 +1,13 @@
 # agriSoilHealth 0.5.0 release summary
 
+> **Historical record (marked 2026-12-22).** This document describes the
+> construction of that version as it stood then. Counts, versions and validation claims below
+> are not the current state of the package (135 exports, 12 vignettes,
+> development version in `DESCRIPTION`); see `RELEASE_STATUS.md` for the
+> executed current numbers. Kept for provenance; excluded from the
+> built tarball.
+
+
 ## Release objective
 
 Version 0.5.0 adds uncertainty propagation and sensitivity analysis to the design-aware soil-health workflow established in versions 0.1.0 through 0.4.0. The release keeps each source of uncertainty identifiable rather than reducing all variability to one generic interval.

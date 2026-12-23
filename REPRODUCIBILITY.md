@@ -1,4 +1,6 @@
-# Reproducibility policy for agriSoilHealth 1.0.0
+# Reproducibility policy for agriSoilHealth
+
+Updated 2026-12-22. Repository process document; excluded from the tarball.
 
 ## Deterministic teaching data
 
@@ -29,7 +31,11 @@ For an analysis intended for publication or audit, archive at minimum:
 
 ## Artifact identity
 
-The package source used to build the release is frozen by `SOURCE_MANIFEST_SHA256.txt`. The final release tarball must receive its own SHA-256 checksum after `R CMD build`; that checksum is the artifact identifier for validation and archival purposes.
+`SOURCE_MANIFEST_SHA256.txt` (192 entries) froze the 1.0.0 source
+snapshot; it does not describe the current development tree. The final
+release tarball must receive its own SHA-256 checksum after
+`R CMD build`; that checksum is the artifact identifier for validation
+and archival purposes.
 
 
 ## Frozen dataset regeneration gate

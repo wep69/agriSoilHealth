@@ -46,7 +46,51 @@
 .sh_is_diagnosis <- function(x) S7::S7_inherits(x, SoilHealthDiagnosis)
 .sh_is_report <- function(x) S7::S7_inherits(x, SoilHealthReport)
 
-.sh_package_version <- "1.0.0"
+.sh_package_version <- "1.2.0"
+
+# Collision-safe grouping key: integer codes per column, so labels containing
+# "." (or any separator) can never merge distinct groups the way
+# interaction() labels can. Codes follow order of first appearance WITHIN
+# `d`, so this key is only valid for partitioning one data frame: the same
+# group receives different codes in frames where groups first appear in a
+# different order. Never match keys from two frames with it; use
+# .sh_value_key() for any cross-frame matching.
+.sh_safe_key <- function(d, cols) {
+  cols <- unique(as.character(cols))
+  if (!length(cols)) return(rep("all", nrow(d)))
+  codes <- lapply(cols, function(nm) {
+    v <- as.character(d[[nm]])
+    match(v, unique(v))
+  })
+  do.call(paste, c(codes, list(sep = "-")))
+}
+
+# Value-based grouping key for matching groups ACROSS data frames (observed
+# vs bootstrap draws vs guard/jackknife/support tables), where the order in
+# which groups first appear can differ -- for example when explicit strata
+# cross the summary groups, resampled frames start with whichever group was
+# drawn first. Each value is length-prefixed, so labels containing any
+# separator can never merge distinct groups, and NA is distinct from "NA".
+.sh_value_key <- function(d, cols) {
+  cols <- unique(as.character(cols))
+  if (!length(cols)) return(rep("all", nrow(d)))
+  parts <- lapply(cols, function(nm) {
+    v <- as.character(d[[nm]])
+    ifelse(is.na(v), "-1:", paste0(nchar(v, type = "bytes"), ":", v))
+  })
+  do.call(paste, c(parts, list(sep = "\r")))
+}
+
+.sh_split_rows <- function(d, cols) {
+  split(seq_len(nrow(d)), .sh_safe_key(d, cols))
+}
+
+# sample() on a length-1 numeric vector samples from 1:x; never use it for
+# resampling indices. A singleton stratum always resamples itself.
+.sh_sample_indices <- function(g) {
+  if (length(g) == 1L) return(g)
+  g[sample.int(length(g), length(g), replace = TRUE)]
+}
 
 .sh_df <- function(x) {
   if (.sh_is_data(x)) return(x@data)

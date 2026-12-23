@@ -43,7 +43,7 @@
 }
 
 .sh_bio_group_sum <- function(d, by, value, value_name) {
-  key <- do.call(interaction, c(d[by], list(drop = TRUE, lex.order = TRUE)))
+  key <- .sh_safe_key(d, by)
   spl <- split(seq_len(nrow(d)), key)
   out <- lapply(spl, function(ii) {
     row <- d[ii[1L], by, drop = FALSE]
@@ -301,7 +301,7 @@ soilhealth_enzymes <- function(x, id_col = NULL, enzyme_col = "enzyme", activity
     mapped <- tab$process != "unmapped"
     z <- tab[mapped, , drop = FALSE]
     if (!nrow(z)) stop("No enzymes can be aggregated because none are mapped to a process.", call. = FALSE)
-    grp <- interaction(z$sample_id, z$process, drop = TRUE, lex.order = TRUE)
+    grp <- .sh_safe_key(z, c("sample_id", "process"))
     spl <- split(seq_len(nrow(z)), grp)
     process_rows <- lapply(spl, function(ii) {
       uz <- unique(z$unit[ii]); raw_m <- z$analytical_method[ii]
@@ -569,7 +569,7 @@ soilhealth_biofunction <- function(x, id_col = NULL, indicator_col = "indicator"
   z <- data.frame(sample_id = as.character(d[[id_col]]), indicator = indicators_raw, score = score, stringsAsFactors = FALSE)
   z <- merge(z, map, by = "indicator", all = FALSE, sort = FALSE)
   if (!nrow(z)) stop("No scored indicators matched the biological-function mapping.", call. = FALSE)
-  key <- interaction(z$sample_id, z$biofunction, drop = TRUE, lex.order = TRUE)
+  key <- .sh_safe_key(z, c("sample_id", "biofunction"))
   spl <- split(seq_len(nrow(z)), key)
   rows <- lapply(spl, function(ii) {
     keep <- is.finite(z$score[ii]); w <- z$weight[ii][keep]; sc <- z$score[ii][keep]

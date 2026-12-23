@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "agriSoilHealth: Design-Aware Soil Health Diagnosis, Monitoring and Reporting"
+type: software
+authors:
+  - given-names: Walter
+    family-names: Esfrain Pereira
+    email: wep@cca.ufpb.br
+    orcid: "https://orcid.org/0000-0003-1085-0191"
+  - given-names: Magali Haidee
+    family-names: Pereira Martinez
+    orcid: "https://orcid.org/0009-0009-5419-959X"
+repository-code: "https://github.com/wep69/agriSoilHealth"
+url: "https://github.com/wep69/agriSoilHealth"
+license: MIT
+version: "1.2.0"
+date-released: "2026-12-22"
+abstract: >-
+  Design-aware workflow for soil-health data semantics, unit and depth
+  harmonisation, context-aware references, transparent indicator scoring,
+  minimum-data-set selection, soil-function profiles, optional integrated
+  indices, experimental inference, uncertainty and sensitivity, a Bayesian
+  interpretation layer, temporal monitoring, spatial analysis, biological
+  and microbiological integration, and auditable diagnosis and reporting.
+  Integrated indices and categorical diagnostic thresholds are explicit
+  analyst choices rather than package defaults.

@@ -1,5 +1,13 @@
 # agriSoilHealth 0.6.0 implementation specification
 
+> **Historical record (marked 2026-12-22).** This document describes the
+> construction of that version as it stood then. Counts, versions and validation claims below
+> are not the current state of the package (135 exports, 12 vignettes,
+> development version in `DESCRIPTION`); see `RELEASE_STATUS.md` for the
+> executed current numbers. Kept for provenance; excluded from the
+> built tarball.
+
+
 ## Release objective
 
 Version 0.6.0 adds temporal monitoring without changing the scientific contracts frozen in versions 0.1.0 through 0.5.0. The new layer preserves persistent monitoring-unit identity, explicit time order, analytical provenance, experimental-design semantics, and the distinction between descriptive change, model-based temporal inference, and sampling uncertainty.

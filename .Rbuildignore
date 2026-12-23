@@ -33,3 +33,6 @@
 
 ^cheatsheet$
 ^_pkgdown\.yml$
+^CITATION\.cff$
+^docs$
+^inst/reproducibility$

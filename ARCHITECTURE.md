@@ -1,5 +1,13 @@
 # agriSoilHealth architecture
 
+> **Historical record (marked 2026-12-22).** This document describes the
+> architecture as designed up to 1.0.0 as it stood then. Counts, versions and validation claims below
+> are not the current state of the package (135 exports, 12 vignettes,
+> development version in `DESCRIPTION`); see `RELEASE_STATUS.md` for the
+> executed current numbers. Kept for provenance; excluded from the
+> built tarball.
+
+
 ## Stable scientific pipeline in 1.0.0
 
 ```text

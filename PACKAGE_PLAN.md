@@ -1,5 +1,13 @@
 # agriSoilHealth package plan
 
+> **Historical record (marked 2026-12-22).** This document describes the
+> original package plan as it stood then. Counts, versions and validation claims below
+> are not the current state of the package (135 exports, 12 vignettes,
+> development version in `DESCRIPTION`); see `RELEASE_STATUS.md` for the
+> executed current numbers. Kept for provenance; excluded from the
+> built tarball.
+
+
 ## Stable implementation boundary: 1.0.0
 
 `agriSoilHealth` is an R-first workflow for soil-health data semantics, context-aware scoring, MDS and soil-function synthesis, experimental inference, uncertainty analysis, temporal monitoring, spatial prediction, biological integration, and audit-oriented diagnosis/reporting.

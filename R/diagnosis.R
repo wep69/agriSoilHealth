@@ -190,7 +190,12 @@ soilhealth_limiting <- function(x, threshold = 0.5, top_n = 3L, weights = NULL, 
   bounds <- intersect(c("lower", "upper", "scenario_lower", "scenario_upper", "bootstrap_sd", "sensitivity_sd"), names(d))
   if (!length(bounds)) stop("Supplied uncertainty contains no recognised interval or dispersion columns for diagnosis alignment.", call. = FALSE)
   if (anyDuplicated(as.character(d[[id_col]]))) stop("Uncertainty alignment requires at most one uncertainty row per diagnosis identifier.", call. = FALSE)
-  d[unique(c(id_col, bounds)), drop = FALSE]
+  # Retain the point estimate and its declaration columns when supplied, so
+  # reporting can build an interpretation table from usable estimates
+  # instead of bounds alone.
+  keep <- intersect(c("observed", "estimate", "interval_type", "status",
+                      "n_units", "delta"), names(d))
+  d[, unique(c(id_col, keep, bounds)), drop = FALSE]
 }
 
 #' Build an integrated but auditable soil-health diagnosis
@@ -264,11 +269,26 @@ soilhealth_diagnose <- function(x, index = NULL, uncertainty = NULL, id_col = "s
 }
 
 #' Explain a soil-health diagnosis in auditable plain language
+
+#' Explain a soil-health diagnosis in auditable plain language
+#'
+#' The first two columns (`id` and `explanation`) keep their historical
+#' meaning; the remaining columns expose the numbers behind the text:
+#' overall score and condition, nearest classification threshold and the
+#' signed distance to it (`overall_score - nearest_threshold`), the
+#' weight-sensitivity range and whether the class is stable across it,
+#' component completeness, and the strongest/limiting components with
+#' their scores and diagnostic attributions. Attributions are descriptive
+#' diagnostics, not causal effects. A weight-sensitivity range is not a
+#' sampling confidence interval.
 #'
 #' @param x A `SoilHealthDiagnosis` object.
 #' @param id Optional identifiers to explain. Defaults to all.
-#' @param top_n Number of leading attained and limiting components mentioned.
-#' @return A data frame with concise explanations and non-causal interpretation.
+#' @param top_n Number of leading attained and limiting components mentioned
+#'   in the text. Numeric columns always describe the single strongest and
+#'   limiting component.
+#' @return A data frame with concise explanations, the numeric quantities
+#'   behind them, and non-causal interpretation.
 #' @export
 soilhealth_explain <- function(x, id = NULL, top_n = 1L) {
   if (!.sh_is_diagnosis(x)) stop("`x` must be a SoilHealthDiagnosis object.", call. = FALSE)
@@ -282,29 +302,100 @@ soilhealth_explain <- function(x, id = NULL, top_n = 1L) {
     if (length(miss)) stop(paste0("Unknown diagnosis identifier(s): ", paste(miss, collapse = ", "), "."), call. = FALSE)
     ids <- id
   }
+  thresholds <- as.numeric(x@metadata$thresholds)
+  expected_components <- unique(as.character(x@components$component))
+  fmt <- function(z) if (is.finite(z)) sprintf("%.3f", z) else "NA"
   rows <- lapply(ids, function(one) {
     row <- d[as.character(d[[id_col]]) == one, , drop = FALSE][1L, , drop = FALSE]
     drv <- x@drivers[as.character(x@drivers[[id_col]]) == one, , drop = FALSE]
-    lim <- x@limitations[as.character(x@limitations[[id_col]]) == one, , drop = FALSE]
-    drv <- drv[order(drv$attained_rank, drv$component), , drop = FALSE]
-    lim <- lim[order(lim$limiting_rank, lim$component), , drop = FALSE]
-    strong <- head(drv$component, top_n)
-    weak <- head(lim$component, top_n)
-    overall <- if (is.finite(row$overall_score)) {
-      paste0("Explicit overall index = ", format(round(row$overall_score, 3), nsmall = 3), " (", row$overall_condition, ").")
+    comp <- x@components[as.character(x@components[[id_col]]) == one, , drop = FALSE]
+    overall_score <- if ("overall_score" %in% names(row)) as.numeric(row$overall_score) else NA_real_
+    overall_condition <- if ("overall_condition" %in% names(row)) as.character(row$overall_condition) else NA_character_
+    nearest_threshold <- NA_real_
+    distance_to_threshold <- NA_real_
+    if (length(thresholds) && is.finite(overall_score)) {
+      nearest_threshold <- thresholds[which.min(abs(overall_score - thresholds))]
+      distance_to_threshold <- overall_score - nearest_threshold
+    }
+    band <- .sh_band_info(x, one)
+    sensitivity_lower <- if (identical(band$type, "weight_sensitivity")) band$lower else NA_real_
+    sensitivity_upper <- if (identical(band$type, "weight_sensitivity")) band$upper else NA_real_
+    crosses <- .sh_crosses_threshold(sensitivity_lower, sensitivity_upper, thresholds)
+    class_stable <- if (is.na(crosses)) NA else !crosses
+    n_present <- sum(is.finite(comp$score))
+    n_expected <- length(expected_components)
+    completeness <- if (n_expected > 0L) n_present / n_expected else NA_real_
+    drv_strong <- drv[order(drv$attained_rank, drv$component), , drop = FALSE]
+    drv_weak <- drv[order(drv$limiting_rank, drv$component), , drop = FALSE]
+    strongest <- if (nrow(drv_strong)) drv_strong[1L, , drop = FALSE] else NULL
+    limiting <- if (nrow(drv_weak)) drv_weak[1L, , drop = FALSE] else NULL
+    describe <- function(z, value_col, value_label) {
+      if (!nrow(z)) return(character())
+      sprintf("%s (score %s, %s %s)", z$component, fmt(z$score),
+              value_label, fmt(z[[value_col]]))
+    }
+    overall <- if (is.finite(overall_score)) {
+      paste0("Explicit overall index = ", fmt(overall_score),
+             " (", overall_condition, ").")
     } else {
       "No integrated index was supplied; interpretation remains profile based."
     }
+    threshold_text <- if (is.finite(nearest_threshold)) {
+      sprintf("Nearest classification threshold = %s; signed distance (index - threshold) = %s.",
+              fmt(nearest_threshold), fmt(distance_to_threshold))
+    } else if (length(thresholds)) {
+      "Classification thresholds were supplied but no overall index is available for a distance."
+    } else {
+      "No classification thresholds were supplied, so no threshold distance is reported."
+    }
+    sensitivity_text <- if (is.finite(sensitivity_lower)) {
+      paste0(sprintf("Weight-sensitivity range [%s, %s] (not a sampling confidence interval)",
+                     fmt(sensitivity_lower), fmt(sensitivity_upper)),
+             if (isTRUE(class_stable)) {
+               "; the class is stable across this range."
+             } else if (identical(class_stable, FALSE)) {
+               "; the range crosses a classification threshold, so the class is unstable under weight perturbation."
+             } else {
+               "."
+             })
+    } else {
+      "No weight-sensitivity range was supplied for this unit."
+    }
+    completeness_text <- sprintf(
+      "Component completeness = %s (%d of %d components present).",
+      fmt(completeness), n_present, n_expected)
+    strong_text <- describe(head(drv_strong, top_n), "attained_contribution",
+                            "attained contribution")
+    weak_text <- describe(head(drv_weak, top_n), "limiting_pressure",
+                          "limiting pressure")
     text <- paste(
-      overall,
-      if (length(strong)) paste0("Strongest attained component(s): ", paste(strong, collapse = ", "), ".") else "",
-      if (length(weak)) paste0("Largest diagnostic limitation(s): ", paste(weak, collapse = ", "), ".") else "",
+      overall, threshold_text, sensitivity_text, completeness_text,
+      if (length(strong_text)) paste0("Strongest attained component(s): ", paste(strong_text, collapse = "; "), ".") else "",
+      if (length(weak_text)) paste0("Largest diagnostic limitation(s): ", paste(weak_text, collapse = "; "), ".") else "",
       "Component attributions are descriptive diagnostics and are not causal effects."
     )
-    ans <- data.frame(explanation = trimws(gsub("[[:space:]]+", " ", text)), stringsAsFactors = FALSE)
+    ans <- data.frame(
+      explanation = trimws(gsub("[[:space:]]+", " ", text)),
+      overall_score = overall_score,
+      overall_condition = overall_condition,
+      nearest_threshold = nearest_threshold,
+      distance_to_threshold = distance_to_threshold,
+      sensitivity_lower = sensitivity_lower,
+      sensitivity_upper = sensitivity_upper,
+      class_stable = class_stable,
+      n_components_present = as.integer(n_present),
+      n_components_expected = as.integer(n_expected),
+      completeness = completeness,
+      strongest_component = if (!is.null(strongest)) as.character(strongest$component) else NA_character_,
+      strongest_component_score = if (!is.null(strongest)) as.numeric(strongest$score) else NA_real_,
+      strongest_contribution = if (!is.null(strongest)) as.numeric(strongest$attained_contribution) else NA_real_,
+      limiting_component = if (!is.null(limiting)) as.character(limiting$component) else NA_character_,
+      limiting_component_score = if (!is.null(limiting)) as.numeric(limiting$score) else NA_real_,
+      limiting_pressure = if (!is.null(limiting)) as.numeric(limiting$limiting_pressure) else NA_real_,
+      stringsAsFactors = FALSE
+    )
     ans[[id_col]] <- one
-    ans[c(id_col, "explanation")]
+    ans[c(id_col, setdiff(names(ans), id_col))]
   })
   out <- do.call(rbind, rows); rownames(out) <- NULL; out
 }
-

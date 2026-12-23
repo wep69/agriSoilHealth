@@ -429,6 +429,106 @@ soilhealth_anova <- function(model, type = c("sequential", "marginal"),
   stop("Unsupported fitted-model engine.", call. = FALSE)
 }
 
+
+# Interaction terms (for example treatment-by-time) whose evidence must not be
+# lost when marginal means are reported: marginal comparisons average over the
+# interacting factor and can hide opposite effects at different times.
+.sh_interaction_note <- function(model, alpha = 0.05) {
+  av <- model@anova
+  if (!is.data.frame(av) || !nrow(av) || !"term" %in% names(av)) return(NA_character_)
+  pcol <- intersect(c("p_value", "Pr(>F)", "p-value", "Pr(>Chi)"), names(av))
+  if (!length(pcol)) return(NA_character_)
+  terms <- as.character(av$term)
+  is_int <- grepl(":", terms, fixed = TRUE)
+  if (!any(is_int)) return(NA_character_)
+  pv <- suppressWarnings(as.numeric(av[[pcol[1L]]]))
+  sig <- is_int & is.finite(pv) & pv < alpha
+  if (!any(sig)) return(NA_character_)
+  sprintf("Interaction term(s) %s have p < %.2f in the model ANOVA; marginal means average over the interacting factor. Report conditional (by-time) comparisons alongside marginal ones.",
+          paste(sprintf("%s (p = %.3g)", terms[sig], pv[sig]), collapse = ", "), alpha)
+}
+
+.sh_emmeans <- function(model, specs, by = NULL, data = NULL, ...) {
+  if (is.null(data)) data <- model@analysis_data
+  emmeans::emmeans(model@fit, specs = specs, by = by, data = data, ...)
+}
+
+
+# Experimental-unit counts per level of a single specs factor, from the
+# analysis data stored in the model. The unit column is the repeated-
+# measures subject when declared, otherwise a conventional unit column
+# present in the data; without one, counts stay NA rather than counting
+# rows (repeated rows are not units).
+.sh_unit_counts <- function(model, specs, by = NULL, data = NULL) {
+  if (!is.character(specs) || length(specs) != 1L) return(NULL)
+  if (is.null(data)) data <- model@analysis_data
+  if (!is.data.frame(data) || !specs %in% names(data)) return(NULL)
+  unit_candidates <- c(model@metadata$subject, model@metadata$sample_unit,
+                       "plot", "unit_id", "unit", "sample_id")
+  unit_col <- intersect(unit_candidates, names(data))
+  if (!length(unit_col)) return(NULL)
+  unit_col <- unit_col[1L]
+  by_col <- if (is.character(by) && length(by) == 1L && by %in% names(data)) by else NULL
+  keys <- if (is.null(by_col)) {
+    as.character(data[[specs]])
+  } else {
+    paste(as.character(data[[by_col]]), as.character(data[[specs]]), sep = "\r")
+  }
+  counts <- tapply(as.character(data[[unit_col]]), keys,
+                   function(z) length(unique(z[!is.na(z) & nzchar(z)])))
+  list(specs = specs, by = by_col, unit_col = unit_col, counts = counts)
+}
+
+.sh_count_for <- function(info, level, by_level = NULL) {
+  if (is.null(info)) return(NA_integer_)
+  key <- if (is.null(info$by)) {
+    as.character(level)
+  } else {
+    paste(as.character(by_level), as.character(level), sep = "\r")
+  }
+  if (!key %in% names(info$counts)) return(NA_integer_)
+  as.integer(info$counts[[key]])
+}
+
+# Attach n_units (means) or n_units_a/n_units_b (pairwise contrasts whose
+# labels are "<level> - <level>" for known levels) when counts are known.
+.sh_attach_n <- function(out, model, specs, by = NULL, data = NULL) {
+  info <- .sh_unit_counts(model, specs, by = by, data = data)
+  if (is.null(info) || !nrow(out)) return(out)
+  by_level <- if (!is.null(info$by) && info$by %in% names(out)) {
+    as.character(out[[info$by]])
+  } else {
+    rep(NA_character_, nrow(out))
+  }
+  if (info$specs %in% names(out)) {
+    out$n_units <- vapply(seq_len(nrow(out)), function(i) {
+      .sh_count_for(info, out[[info$specs]][i], by_level[i])
+    }, integer(1))
+    return(out)
+  }
+  if ("contrast" %in% names(out)) {
+    levels_known <- unique(sub(".*\r", "", names(info$counts)))
+    parse_pair <- function(label) {
+      for (a in levels_known) {
+        prefix <- paste0(a, " - ")
+        if (startsWith(label, prefix)) {
+          b <- substring(label, nchar(prefix) + 1L)
+          if (b %in% levels_known) return(c(a, b))
+        }
+      }
+      c(NA_character_, NA_character_)
+    }
+    pairs <- t(vapply(as.character(out$contrast), parse_pair, character(2)))
+    out$n_units_a <- vapply(seq_len(nrow(out)), function(i) {
+      .sh_count_for(info, pairs[i, 1L], by_level[i])
+    }, integer(1))
+    out$n_units_b <- vapply(seq_len(nrow(out)), function(i) {
+      .sh_count_for(info, pairs[i, 2L], by_level[i])
+    }, integer(1))
+  }
+  out
+}
+
 #' Estimated marginal means and treatment comparisons
 #'
 #' @param model A `SoilHealthModel` object.
@@ -436,21 +536,38 @@ soilhealth_anova <- function(model, type = c("sequential", "marginal"),
 #' @param by Optional conditioning factors.
 #' @param pairwise Return pairwise contrasts in addition to marginal means.
 #' @param adjust Multiplicity adjustment passed to `emmeans`.
+#' @param data Data used to reconstruct the model reference grid. Defaults to
+#'   the analysis data stored in the model object, which is required for
+#'   repeated-measures (`nlme`) fits whose data cannot be recovered from the
+#'   fitted object alone.
 #' @param ... Additional arguments passed to `emmeans::emmeans()`.
 #' @return A list containing estimated marginal means and, when requested,
-#'   pairwise contrasts.
+#'   pairwise contrasts. When a model interaction term is significant, an
+#'   `interaction_note` column and metadata entry flag that marginal means
+#'   average over the interacting factor. For a single `specs` factor, the
+#'   means carry `n_units` and pairwise contrasts carry
+#'   `n_units_a`/`n_units_b`: distinct experimental units per level in the
+#'   analysis data (the repeated-measures subject when declared).
 #' @export
 soilhealth_compare <- function(model, specs, by = NULL, pairwise = TRUE,
-                               adjust = "tukey", ...) {
+                               adjust = "tukey", data = NULL, ...) {
   if (!.sh_is_model(model)) stop("`model` must be a SoilHealthModel object.", call. = FALSE)
   if (identical(model@engine, "manova")) stop("Estimated marginal means are not implemented for the MANOVA wrapper.", call. = FALSE)
   .sh_require_optional("emmeans", "for estimated marginal means and model-based comparisons")
-  emm <- emmeans::emmeans(model@fit, specs = specs, by = by, ...)
+  emm <- .sh_emmeans(model, specs = specs, by = by, data = data, ...)
   means <- as.data.frame(emm)
   contrasts <- data.frame()
   if (isTRUE(pairwise)) contrasts <- as.data.frame(emmeans::contrast(emm, method = "pairwise", adjust = adjust))
-  list(emmeans = means, contrasts = contrasts, adjust = adjust,
-       metadata = .sh_default_metadata("estimated_marginal_means"))
+  note <- .sh_interaction_note(model)
+  means$interaction_note <- note
+  means <- .sh_attach_n(means, model, specs, by = by, data = data)
+  if (nrow(contrasts)) {
+    contrasts$interaction_note <- note
+    contrasts <- .sh_attach_n(contrasts, model, specs, by = by, data = data)
+  }
+  list(emmeans = means, contrasts = contrasts, adjust = adjust, interaction_note = note,
+       metadata = utils::modifyList(.sh_default_metadata("estimated_marginal_means"),
+                                    list(interaction_note = note)))
 }
 
 #' Planned contrasts for soil health models
@@ -461,15 +578,19 @@ soilhealth_compare <- function(model, specs, by = NULL, pairwise = TRUE,
 #'   named list of user-specified coefficients.
 #' @param by Optional conditioning factors.
 #' @param adjust Multiplicity adjustment.
+#' @param data Data for the reference grid; defaults to the stored analysis data.
 #' @param ... Additional arguments passed to `emmeans::contrast()`.
-#' @return A data frame of contrasts with estimates, uncertainty, and tests.
+#' @return A data frame of contrasts with estimates, uncertainty, tests, and an
+#'   `interaction_note` column when a model interaction is significant.
 #' @export
-soilhealth_contrast <- function(model, specs, method, by = NULL, adjust = "none", ...) {
+soilhealth_contrast <- function(model, specs, method, by = NULL, adjust = "none", data = NULL, ...) {
   if (!.sh_is_model(model)) stop("`model` must be a SoilHealthModel object.", call. = FALSE)
   if (identical(model@engine, "manova")) stop("Planned univariate contrasts are not implemented for the MANOVA wrapper.", call. = FALSE)
   .sh_require_optional("emmeans", "for planned contrasts")
-  emm <- emmeans::emmeans(model@fit, specs = specs, by = by)
-  as.data.frame(emmeans::contrast(emm, method = method, adjust = adjust, ...))
+  emm <- .sh_emmeans(model, specs = specs, by = by, data = data)
+  out <- as.data.frame(emmeans::contrast(emm, method = method, adjust = adjust, ...))
+  out$interaction_note <- .sh_interaction_note(model)
+  .sh_attach_n(out, model, specs, by = by, data = data)
 }
 
 .sh_model_sigma <- function(fit) {
@@ -499,11 +620,13 @@ soilhealth_contrast <- function(model, specs, method, by = NULL, adjust = "none"
 #' @param sigma Optional residual scale. Defaults to the model residual scale.
 #' @param edf Optional effective residual degrees of freedom.
 #' @param by Optional conditioning factors.
+#' @param data Data for the reference grid; defaults to the stored analysis data.
 #' @param ... Additional arguments passed to `emmeans::eff_size()`.
-#' @return A data frame of standardized effects.
+#' @return A data frame of standardized effects, with an `interaction_note`
+#'   column when a model interaction is significant.
 #' @export
 soilhealth_effect <- function(model, specs, method = "pairwise", sigma = NULL,
-                              edf = NULL, by = NULL, ...) {
+                              edf = NULL, by = NULL, data = NULL, ...) {
   if (!.sh_is_model(model)) stop("`model` must be a SoilHealthModel object.", call. = FALSE)
   if (identical(model@engine, "manova")) stop("Standardized univariate effects are not implemented for the MANOVA wrapper.", call. = FALSE)
   .sh_require_optional("emmeans", "for standardized marginal-mean effects")
@@ -511,11 +634,12 @@ soilhealth_effect <- function(model, specs, method = "pairwise", sigma = NULL,
   if (is.null(edf)) edf <- .sh_model_edf(model@fit)
   if (!is.numeric(sigma) || length(sigma) != 1L || !is.finite(sigma) || sigma <= 0) stop("A positive finite residual `sigma` is required for standardized effects.", call. = FALSE)
   if (!is.numeric(edf) || length(edf) != 1L || !is.finite(edf) || edf <= 0) stop("A positive finite `edf` is required for standardized effects.", call. = FALSE)
-  emm <- emmeans::emmeans(model@fit, specs = specs, by = by)
+  emm <- .sh_emmeans(model, specs = specs, by = by, data = data)
   out <- as.data.frame(emmeans::eff_size(emm, sigma = sigma, edf = edf, method = method, ...))
   out$sigma_standardization <- sigma
   out$edf_standardization <- edf
-  out
+  out$interaction_note <- .sh_interaction_note(model)
+  .sh_attach_n(out, model, specs, by = by, data = data)
 }
 
 #' Descriptive diagnostics for soil health models

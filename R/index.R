@@ -49,6 +49,8 @@
   }
   if (anyDuplicated(names(w)) || any(!is.finite(w)) || any(w < 0)) stop("Weights must be unique, finite, and non-negative.", call. = FALSE)
   miss <- setdiff(features, names(w)); if (length(miss)) stop(paste0("Missing weights for: ", paste(miss, collapse = ", "), "."), call. = FALSE)
+  extra <- setdiff(names(w), features)
+  if (length(extra)) stop(paste0("Weights supplied for unknown features: ", paste(extra, collapse = ", "), ". Remove them or correct the feature names; unknown weights are never silently ignored."), call. = FALSE)
   w <- w[features]
   if (sum(w) <= 0) stop("Weights must have a positive sum.", call. = FALSE)
   w / sum(w)
@@ -142,6 +144,7 @@ soilhealth_index <- function(x, method = c("weighted_mean", "geometric", "minimu
   if (any(mat < 0 | mat > 1, na.rm = TRUE)) stop("Integrated index inputs must be scores in [0, 1].", call. = FALSE)
   wt <- .sh_weight_vector(weights, wide$features)
   vals <- rep(NA_real_, nrow(mat)); nobs <- rowSums(!is.na(mat))
+  status <- rep("ok", nrow(mat))
   if (method == "topsis") {
     complete <- stats::complete.cases(mat)
     if (sum(complete) < 2L) stop("TOPSIS requires at least two complete sampling units.", call. = FALSE)
@@ -152,19 +155,28 @@ soilhealth_index <- function(x, method = c("weighted_mean", "geometric", "minimu
     dp <- sqrt(rowSums((v - matrix(ideal_best, nrow(v), ncol(v), byrow = TRUE))^2))
     dm <- sqrt(rowSums((v - matrix(ideal_worst, nrow(v), ncol(v), byrow = TRUE))^2))
     vals[complete] <- ifelse(dp + dm > 0, dm / (dp + dm), 0.5)
+    status[!complete] <- "incomplete_features_topsis"
+    status[complete][dp + dm == 0] <- "identical_units_topsis_midpoint"
   } else {
     for (i in seq_len(nrow(mat))) {
       ok <- !is.na(mat[i, ])
-      if (sum(ok) < min_features) next
-      z <- mat[i, ok]; wi <- wt[ok]; wi <- wi / sum(wi)
+      if (sum(ok) < min_features) { status[i] <- "insufficient_features"; next }
+      z <- mat[i, ok]; wi <- wt[ok]
+      if (sum(wi) <= 0) { status[i] <- "zero_available_weight"; next }
+      wi <- wi / sum(wi)
       if (method == "weighted_mean") vals[i] <- sum(z * wi)
       else if (method == "geometric") vals[i] <- if (any(z == 0)) 0 else exp(sum(wi * log(z)))
       else vals[i] <- min(z)
     }
   }
+  if (any(status == "zero_available_weight")) {
+    warning("At least one unit has only zero-weight features available; its index is NA with index_status = \"zero_available_weight\", never a silent NaN.", call. = FALSE)
+  }
   wdf <- data.frame(feature = names(wt), weight = unname(wt), stringsAsFactors = FALSE)
-  .sh_index_object(wide, list(index = vals, n = nobs), method = method, weights = wdf,
+  out <- .sh_index_object(wide, list(index = vals, n = nobs), method = method, weights = wdf,
                    metadata = list(min_features = as.integer(min_features)))
+  out@index$index_status <- status
+  out
 }
 
 #' Linear weighted soil health index
@@ -232,16 +244,18 @@ soilhealth_index_custom <- function(x, fun, id_col = "sample_id", min_features =
   wide <- .sh_index_matrix(x, id_col = id_col); mat <- wide$matrix
   if (ncol(mat) < min_features) stop("Fewer features are available than `min_features`.", call. = FALSE)
   if (any(mat < 0 | mat > 1, na.rm = TRUE)) stop("Integrated index inputs must be scores in [0, 1].", call. = FALSE)
-  vals <- rep(NA_real_, nrow(mat)); nobs <- rowSums(!is.na(mat))
+  vals <- rep(NA_real_, nrow(mat)); nobs <- rowSums(!is.na(mat)); status <- rep("ok", nrow(mat))
   for (i in seq_len(nrow(mat))) {
     ok <- !is.na(mat[i, ])
-    if (sum(ok) < min_features) next
+    if (sum(ok) < min_features) { status[i] <- "insufficient_features"; next }
     z <- mat[i, ok]; names(z) <- colnames(mat)[ok]
     ans <- fun(z, ...)
     if (!is.numeric(ans) || length(ans) != 1L || !is.finite(ans) || ans < 0 || ans > 1) stop("`fun` must return one finite value in [0, 1].", call. = FALSE)
     vals[i] <- ans
   }
-  .sh_index_object(wide, list(index = vals, n = nobs), method = "custom", weights = data.frame(), metadata = list(min_features = as.integer(min_features)))
+  out <- .sh_index_object(wide, list(index = vals, n = nobs), method = "custom", weights = data.frame(), metadata = list(min_features = as.integer(min_features)))
+  out@index$index_status <- status
+  out
 }
 
 #' Compare integrated soil health indices

@@ -1,5 +1,13 @@
 # agriSoilHealth 1.0.0 release summary
 
+> **Historical record (marked 2026-12-22).** This document describes the
+> construction of that version as it stood then. Counts, versions and validation claims below
+> are not the current state of the package (135 exports, 12 vignettes,
+> development version in `DESCRIPTION`); see `RELEASE_STATUS.md` for the
+> executed current numbers. Kept for provenance; excluded from the
+> built tarball.
+
+
 ## Release purpose
 
 Version 1.0.0 is the first stable consolidation of the scientific workflow developed from versions 0.1.0 through 0.9.0. It freezes the current public API and teaching-data contracts and adds release engineering, numerical smoke controls, integration tests, reproducibility documentation, and a complete foundations-to-advanced tutorial. It does not introduce a hidden new estimator or change the package principle that an integrated soil-health index is optional.

@@ -1,5 +1,13 @@
 # agriSoilHealth 0.9.0 implementation specification
 
+> **Historical record (marked 2026-12-22).** This document describes the
+> construction of that version as it stood then. Counts, versions and validation claims below
+> are not the current state of the package (135 exports, 12 vignettes,
+> development version in `DESCRIPTION`); see `RELEASE_STATUS.md` for the
+> executed current numbers. Kept for provenance; excluded from the
+> built tarball.
+
+
 ## Scientific objective
 
 Version 0.9.0 consolidates the analytical layers implemented through 0.8.0 into an auditable diagnosis and communication layer. It does not change upstream scoring, MDS, experimental inference, uncertainty, monitoring, spatial, or biological calculations.

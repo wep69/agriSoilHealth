@@ -1,3 +1,9 @@
+# pkgdown configuration. The url below is the canonical target if and
+# when the site is deployed; it is not a claim that a site is live.
+# README.md is the home page source and is gated separately; the
+# cheatsheets under cheatsheet/ are repository-only (excluded from the
+# tarball) and intentionally have no navbar entry until a site source
+# for them exists.
 url: https://wep69.github.io/agriSoilHealth/
 template:
   bootstrap: 5
@@ -5,18 +11,12 @@ template:
 
 navbar:
   structure:
-    left:  [intro, reference, articles, tutorials, news]
+    left:  [intro, reference, articles, news]
     right: [search, github]
-  components:
-    tutorials:
-      text: Cheatsheets
-      href: articles/cheatsheets.html
 
 articles:
 - title: Get started
-  contents:
-  - v00-overview
-  - v10-foundations-to-advanced-tutorial
+  contents: [v00-overview, v10-foundations-to-advanced-tutorial]
 - title: Core workflow
   contents:
   - v01-data-design-and-qc
@@ -30,53 +30,169 @@ articles:
   - v07-spatial-soil-health
   - v08-biological-microbiological-soil-health
   - v09-integrated-diagnosis-reporting
+  - v11-bayesian-uncertainty
 
+# Reference index: every exported symbol is listed explicitly under its
+# theme (135 exports); grouped help topics are reached through their
+# aliases, so no export is hidden behind a layer page.
 reference:
-- title: Package
+- title: Package and classes
   contents:
   - agriSoilHealth-package
   - SoilHealthData
+  - SoilHealthDesign
+  - SoilHealthIndicator
+  - SoilHealthPlan
+  - SoilHealthReference
+  - SoilHealthScores
+  - SoilHealthMDS
+  - SoilHealthFunctions
+  - SoilHealthIndex
+  - SoilHealthModel
+  - SoilHealthUncertainty
+  - SoilHealthMonitoring
+  - SoilHealthSpatial
+  - SoilHealthBiology
   - SoilHealthDiagnosis
   - SoilHealthReport
-- title: Data and design
+- title: Data, design and validation
   contents:
   - soilhealth_data
+  - soilhealth_dictionary
+  - soilhealth_metadata
+  - soilhealth_depth
+  - soilhealth_method
   - soilhealth_design
   - soilhealth_units
+  - soilhealth_convert
+  - soilhealth_harmonize
+  - soilhealth_validate
+  - soilhealth_qc
   - soilhealth_plan
-- title: Context and scoring
+  - soilhealth_indicator
+  - soilhealth_indicators
+  - soilhealth_register
+  - soilhealth_function_map
+- title: Context, reference and scoring
   contents:
   - soilhealth_context
   - soilhealth_reference
+  - soilhealth_reference_local
+  - soilhealth_reference_group
+  - soilhealth_benchmark
+  - soilhealth_percentile
   - soilhealth_score
-- title: MDS and functions
+  - soilhealth_score_more
+  - soilhealth_score_less
+  - soilhealth_score_optimum
+  - soilhealth_score_range
+  - soilhealth_score_fuzzy
+  - soilhealth_score_reference
+  - soilhealth_score_custom
+- title: Minimum data set, functions and indices
   contents:
+  - soilhealth_screen
+  - soilhealth_redundancy
   - soilhealth_mds
+  - soilhealth_mds_pca
+  - soilhealth_mds_factor
+  - soilhealth_mds_cluster
+  - soilhealth_mds_stability
+  - soilhealth_mds_compare
+  - soilhealth_function
+  - soilhealth_function_score
   - soilhealth_functions
+  - soilhealth_function_profile
+  - soilhealth_multifunction
+  - soilhealth_weights
   - soilhealth_index
-- title: Inference
+  - soilhealth_index_linear
+  - soilhealth_index_pca
+  - soilhealth_index_entropy
+  - soilhealth_index_fuzzy
+  - soilhealth_index_topsis
+  - soilhealth_index_custom
+  - soilhealth_index_compare
+- title: Experimental inference
   contents:
   - soilhealth_model
-- title: Uncertainty
+  - soilhealth_mixed
+  - soilhealth_repeated
+  - soilhealth_splitplot
+  - soilhealth_anova
+  - soilhealth_compare
+  - soilhealth_contrast
+  - soilhealth_effect
+  - soilhealth_model_diagnostics
+  - soilhealth_multivariate
+- title: Uncertainty and sensitivity
   contents:
+  - soilhealth_bootstrap
   - soilhealth_uncertainty
-- title: Monitoring
+  - soilhealth_propagate
+  - soilhealth_sensitivity
+  - soilhealth_weight_sensitivity
+  - soilhealth_reference_sensitivity
+  - soilhealth_scoring_sensitivity
+  - soilhealth_rank_stability
+  - soilhealth_superiority
+- title: Bayesian layer
   contents:
-  - soilhealth_monitoring
-- title: Spatial
+  - soilhealth_hdi
+  - soilhealth_bayes_bootstrap
+  - soilhealth_bayes_weights
+  - soilhealth_bayes_percentile
+  - soilhealth_bayes_proportion
+  - soilhealth_uncertainty_sources
+  - soilhealth_bayes
+- title: Interpretation
+  contents:
+  - soilhealth_plot_forest
+  - soilhealth_plot_profile
+  - soilhealth_plot_superiority
+  - soilhealth_plot_heatmap
+  - soilhealth_plot_trajectory
+  - soilhealth_interpretation_table
+- title: Temporal monitoring
+  contents:
+  - soilhealth_baseline
+  - soilhealth_change
+  - soilhealth_trajectory
+  - soilhealth_trend
+  - soilhealth_mdc
+  - soilhealth_change_classify
+  - soilhealth_monitor
+- title: Spatial analysis
   contents:
   - soilhealth_spatial
-- title: Biology
+  - soilhealth_spatial_autocorrelation
+  - soilhealth_variogram
+  - soilhealth_spatial_model
+  - soilhealth_spatial_grid
+  - soilhealth_krige
+  - soilhealth_spatial_cv
+  - soilhealth_hotspots
+  - soilhealth_map
+- title: Biological and microbiological integration
   contents:
   - soilhealth_biology
+  - soilhealth_respiration
+  - soilhealth_microbial_biomass
+  - soilhealth_enzymes
+  - soilhealth_plfa
+  - soilhealth_diversity
+  - soilhealth_microbiome
+  - soilhealth_biofunction
 - title: Diagnosis and reporting
   contents:
   - soilhealth_diagnose
+  - soilhealth_drivers
+  - soilhealth_limiting
+  - soilhealth_explain
+  - soilhealth_provenance
+  - soilhealth_as_tidy
+  - soilhealth_table
+  - soilhealth_plot
   - soilhealth_report
-- title: Indicators and validation
-  contents:
-  - soilhealth_indicators
-  - soilhealth_validate
-
-
-
+  - soilhealth_dashboard
+  - soilhealth_export

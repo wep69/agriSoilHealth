@@ -283,11 +283,16 @@ soilhealth_trajectory <- function(x, value_col = NULL, unit_col, time_col,
     if (n_time < min_times) {
       base$slope <- NA_real_; base$r_squared <- NA_real_; base$status <- "insufficient_times"
     } else {
-      fit <- stats::lm(z[[src$response]] ~ z$.sh_monitor_time)
-      cf <- stats::coef(fit)
-      base$slope <- unname(cf[2L])
-      base$r_squared <- summary(fit)$r.squared
-      base$status <- "ok"
+      # Closed-form slope/R-squared: summary(lm()) leaks an
+      # "essentially perfect fit" warning for exact trajectories; the
+      # perfect/constant cases are reported through `status` instead.
+      tt <- z$.sh_monitor_time; yy <- z[[src$response]]
+      sxx <- sum((tt - mean(tt))^2); syy <- sum((yy - mean(yy))^2)
+      base$slope <- if (sxx > 0) sum((tt - mean(tt)) * (yy - mean(yy))) / sxx else NA_real_
+      base$r_squared <- if (syy > 0 && is.finite(base$slope)) (base$slope^2 * sxx) / syy else NA_real_
+      base$status <- if (syy == 0) "constant_values"
+                     else if (is.finite(base$r_squared) && base$r_squared >= 1 - 1e-12) "perfect_linear_fit"
+                     else "ok"
     }
     base
   })
@@ -406,6 +411,14 @@ soilhealth_trend <- function(x, value_col = NULL, unit_col, time_col,
 #' @param alpha Type I error rate.
 #' @param power Target statistical power.
 #' @param direction `two.sided`, `increase`, or `decrease`.
+#' @param planning_sd Optional planning standard deviation of within-unit
+#'   differences, from a pilot study or design calculation. When supplied, the
+#'   minimum detectable change is computed from this a priori value
+#'   (`mdc_basis = "planning_sd"`) instead of the observed sample standard
+#'   deviation (`mdc_basis = "posthoc_observed_sd"`). A post-hoc MDC computed
+#'   from the same sample it then classifies is descriptive only and is
+#'   typically far above the threshold at which the confidence interval
+#'   excludes zero; prefer a planning value for decisions.
 #' @return A `SoilHealthMonitoring` object with observed paired change,
 #'   confidence interval, and minimum detectable mean change.
 #' @export
@@ -415,10 +428,14 @@ soilhealth_mdc <- function(x, value_col = NULL, unit_col, time_col,
                            require_ok = TRUE,
                            time_unit = c("native", "year", "occasion"),
                            complete = TRUE, alpha = 0.05, power = 0.80,
-                           direction = c("two.sided", "increase", "decrease")) {
+                           direction = c("two.sided", "increase", "decrease"),
+                           planning_sd = NULL) {
   direction <- match.arg(direction)
   if (!is.numeric(alpha) || length(alpha) != 1L || is.na(alpha) || alpha <= 0 || alpha >= 1) stop("`alpha` must be one number in (0, 1).", call. = FALSE)
   if (!is.numeric(power) || length(power) != 1L || is.na(power) || power <= 0 || power >= 1) stop("`power` must be one number in (0, 1).", call. = FALSE)
+  if (!is.null(planning_sd) && (!is.numeric(planning_sd) || length(planning_sd) != 1L || !is.finite(planning_sd) || planning_sd <= 0)) {
+    stop("`planning_sd` must be NULL or one positive finite planning standard deviation.", call. = FALSE)
+  }
   src <- .sh_monitor_source(x, value_col, unit_col, time_col, indicator, function_name,
                             require_ok, time_unit = match.arg(time_unit))
   group <- .sh_monitor_groups(src$data, src$unit_col, group)
@@ -428,7 +445,7 @@ soilhealth_mdc <- function(x, value_col = NULL, unit_col, time_col,
   if (!length(group)) {
     spl <- list(all = seq_len(nrow(z)))
   } else {
-    key <- do.call(interaction, c(z[group], list(drop = TRUE, lex.order = TRUE)))
+    key <- .sh_safe_key(z, group)
     spl <- split(seq_len(nrow(z)), key)
   }
   rows <- lapply(spl, function(ii) {
@@ -440,6 +457,7 @@ soilhealth_mdc <- function(x, value_col = NULL, unit_col, time_col,
     base$observed_mean_change <- if (n) mean(zz) else NA_real_
     base$sd_difference <- if (n > 1L) stats::sd(zz) else NA_real_
     base$se_mean_change <- if (n > 1L) base$sd_difference / sqrt(n) else NA_real_
+    base$mdc_basis <- if (!is.null(planning_sd)) "planning_sd" else "posthoc_observed_sd"
     if (n < 3L || !is.finite(base$sd_difference)) {
       base$lower <- NA_real_; base$upper <- NA_real_; base$minimum_detectable_mean_change <- NA_real_
       base$power_message <- NA_character_; base$status <- "insufficient_pairs"
@@ -449,14 +467,18 @@ soilhealth_mdc <- function(x, value_col = NULL, unit_col, time_col,
     base$lower <- base$observed_mean_change - crit * base$se_mean_change
     base$upper <- base$observed_mean_change + crit * base$se_mean_change
     alt <- if (direction == "two.sided") "two.sided" else "one.sided"
-    if (base$sd_difference == 0) {
-      mdc <- 0
+    sd_for_mdc <- if (!is.null(planning_sd)) planning_sd else base$sd_difference
+    if (sd_for_mdc == 0) {
+      # Identical paired differences carry no variability information; an
+      # MDC of zero would manufacture certainty.
+      warning("Paired differences have zero variance in at least one group; the minimum detectable change is not estimable there (status = \"zero_variance\"), not zero.", call. = FALSE)
+      mdc <- NA_real_
       power_message <- NA_character_
-      status <- "ok"
+      status <- "zero_variance"
     } else {
       pw <- tryCatch(
         stats::power.t.test(
-          n = n, delta = NULL, sd = base$sd_difference, sig.level = alpha,
+          n = n, delta = NULL, sd = sd_for_mdc, sig.level = alpha,
           power = power, type = "paired", alternative = alt
         ),
         error = function(e) e
@@ -483,7 +505,8 @@ soilhealth_mdc <- function(x, value_col = NULL, unit_col, time_col,
     fit = NULL, method = "mdc", response = src$response,
     unit = src$unit_col, time = src$time_col,
     metadata = .sh_monitor_metadata("monitoring_mdc", src, group,
-      list(alpha = alpha, power = power, direction = direction,
+      list(alpha = alpha, power = power, direction = direction, planning_sd = planning_sd,
+           mdc_basis = if (!is.null(planning_sd)) "planning_sd" else "posthoc_observed_sd",
            baseline_time = baseline_time, followup_time = followup_time,
            estimand = "minimum_detectable_mean_change_paired_design",
            interpretation = "group_mean_change_not_individual_measurement_error"))
@@ -493,8 +516,12 @@ soilhealth_mdc <- function(x, value_col = NULL, unit_col, time_col,
 #' Classify mean changes relative to a detectable-change threshold
 #'
 #' Applies directional interpretation to the group-level results returned by
-#' [soilhealth_mdc()]. The classification is based on whether the observed mean
-#' change exceeds the estimated minimum detectable mean change in magnitude.
+#' [soilhealth_mdc()]. Classification is three-way so that positive evidence
+#' below the detectable-change threshold is never hidden: a change can exceed
+#' the MDC, fall below the MDC while its confidence interval still excludes
+#' zero (`*_below_mdc_ci_excludes_zero`), or be inconclusive
+#' (`inconclusive_within_mdc`, interval includes zero). This replaces the
+#' version 1.0.0 `within_mdc` label, which merged the last two situations.
 #'
 #' @param x A `SoilHealthMonitoring` object returned by [soilhealth_mdc()].
 #' @param direction `higher_better`, `lower_better`, or `neutral`.
@@ -506,28 +533,30 @@ soilhealth_change_classify <- function(x, direction = c("higher_better", "lower_
   z <- x@estimates
   need <- c("observed_mean_change", "minimum_detectable_mean_change", "status")
   .sh_assert_columns(z, need, "MDC result columns")
+  if (!all(c("lower", "upper") %in% names(z))) { z$lower <- NA_real_; z$upper <- NA_real_ }
   cls <- rep("not_estimable", nrow(z))
   ok <- z$status == "ok" & is.finite(z$observed_mean_change) & is.finite(z$minimum_detectable_mean_change)
-  if (direction == "neutral") {
-    cls[ok & z$observed_mean_change > z$minimum_detectable_mean_change] <- "increase_exceeds_mdc"
-    cls[ok & z$observed_mean_change < -z$minimum_detectable_mean_change] <- "decrease_exceeds_mdc"
-    cls[ok & abs(z$observed_mean_change) <= z$minimum_detectable_mean_change] <- "within_mdc"
-  } else if (direction == "higher_better") {
-    cls[ok & z$observed_mean_change > z$minimum_detectable_mean_change] <- "improvement_exceeds_mdc"
-    cls[ok & z$observed_mean_change < -z$minimum_detectable_mean_change] <- "degradation_exceeds_mdc"
-    cls[ok & abs(z$observed_mean_change) <= z$minimum_detectable_mean_change] <- "within_mdc"
-  } else {
-    cls[ok & z$observed_mean_change < -z$minimum_detectable_mean_change] <- "improvement_exceeds_mdc"
-    cls[ok & z$observed_mean_change > z$minimum_detectable_mean_change] <- "degradation_exceeds_mdc"
-    cls[ok & abs(z$observed_mean_change) <= z$minimum_detectable_mean_change] <- "within_mdc"
-  }
+  mdc <- z$minimum_detectable_mean_change
+  chg <- z$observed_mean_change
+  ci_pos <- is.finite(z$lower) & z$lower > 0
+  ci_neg <- is.finite(z$upper) & z$upper < 0
+  labels <- switch(direction,
+    neutral = c(pos = "increase", neg = "decrease"),
+    higher_better = c(pos = "improvement", neg = "degradation"),
+    lower_better = c(pos = "degradation", neg = "improvement"))
+  cls[ok & chg > mdc] <- paste0(labels[["pos"]], "_exceeds_mdc")
+  cls[ok & chg < -mdc] <- paste0(labels[["neg"]], "_exceeds_mdc")
+  within <- ok & abs(chg) <= mdc
+  cls[within & ci_pos] <- paste0(labels[["pos"]], "_below_mdc_ci_excludes_zero")
+  cls[within & ci_neg] <- paste0(labels[["neg"]], "_below_mdc_ci_excludes_zero")
+  cls[within & !ci_pos & !ci_neg] <- "inconclusive_within_mdc"
   z$change_classification <- cls
   SoilHealthMonitoring(
     observations = x@observations, estimates = z, baseline = x@baseline,
     changes = x@changes, fit = x@fit, method = "change_classification",
     response = x@response, unit = x@unit, time = x@time,
     metadata = utils::modifyList(x@metadata, list(classification_direction = direction,
-      classification_note = "Group mean change relative to the design-specific MDC; not a significance test and not an individual soil-sample threshold."))
+      classification_note = "Three-way group mean classification relative to the design-specific MDC and its confidence interval; not an individual soil-sample threshold. A post-hoc MDC (mdc_basis = posthoc_observed_sd) is descriptive only."))
   )
 }
 
@@ -535,7 +564,7 @@ soilhealth_change_classify <- function(x, direction = c("higher_better", "lower_
   conf <- .sh_check_conf(conf)
   group <- unique(as.character(group))
   by <- c(group, time_col)
-  key <- do.call(interaction, c(d[by], list(drop = TRUE, lex.order = TRUE)))
+  key <- .sh_safe_key(d, by)
   spl <- split(seq_len(nrow(d)), key)
   rows <- lapply(spl, function(ii) {
     z <- d[[response]][ii]
