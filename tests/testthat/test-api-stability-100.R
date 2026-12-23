@@ -1,4 +1,7 @@
-test_that("1.0.0 public API is frozen and complete", {
+# Historical semantics after Phase 2 (1.1.0.9001): the frozen 1.0.0 API
+# below must be retained in full, and the only additions are the six
+# interpretation exports.
+test_that("1.0.0 public API is retained and Phase 2 adds exactly six exports", {
   expected <- c(
     "SoilHealthData",
     "SoilHealthDesign",
@@ -123,7 +126,24 @@ test_that("1.0.0 public API is frozen and complete", {
     "soilhealth_dashboard",
     "soilhealth_export"
   )
+  phase2 <- c(
+    "soilhealth_plot_forest",
+    "soilhealth_plot_profile",
+    "soilhealth_plot_superiority",
+    "soilhealth_plot_heatmap",
+    "soilhealth_plot_trajectory",
+    "soilhealth_interpretation_table"
+  )
+  phase3 <- c(
+    "soilhealth_hdi",
+    "soilhealth_bayes_bootstrap",
+    "soilhealth_bayes_weights",
+    "soilhealth_bayes_percentile",
+    "soilhealth_bayes_proportion",
+    "soilhealth_uncertainty_sources",
+    "soilhealth_bayes"
+  )
   actual <- getNamespaceExports("agriSoilHealth")
-  expect_setequal(actual, expected)
-  expect_equal(length(actual), length(expected))
+  expect_setequal(actual, c(expected, phase2, phase3))
+  expect_equal(length(actual), 135L)
 })

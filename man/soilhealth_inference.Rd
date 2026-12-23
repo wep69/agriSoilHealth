@@ -1,4 +1,5 @@
 \name{soilhealth_model}
+\alias{soilhealth_inference}
 \alias{soilhealth_model}
 \alias{soilhealth_mixed}
 \alias{soilhealth_repeated}
@@ -35,12 +36,13 @@ soilhealth_anova(model, type = c("sequential", "marginal"),
   test = c("Pillai", "Wilks", "Hotelling-Lawley", "Roy"))
 
 soilhealth_compare(model, specs, by = NULL, pairwise = TRUE,
-  adjust = "tukey", ...)
+  adjust = "tukey", data = NULL, ...)
 
-soilhealth_contrast(model, specs, method, by = NULL, adjust = "none", ...)
+soilhealth_contrast(model, specs, method, by = NULL, adjust = "none",
+  data = NULL, ...)
 
 soilhealth_effect(model, specs, method = "pairwise", sigma = NULL,
-  edf = NULL, by = NULL, ...)
+  edf = NULL, by = NULL, data = NULL, ...)
 
 soilhealth_model_diagnostics(model)
 
@@ -80,6 +82,7 @@ soilhealth_multivariate(x, indicators = NULL, value_col = NULL,
 \item{by}{Optional conditioning factors.}
 \item{pairwise}{Return pairwise comparisons in addition to estimated marginal means.}
 \item{adjust}{Multiplicity adjustment passed to \code{emmeans}.}
+\item{data}{Data used to reconstruct the \pkg{emmeans} reference grid in \code{soilhealth_compare()}, \code{soilhealth_contrast()}, and \code{soilhealth_effect()}. Defaults to the analysis data stored in the model object, which repeated-measures (\pkg{nlme}) fits require. Outputs carry an \code{interaction_note} when a model interaction term is significant, because marginal means average over the interacting factor. For a single \code{specs} factor, means carry \code{n_units} and pairwise contrasts/effects carry \code{n_units_a}/\code{n_units_b}: distinct experimental units per level in the analysis data (the repeated-measures subject when declared); rows are never counted as units.}
 \item{sigma}{Residual scale used to standardize effects.}
 \item{edf}{Effective residual degrees of freedom used in standardized effects.}
 \item{indicators}{Indicators included in classical MANOVA.}
@@ -96,7 +99,7 @@ lists containing the requested estimates and audit information.
 \description{
 Fits experimental models to individual soil health indicators, scored
 indicators, soil-function scores, or integrated indices while preserving the
-declared experimental unit. Version 0.4.0 separates fixed-effect, mixed,
+declared experimental unit. The layer separates fixed-effect, mixed,
 longitudinal, split-plot, and classical multivariate workflows rather than
 silently treating them as interchangeable analyses.
 }
@@ -114,6 +117,18 @@ consistency before fitting the nested random structure.
 Mixed, repeated, and split-plot models require the optional \pkg{nlme}
 package. The package does not select models based only on p-values and does not
 automatically label model assumptions as passed or failed.
+}
+\references{
+Framework and method sources (SMAF, Cornell CASH, composite-indicator
+uncertainty analysis, and the positioning comparison with SQIpro and
+aqp) are documented with URLs in the shipped reference notes.
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_design}, \link{soilhealth_uncertainty}, \link{soilhealth_interpretation}
 }
 \examples{
 d <- data.frame(plot = paste0("P", 1:12), block = rep(LETTERS[1:4], each = 3),

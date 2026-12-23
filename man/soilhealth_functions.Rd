@@ -53,6 +53,22 @@ therefore not assumed to be statistically independent. Multifunctionality is a
 descriptive summary and should be interpreted together with the complete
 function profile.
 }
+\references{
+OECD and Joint Research Centre (2008). \emph{Handbook on Constructing
+Composite Indicators: Methodology and User Guide}. OECD Publishing.
+
+Soil Management Assessment Framework (SMAF) literature: indicator
+selection, non-linear scoring curves adjusted by site factors, and
+integration into an index; reviewed in the reference notes shipped
+with the package.
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_mds}, \link{soilhealth_index}, \link{soilhealth_indicators}
+}
 \examples{
 d <- data.frame(sample_id = rep(c("S1", "S2"), each = 3),
   indicator = rep(c("soc", "aggregate_stability", "respiration"), 2),

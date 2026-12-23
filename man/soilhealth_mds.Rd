@@ -81,6 +81,22 @@ highly correlated candidates deterministically. Bootstrap stability resamples
 sampling units and quantifies selection frequency; it is not full uncertainty
 propagation for the final soil health index.
 }
+\references{
+Soil Management Assessment Framework (SMAF) literature: indicator
+selection, non-linear scoring curves adjusted by site factors, and
+integration into an index; reviewed in the reference notes shipped
+with the package.
+
+OECD and Joint Research Centre (2008). \emph{Handbook on Constructing
+Composite Indicators: Methodology and User Guide}. OECD Publishing.
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_functions}, \link{soilhealth_index}, \link{soilhealth_uncertainty}
+}
 \examples{
 d <- data.frame(
   sample_id = rep(paste0("S", 1:10), 3),

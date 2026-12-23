@@ -1,0 +1,20 @@
+citHeader("To cite agriSoilHealth in publications use:")
+year <- sub("-.*", "", meta$Date)
+if (!length(year) || !nzchar(year)) year <- format(Sys.Date(), "%Y")
+vers <- paste("R package version", meta$Version)
+bibentry(
+  bibtype = "Manual",
+  title = "agriSoilHealth: Design-Aware Soil Health Diagnosis, Monitoring and Reporting",
+  author = c(
+    person(given = "Walter", family = "Esfrain Pereira"),
+    person(given = "Magali Haidee", family = "Pereira Martinez")
+  ),
+  year = year,
+  note = vers,
+  url = "https://github.com/wep69/agriSoilHealth",
+  textVersion = paste(
+    "Pereira, W. E. and Pereira Martinez, M. H. (", year, "). ",
+    "agriSoilHealth: Design-Aware Soil Health Diagnosis, Monitoring ",
+    "and Reporting. ", vers, ". ",
+    "https://github.com/wep69/agriSoilHealth", sep = "")
+)

@@ -47,6 +47,18 @@ interpretation. Optional \code{composite_id} and \code{subsample_id} preserve
 sampling hierarchy. Depth selection never averages or extrapolates values to a
 new interval.
 }
+\references{
+Framework and method sources (SMAF, Cornell CASH, composite-indicator
+uncertainty analysis, and the positioning comparison with SQIpro and
+aqp) are documented with URLs in the shipped reference notes.
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_design}, \link{soilhealth_validate}, \link{soilhealth_units}
+}
 \examples{
 d <- data.frame(sample_id = c("S1", "S2"), indicator = c("soc", "soc"),
   value = c(1.5, 18), unit = c("\%", "g kg-1"), depth_top = 0, depth_bottom = 10,

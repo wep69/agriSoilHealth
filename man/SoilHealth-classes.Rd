@@ -75,7 +75,23 @@ Users should normally construct these objects with package functions such as
 \code{soilhealth_data()}, \code{soilhealth_design()},
 \code{soilhealth_indicator()}, \code{soilhealth_plan()},
 \code{soilhealth_reference()}, and \code{soilhealth_score()} because those
-functions add package-level validation and provenance metadata. `SoilHealthUncertainty` is constructed by the version 0.5.0 bootstrap, propagation, sensitivity, and ranking functions. `SoilHealthMonitoring` is constructed by the version 0.6.0 baseline, change, trajectory, trend, detectable-change, and monitoring functions. `SoilHealthSpatial` is constructed by the version 0.7.0 CRS-aware spatial diagnostics, variogram, kriging, cross-validation, hotspot, and mapping functions. `SoilHealthBiology` is constructed by the version 0.8.0 biological and microbiological functions and always retains method-specific provenance.
+functions add package-level validation and provenance metadata. `SoilHealthUncertainty` is constructed by the bootstrap, propagation, sensitivity, and ranking functions. `SoilHealthMonitoring` is constructed by the baseline, change, trajectory, trend, detectable-change, and monitoring functions. `SoilHealthSpatial` is constructed by the CRS-aware spatial diagnostics, variogram, kriging, cross-validation, hotspot, and mapping functions. `SoilHealthBiology` is constructed by the biological and microbiological functions and always retains method-specific provenance.
+}
+\value{
+S7 class constructors; see the layer topics in \code{\link{agriSoilHealth-package}}
+for the functions that create and consume each class.
+}
+\references{
+Framework and method sources (SMAF, Cornell CASH, composite-indicator
+uncertainty analysis, and the positioning comparison with SQIpro and
+aqp) are documented with URLs in the shipped reference notes.
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_data}, \link{soilhealth_diagnose}, \link{soilhealth_report}
 }
 \examples{
 d <- data.frame(sample_id = paste0("S", 1:5), indicator = "soc", value = 10:14,

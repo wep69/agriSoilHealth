@@ -24,6 +24,18 @@ user-supplied rules.
 Built-in QC limits are not agronomic sufficiency thresholds and should not be
 used to classify soil health status.
 }
+\references{
+Framework and method sources (SMAF, Cornell CASH, composite-indicator
+uncertainty analysis, and the positioning comparison with SQIpro and
+aqp) are documented with URLs in the shipped reference notes.
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_data}, \link{soilhealth_design}, \link{soilhealth_plan}
+}
 \examples{
 d <- data.frame(sample_id = "A", indicator = "ph", value = 6, unit = "pH")
 soilhealth_validate(d, quiet = TRUE)

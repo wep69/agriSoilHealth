@@ -1,5 +1,6 @@
 \name{soilhealth_score}
 \alias{soilhealth_score}
+\alias{soilhealth_scoring}
 \alias{soilhealth_score_more}
 \alias{soilhealth_score_less}
 \alias{soilhealth_score_optimum}
@@ -19,9 +20,11 @@ soilhealth_score(
   metadata = list()
 )
 
-soilhealth_score_more(value, low, high, curve = c("linear", "logistic"), steepness = 8, clamp = TRUE)
+soilhealth_score_more(value, low, high, curve = c("linear", "logistic"), steepness = 8,
+  clamp = TRUE)
 
-soilhealth_score_less(value, low, high, curve = c("linear", "logistic"), steepness = 8, clamp = TRUE)
+soilhealth_score_less(value, low, high, curve = c("linear", "logistic"), steepness = 8,
+  clamp = TRUE)
 
 soilhealth_score_optimum(value, optimum, tolerance, shape = c("triangular", "gaussian"))
 
@@ -29,7 +32,8 @@ soilhealth_score_range(value, outer_low, ideal_low, ideal_high, outer_high)
 
 soilhealth_score_fuzzy(value, a, b, c, d)
 
-soilhealth_score_reference(x, reference, direction = NULL, ties = c("midrank", "upper", "lower"))
+soilhealth_score_reference(x, reference, direction = NULL,
+  ties = c("midrank", "upper", "lower"))
 
 soilhealth_score_custom(value, fun, ..., clamp = TRUE)
 }
@@ -70,6 +74,23 @@ more-is-better or less-is-better. A reference distribution alone does not define
 an agronomic optimum, so optimum and acceptable-range indicators require an
 explicit scoring rule.
 }
+\references{
+Soil Management Assessment Framework (SMAF) literature: indicator
+selection, non-linear scoring curves adjusted by site factors, and
+integration into an index; reviewed in the reference notes shipped
+with the package.
+
+Cornell Soil Health Program. \emph{Comprehensive Assessment of Soil
+Health (CASH) manual and report materials}. Cornell University.
+\url{https://www.css.cornell.edu/extension/soil-health/report.pdf}
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_reference}, \link{soilhealth_context}, \link{soilhealth_index}
+}
 \examples{
 soilhealth_score_more(c(10, 15, 20), low = 10, high = 20)
 soilhealth_score_less(c(1.2, 1.4, 1.6), low = 1.2, high = 1.6)
@@ -89,5 +110,6 @@ d <- data.frame(sample_id = paste0("S", 1:6), indicator = "soc", value = 10:15,
 ref <- soilhealth_reference_local(d, min_n = 3)
 soilhealth_score_reference(d, ref)
 soilhealth_score(d, reference = ref)
-soilhealth_score(d, method = "rules", rules = list(soc = list(type = "more", low = 8, high = 18)))
+soilhealth_score(d, method = "rules",
+  rules = list(soc = list(type = "more", low = 8, high = 18)))
 }

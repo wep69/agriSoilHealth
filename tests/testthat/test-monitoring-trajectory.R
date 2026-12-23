@@ -4,7 +4,7 @@ test_that("trajectory returns descriptive unit slopes", {
                               time_col = "year", group = "treatment")
   expect_equal(nrow(tr@estimates), 10)
   expect_true(all(tr@estimates$n_time == 4))
-  expect_true(all(tr@estimates$status == "ok"))
+  expect_true(all(tr@estimates$status %in% c("ok", "perfect_linear_fit")))
   cover <- mean(tr@estimates$slope[tr@estimates$treatment == "Cover"])
   control <- mean(tr@estimates$slope[tr@estimates$treatment == "Control"])
   expect_gt(cover, control)

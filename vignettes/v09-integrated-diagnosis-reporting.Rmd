@@ -75,7 +75,17 @@ soilhealth_limiting(scores, threshold = 0.50, top_n = 2)
 soilhealth_explain(d)
 ```
 
-The explanation is deliberately concise and always includes the non-causal interpretation of component attribution.
+The explanation is deliberately concise and always includes the non-causal interpretation of component attribution. The same call also returns the numbers behind the text, so the prose can be audited instead of trusted:
+
+```{r explain-numeric}
+expl <- soilhealth_explain(d)
+expl[, c("sample_id", "overall_score", "overall_condition",
+         "nearest_threshold", "distance_to_threshold",
+         "sensitivity_lower", "sensitivity_upper", "class_stable",
+         "completeness", "strongest_component", "limiting_component")]
+```
+
+What to look at: M01 scores 0.680 (`moderate`), 0.070 below the nearest threshold at 0.75; M02 scores 0.538 (`moderate`), only 0.038 above the 0.50 threshold, so its class is the closest to a boundary; M03 scores 0.812 (`good`), 0.062 above 0.75. Completeness is 1 for all three units and `respiration` is the limiting component in each. No weight-sensitivity range was supplied for this diagnosis, so `sensitivity_lower`/`sensitivity_upper` and `class_stable` are `NA` rather than invented. What not to conclude: the strongest or limiting component did not thereby cause the overall condition, and a small distance to a threshold does not make the analyst-supplied labels universal. If a `scenario_*` weight-sensitivity range is supplied, it is reported as such and is not a sampling confidence interval.
 
 ## Standard tables and plots
 
@@ -88,6 +98,23 @@ soilhealth_table(d, "limitations")
 soilhealth_plot(d, "profile", id = "M01")
 ```
 
+The profile keeps the component order as first supplied (never sorted by value), draws the stored classification thresholds 0.25/0.50/0.75 because they were declared in the diagnosis, and states the overall index (0.680 for M01) and that no uncertainty band was supplied. Missing scores, when present, appear as empty dotted slots labelled `NA`, never as zeroes. The `threshold` argument can override the drawn thresholds for a declared sensitivity view, and `top_n` limits the driver/limitation displays while announcing the omitted count:
+
+```{r plot-drivers-limitations, fig.width=7, fig.height=5}
+soilhealth_plot(d, "drivers", id = "M01")
+soilhealth_plot(d, "limitations", id = "M01", top_n = 2)
+```
+
+What to look at: with equal weights the attained contributions sum to the overall index (0.680), and the limiting pressures sum to 1 - 0.680 = 0.320; both subtitles state this instead of leaving the reader to guess the scale. The limitations display shows the top 2 of 5 present components and announces that 3 are omitted, retaining fixed component order. What not to conclude: a large attained contribution or limiting pressure is a descriptive decomposition of the score profile, not evidence that changing that indicator would change the index by that amount.
+
+A heatmap puts every unit and component on the same 0-1 cividis scale:
+
+```{r plot-heatmap, fig.width=7, fig.height=5}
+soilhealth_plot_heatmap(d, main = "Component scores by unit (teaching data)")
+```
+
+Rows and columns stay in first-appearance order, cell values are printed, and a missing score would be a grey cell labelled `NA`. Read patterns across a row or column descriptively; the heatmap carries no interval and no test, so do not conclude that a darker cell is a significant or causal difference.
+
 ## Provenance and interoperable tables
 
 ```{r}
@@ -99,14 +126,20 @@ These functions return plain data frames so that results can be passed to other 
 
 ## Reports
 
-Markdown and self-contained HTML reports do not require an additional reporting framework.
+Markdown and self-contained HTML reports do not require an additional reporting framework, so they are executed here into temporary files:
 
-```{r eval=FALSE}
-soilhealth_report(d, format = "markdown", file = "soil-health-report.md")
-soilhealth_report(d, format = "html", file = "soil-health-report.html")
+```{r report-executed}
+report_md <- tempfile("soil-health-report-", fileext = ".md")
+report_html <- tempfile("soil-health-report-", fileext = ".html")
+soilhealth_report(d, format = "markdown", file = report_md, overwrite = TRUE)
+soilhealth_report(d, format = "html", file = report_html, overwrite = TRUE)
+file.info(c(report_md, report_html))$size
+head(readLines(report_md, warn = FALSE), 8)
 ```
 
-DOCX and PDF rendering are optional and use `rmarkdown` plus the local Pandoc and, for PDF, LaTeX toolchain.
+Displayed numbers in the report are rounded for reading (scores to 3 decimals), long tables declare how many rows are shown and omitted instead of truncating silently, and any `scenario_*` columns are renamed and labelled as weight-sensitivity ranges, not sampling confidence intervals; this diagnosis has no such columns, so no sensitivity label appears. The CSV export below stays complete and unformatted. What not to conclude: a rounded displayed value is not the stored value, and an omitted-row note means the full table must be read from the export, not guessed from the report.
+
+DOCX and PDF rendering are optional and use `rmarkdown` plus the local Pandoc and, for PDF, LaTeX toolchain, so they remain `eval=FALSE` here and are declared as optional-dependency routes:
 
 ```{r eval=FALSE}
 soilhealth_report(d, format = "docx", file = "soil-health-report.docx")
@@ -115,17 +148,23 @@ soilhealth_report(d, format = "pdf", file = "soil-health-report.pdf")
 
 ## Static dashboard
 
-```{r eval=FALSE}
-soilhealth_dashboard(d, file = "soil-health-dashboard.html")
+```{r dashboard-executed}
+dashboard_file <- tempfile("soil-health-dashboard-", fileext = ".html")
+soilhealth_dashboard(d, file = dashboard_file, overwrite = TRUE)
+file.info(dashboard_file)$size
 ```
 
 The dashboard is a static, self-contained audit snapshot. It is not a reactive application and does not add hidden recalculation.
 
 ## Export
 
-```{r eval=FALSE}
-soilhealth_export(d, "soil-health-export", format = "csv_bundle")
-soilhealth_export(d, "soil-health-diagnosis.rds", format = "rds")
+```{r export-executed}
+export_dir <- tempfile("soil-health-export-")
+export_rds <- tempfile("soil-health-diagnosis-", fileext = ".rds")
+soilhealth_export(d, export_dir, format = "csv_bundle", overwrite = TRUE)
+soilhealth_export(d, export_rds, format = "rds", overwrite = TRUE)
+sort(list.files(export_dir))
+file.info(export_rds)$size
 ```
 
 The CSV bundle preserves diagnosis, components, drivers, limitations, uncertainty, and provenance as separate files. The RDS route preserves the full typed R object.

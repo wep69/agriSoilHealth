@@ -89,6 +89,17 @@ returns an sf point grid. The \code{predictions} property can contain sf
 prediction objects or, after \code{soilhealth_map()}, a named list of SpatRaster
 objects.
 }
+\references{
+Moran, P. A. P. (1950). Notes on continuous stochastic phenomena.
+\emph{Biometrika}, 37(1/2), 17--23.
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_data}, \link{soilhealth_monitoring}
+}
 \examples{
 \donttest{
 if (requireNamespace("sf", quietly = TRUE)) {

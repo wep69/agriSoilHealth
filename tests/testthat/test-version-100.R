@@ -1,3 +1,3 @@
-test_that("stable release reports version 1.0.0", {
-  expect_equal(as.character(utils::packageVersion("agriSoilHealth")), "1.0.0")
+test_that("package version is at least the stable 1.0.0 release", {
+  expect_true(utils::packageVersion("agriSoilHealth") >= package_version("1.0.0"))
 })

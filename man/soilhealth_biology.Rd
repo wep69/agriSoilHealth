@@ -9,7 +9,7 @@
 \alias{soilhealth_biofunction}
 \title{Biological and microbiological soil health analysis}
 \description{
-Version 0.8.0 tools for auditable biological and microbiological indicators,
+Tools for auditable biological and microbiological indicators,
 including incubation respiration, fumigation-extraction biomass, extracellular
 enzyme activities, explicitly mapped PLFA profiles, descriptive alpha diversity,
 processed microbiome abundance tables, and aggregation of pre-scored indicators
@@ -118,6 +118,39 @@ processed abundances. It does not correct for unobserved taxa or unequal
 sampling depth. \code{soilhealth_biofunction()} aggregates only already scored
 indicators, never raw enzyme activities, PLFA abundances, or sequence counts.
 }
+\references{
+Vance, E. D., Brookes, P. C. and Jenkinson, D. S. (1987). An extraction
+method for measuring soil microbial biomass C. \emph{Soil Biology and
+Biochemistry}, 19(6), 703--707. \doi{10.1016/0038-0717(87)90052-6}.
+
+Brookes, P. C., Landman, A., Pruden, G. and Jenkinson, D. S. (1985).
+Chloroform fumigation and the release of soil nitrogen. \emph{Soil
+Biology and Biochemistry}, 17(6), 837--842.
+\doi{10.1016/0038-0717(85)90144-0}.
+
+Frostegard, A., Tunlid, A. and Baath, E. (2011). Use and misuse of PLFA
+measurements in soils. \emph{Soil Biology and Biochemistry}, 43(8),
+1621--1625. \doi{10.1016/j.soilbio.2010.11.021}.
+
+Taggart, M. G. et al. (2025). Fitting soil extracellular enzyme activity
+into the complex network of abiotic and biotic soil properties often
+associated with soil health. \emph{Frontiers in Microbiology}, 16,
+1638267. \doi{10.3389/fmicb.2025.1638267}.
+
+Peterson, C. B., Saha, S. and Do, K.-A. (2024). Analysis of microbiome
+data. \emph{Annual Review of Statistics and Its Application}, 11,
+483--504. \doi{10.1146/annurev-statistics-040522-120734}.
+
+Shannon, C. E. (1948). A mathematical theory of communication.
+\emph{Bell System Technical Journal}, 27(3), 379--423.
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_indicators}, \link{soilhealth_functions}, \link{soilhealth_diagnose}
+}
 \examples{
 # soilhealth_biology(): three uses
 bio_long <- data.frame(sample_id = c("S1", "S1", "S2", "S2"),
@@ -132,24 +165,32 @@ soilhealth_biology(bio_rep, replicate_col = "replicate")
 # soilhealth_respiration(): three unit/basis specifications
 inc <- data.frame(sample_id = c("S1", "S2"), co2 = c(12, 15),
   mass = c(50, 50), hours = c(24, 24), mbc = c(300, 340))
-soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass", duration_col = "hours")
-soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass", duration_col = "hours", biomass_c_col = "mbc")
-soilhealth_respiration(transform(inc, co2 = co2 * 44/12), co2_col = "co2", soil_mass_col = "mass", duration_col = "hours", co2_basis = "CO2")
+soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass",
+  duration_col = "hours")
+soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass",
+  duration_col = "hours", biomass_c_col = "mbc")
+soilhealth_respiration(transform(inc, co2 = co2 * 44/12), co2_col = "co2",
+  soil_mass_col = "mass", duration_col = "hours", co2_basis = "CO2")
 
 # soilhealth_microbial_biomass(): three explicit coefficient/policy uses
 fe <- data.frame(sample_id = c("S1", "S2"), fum = c(190, 220), unf = c(60, 70))
-soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf", k = 0.45, element = "C")
-soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf", k = 0.54, element = "N")
-soilhealth_microbial_biomass(transform(fe, fum = c(55, 220)), fumigated_col = "fum", nonfumigated_col = "unf", k = 0.45, negative = "na")
+soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf",
+  k = 0.45, element = "C")
+soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf",
+  k = 0.54, element = "N")
+soilhealth_microbial_biomass(transform(fe, fum = c(55, 220)), fumigated_col = "fum",
+  nonfumigated_col = "unf", k = 0.45, negative = "na")
 
 # soilhealth_enzymes(): three mapping/aggregation uses
 enz <- data.frame(sample_id = rep(c("S1", "S2"), each = 4),
   enzyme = rep(c("beta_glucosidase", "nag", "phosphatase", "arylsulfatase"), 2),
   activity = c(.9,.5,1.2,.3, 1.1,.6,1.4,.4))
 soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1")
-soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1", method = "synthetic_assay", aggregate_process = TRUE)
+soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1", method = "synthetic_assay",
+  aggregate_process = TRUE)
 custom_map <- data.frame(enzyme = "beta_glucosidase", process = "C_cycle")
-soilhealth_enzymes(subset(enz, enzyme == "beta_glucosidase"), unit = "umol pNP g-1 h-1", mapping = custom_map)
+soilhealth_enzymes(subset(enz, enzyme == "beta_glucosidase"), unit = "umol pNP g-1 h-1",
+  mapping = custom_map)
 
 # soilhealth_plfa(): three explicit marker-map uses
 pl <- data.frame(sample_id = rep(c("S1", "S2"), each = 3),
@@ -157,7 +198,8 @@ pl <- data.frame(sample_id = rep(c("S1", "S2"), each = 3),
 pm <- data.frame(marker = c("M1", "M2", "M3"), group = c("bacteria", "fungi", "other"))
 soilhealth_plfa(pl, marker_map = pm, unit = "nmol g-1")
 soilhealth_plfa(subset(pl, marker != "M3"), marker_map = pm, unit = "nmol g-1")
-soilhealth_plfa(transform(pl, marker = ifelse(marker == "M3", "UNKNOWN", marker)), marker_map = pm, unit = "nmol g-1", unmapped = "keep")
+soilhealth_plfa(transform(pl, marker = ifelse(marker == "M3", "UNKNOWN", marker)),
+  marker_map = pm, unit = "nmol g-1", unmapped = "keep")
 
 # soilhealth_diversity(): three descriptive specifications
 ab <- data.frame(sample_id = rep(c("S1", "S2"), each = 4),

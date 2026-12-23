@@ -19,5 +19,5 @@ test_that("minimum detectable change is a paired group-level quantity", {
 
   cl <- soilhealth_change_classify(md, direction = "higher_better")
   expect_true("change_classification" %in% names(cl@estimates))
-  expect_true(all(cl@estimates$change_classification %in% c("improvement_exceeds_mdc", "within_mdc", "degradation_exceeds_mdc")))
+  expect_true(all(cl@estimates$change_classification %in% c("improvement_exceeds_mdc", "improvement_below_mdc_ci_excludes_zero", "inconclusive_within_mdc", "degradation_below_mdc_ci_excludes_zero", "degradation_exceeds_mdc")))
 })

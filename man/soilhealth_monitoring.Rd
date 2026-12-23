@@ -1,4 +1,5 @@
 \name{soilhealth_monitoring}
+\alias{soilhealth_monitoring}
 \alias{soilhealth_baseline}
 \alias{soilhealth_change}
 \alias{soilhealth_trajectory}
@@ -8,7 +9,7 @@
 \alias{soilhealth_monitor}
 \title{Temporal monitoring and change detection for soil health}
 \description{
-Version 0.6.0 tools for explicit baselines, paired changes, unit-level
+Tools for explicit baselines, paired changes, unit-level
 trajectories, design-aware linear time trends, descriptive monitoring summaries,
 and minimum detectable mean change. Monitoring units and time columns must be
 declared explicitly, and duplicate unit-by-time observations are rejected.
@@ -42,7 +43,8 @@ soilhealth_mdc(x, value_col = NULL, unit_col, time_col,
   indicator = NULL, function_name = NULL, require_ok = TRUE,
   time_unit = c("native", "year", "occasion"), complete = TRUE,
   alpha = 0.05, power = 0.80,
-  direction = c("two.sided", "increase", "decrease"))
+  direction = c("two.sided", "increase", "decrease"),
+  planning_sd = NULL)
 
 soilhealth_change_classify(x,
   direction = c("higher_better", "lower_better", "neutral"))
@@ -89,6 +91,7 @@ trend formula.}
 \item{power}{Target power for detectable mean change.}
 \item{direction}{For \code{soilhealth_mdc()}, the alternative direction. For
 \code{soilhealth_change_classify()}, the scientific direction of benefit.}
+\item{planning_sd}{Optional a priori planning standard deviation of within-unit differences. When supplied, the MDC uses it (\code{mdc_basis = "planning_sd"}); otherwise the observed sample standard deviation is used and declared as descriptive post-hoc (\code{mdc_basis = "posthoc_observed_sd"}). Zero-variance paired differences give \code{status = "zero_variance"} and an \code{NA} MDC, never zero.}
 \item{conf}{Confidence level for descriptive time-specific mean intervals.}
 \item{...}{Additional arguments passed to \code{nlme::lme()} for mixed trends.}
 }
@@ -98,6 +101,13 @@ monitoring observations, a compact estimate table, baseline and paired-change
 tables when relevant, an optional fitted trend model, and provenance metadata.
 }
 \details{
+\code{soilhealth_change_classify()} is three-way: \code{*_exceeds_mdc},
+\code{*_below_mdc_ci_excludes_zero} (positive evidence below the MDC whose
+confidence interval excludes zero), and \code{inconclusive_within_mdc}.
+Exact and constant unit trajectories are flagged through \code{status}
+(\code{perfect_linear_fit}/\code{constant_values}) instead of leaking
+warnings.
+
 \code{soilhealth_mdc()} estimates minimum detectable mean change for a paired
 design using \code{stats::power.t.test()} and the observed standard deviation of
 within-unit differences. It is a group-level planning and interpretation
@@ -107,6 +117,18 @@ A time-specific descriptive interval from \code{soilhealth_monitor()} does not
 replace a repeated-measures treatment-by-time model. For randomized experiments,
 causal interpretation must respect the experimental unit, randomization,
 blocking, repeated-measures structure, and treatment-by-time interaction.
+}
+\references{
+Cohen, J. (1988). \emph{Statistical Power Analysis for the Behavioral
+Sciences} (2nd ed.). Lawrence Erlbaum. Paired detectable change uses
+the framework of \code{stats::power.t.test()}.
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_inference}, \link{soilhealth_interpretation}
 }
 \examples{
 d <- data.frame(
@@ -132,4 +154,20 @@ md <- soilhealth_mdc(d, value_col = "shi", unit_col = "plot",
   time_col = "year", group = "treatment", baseline_time = 2022,
   followup_time = 2025, power = 0.8)
 md@estimates
+
+
+# Baseline table, per-unit trajectories and three-way change classes.
+head(soilhealth_baseline(d, value_col = "shi", unit_col = "plot",
+  time_col = "year", group = "treatment",
+  baseline_time = 2022)@baseline)
+head(soilhealth_trajectory(d, value_col = "shi", unit_col = "plot",
+  time_col = "year", group = "treatment")@estimates)
+soilhealth_change_classify(md)@estimates
+
+# A linear trend needs independent units; repeated plots need the mixed
+# engine (optional nlme), so this example uses cross-sectional units.
+cs <- data.frame(unit = paste0("U", 1:12), year = rep(2022:2025, each = 3),
+  shi = seq(.4, .62, length.out = 12))
+soilhealth_trend(cs, value_col = "shi", unit_col = "unit",
+  time_col = "year", method = "lm")@estimates
 }

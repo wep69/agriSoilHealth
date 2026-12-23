@@ -39,6 +39,23 @@ Defines indicator semantics separately from future threshold and scoring rules.
 The initial registry spans physical, chemical, carbon, biological,
 microbiological, and inherent domains.
 }
+\references{
+Soil Management Assessment Framework (SMAF) literature: indicator
+selection, non-linear scoring curves adjusted by site factors, and
+integration into an index; reviewed in the reference notes shipped
+with the package.
+
+Cornell Soil Health Program. \emph{Comprehensive Assessment of Soil
+Health (CASH) manual and report materials}. Cornell University.
+\url{https://www.css.cornell.edu/extension/soil-health/report.pdf}
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_units}, \link{soilhealth_scoring}, \link{soilhealth_biology}
+}
 \examples{
 soilhealth_indicators(domain = "physical")
 soilhealth_indicators(names_only = TRUE)[1:5]

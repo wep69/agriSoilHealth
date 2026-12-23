@@ -1,0 +1,176 @@
+---
+title: "Bayesian uncertainty: Dirichlet core and optional brms model"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Bayesian uncertainty: Dirichlet core and optional brms model}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 4.2)
+library(agriSoilHealth)
+```
+
+## Two tiers, honestly labelled
+
+The Bayesian layer has two tiers. **Tier 1** needs no new dependency:
+a Dirichlet Bayesian bootstrap over experimental units, a Dirichlet
+prior over aggregation weights, Beta/Dirichlet posteriors for
+proportions and reference percentiles, and a Monte Carlo decomposition
+over declared uncertainty sources. **Tier 2** (`soilhealth_bayes()`)
+fits a brms/Stan regression when the Suggests package `brms` is
+installed; it is never required.
+
+Every posterior statement carries its prior and a `probability_type`
+label, so a posterior probability is never silently mixed with the
+bootstrap frequencies of `soilhealth_superiority()`.
+
+## Bayesian bootstrap: pd, ROPE and HDI
+
+```{r bayes-bootstrap}
+d <- data.frame(
+  unit = paste0("u", 1:18),
+  treatment = rep(c("Control", "Cover", "Organic"), each = 6),
+  score = c(0.42, 0.45, 0.47, 0.44, 0.46, 0.43,
+            0.59, 0.61, 0.63, 0.60, 0.62, 0.64,
+            0.70, 0.72, 0.74, 0.71, 0.75, 0.73)
+)
+bb <- soilhealth_bayes_bootstrap(d, value_col = "score", unit_col = "unit",
+                                 group = "treatment", delta = 0.05,
+                                 reference_group = "Control",
+                                 B = 9999, seed = 11)
+bb@estimates[bb@estimates$kind == "difference",
+             c("label", "posterior_median", "lower", "upper", "pd",
+               "prob_gt_delta", "prob_rope", "n_units_a", "n_units_b")]
+```
+
+What these numbers say, and what they do not:
+
+* `pd` is the posterior probability that the difference is in the
+  direction of its median. It is two-sided (`max(p, 1 - p)`), so a
+  calibrated `pd > 0.95` occurs in 10% of null replicates (5% per
+  tail), not 5%. It says nothing about practical size.
+* `prob_gt_delta` is P(difference > `delta`) and `prob_rope` is
+  P(|difference| <= `delta`). `delta` is the analyst's declared
+  practical threshold, not a package default with scientific meaning:
+  choose it from agronomic relevance and report it.
+* The interval is a highest-density interval (HDI) under a symmetric
+  Dirichlet prior over unit weights with `alpha = 0.5` by default
+  (Jeffreys prior, declared in the output; `alpha = 1` reproduces the
+  canonical Rubin Bayesian bootstrap). It is not a confidence
+  interval, and group-mean HDIs still under-cover at small n (see
+  calibration below).
+* None of this is causal by itself: causality comes from the design.
+
+The same result feeds the Phase 2 interpretation machinery, labelled
+as posterior:
+
+```{r bayes-forest}
+dif <- bb@estimates[bb@estimates$kind == "difference", ]
+soilhealth_interpretation_table(bb)[, c("label", "probability",
+                                        "probability_type", "pd",
+                                        "reading")]
+soilhealth_plot_forest(dif, delta = 0.05,
+                       main = "Posterior differences vs Control (HDI)",
+                       xlab = "Difference in score")
+```
+
+## Calibration: declared, not promised
+
+Simulated with known truth (2000 replicates, B = 999, vectorised
+replica of the algorithm at alpha = 0.5, validated against the
+package function):
+
+| Scenario | Mean coverage | Difference coverage | pd > 0.95 under null |
+|---|---|---|---|
+| Beta(2,5), n = 4/group | 80.1% | 88.0% | 15.9% |
+| Beta(2,5), n = 6/group | 90.3% | 94.2% | 8.8% |
+| Beta(2,5), n = 10/group | 94.2% | 96.8% | 5.8% |
+| Normal(0.5, 0.15), n = 4/group | 83.3% | 88.6% | 15.8% |
+| Normal(0.5, 0.15), n = 6/group | 90.7% | 93.4% | 10.3% |
+| Normal(0.5, 0.15), n = 10/group | 95.6% | 97.0% | 6.3% |
+
+These numbers are at the declared default `alpha = 0.5` (Jeffreys).
+At `alpha = 1` (canonical Rubin) the same simulation covered the
+Beta(2,5) group mean in only 72.6/81.3/87.1% at n = 4/6/10, because
+the Dirichlet(1) posterior sd is only 84.5% of the sampling sd of
+the mean at n = 6. Even at alpha = 0.5 the residuals are real:
+group means under-cover at small n, n = 4 is poor for every
+estimand, and differences over-cover at n = 10 (pd then fires less
+often than the calibrated two-sided 10%). With `delta = 0.05` and
+Beta(2,5) at n = 6/group, mean P(ROPE) was 0.29 under the null and
+0.22 when the true difference was 0.10. So: use this layer for
+probability interpretation against a declared `delta`, and use the
+studentized bootstrap of `soilhealth_bootstrap()` (about 92-96% for
+nominal 95% in the same scenarios) when a calibrated interval is the
+claim. Reporting both, labelled, is the honest combination.
+
+## Weights with a concentration guide
+
+```{r bayes-weights}
+sc <- data.frame(
+  sample_id = rep(paste0("s", 1:8), 3),
+  indicator = rep(c("soc", "ph", "agg"), each = 8),
+  score = c(seq(0.3, 0.8, length.out = 8),
+            seq(0.8, 0.4, length.out = 8),
+            rep(c(0.5, 0.6), 4)),
+  treatment = rep(rep(c("A", "B"), each = 4), 3)
+)
+bw <- soilhealth_bayes_weights(sc, concentration = c(10, 50), B = 4999,
+                               seed = 2)
+bw@metadata$concentration_guide
+head(bw@estimates[, c("sample_id", "concentration", "posterior_median",
+                      "lower", "upper", "rank_median", "rank_lower",
+                      "rank_upper")], 8)
+```
+
+Concentration 5-10 is a diffuse weight prior, 20-50 moderate, 100-200
+mild. Reporting at least two concentrations makes prior sensitivity
+visible; a single uncalibrated constant would hide it. The rank
+interval shows whether unit ordering survives weight disagreement.
+
+## Uncertainty by source
+
+```{r sources}
+us <- soilhealth_uncertainty_sources(sc, group_col = "treatment",
+                                     B = 4999, seed = 4)
+us@estimates[, c("estimand", "source", "sd",
+                 "share_of_single_source_variance")]
+us@metadata$rank_interval
+```
+
+Each source declares its assumption (independent measurement error;
+finite reference population; shared scoring-curve shift; Dirichlet
+weights; Dirichlet unit weights), can be switched off, and the
+interaction residual shows non-additivity instead of hiding it. If two
+declared sources describe the same physical error, switch one off:
+the decomposition cannot know they are the same error.
+
+## Proportions and reference percentiles
+
+```{r proportion}
+soilhealth_bayes_proportion(7, 10)
+```
+
+`soilhealth_bayes_percentile()` does the same for a reference
+percentile: reference observations below/equal/above the study value
+get a Dirichlet prior, so a small reference population yields a wide
+HDI instead of a falsely exact percentile.
+
+## Tier 2: brms model (optional)
+
+With `brms` installed, `soilhealth_bayes()` fits a beta regression
+(scores in (0, 1); exact 0/1 squeezed and counted) at two prior scales
+by default, and returns coefficient HDIs, pd/ROPE summaries and
+mandatory diagnostics (R-hat, ESS, divergences). Bayes factors are not
+computed by default. This chunk is not evaluated here because `brms`
+is an optional Suggests dependency:
+
+```{r brms, eval=FALSE}
+fit <- soilhealth_bayes(score ~ treatment, data = d,
+                        prior_scale = c(1, 2.5), delta = 0.05)
+fit@estimates
+fit@metadata$diagnostics
+```

@@ -190,37 +190,40 @@ Diagnostic attribution and limiting pressure are descriptive decompositions of t
 
 The package can analyse individual indicators, function scores, or integrated indices with a design-compatible model. Because this teaching dataset observes persistent plots twice, a simple fixed-effect model at plot level is not appropriate for the repeated observations. The repeated-measures path is used when `nlme` is available.
 
-```{r repeated-model, eval=FALSE}
+```{r repeated-model, eval=requireNamespace("nlme", quietly = TRUE)}
 fit_repeated <- soilhealth_repeated(
   index,
   design = design,
   response = "soil_health_index",
   subject = "plot",
   time = "time",
-  correlation = "AR1"
+  correlation = "ar1"
 )
 soilhealth_anova(fit_repeated)
 ```
 
 The optional `emmeans` backend can then be used for model-based marginal means and planned contrasts.
 
-```{r marginal-means, eval=FALSE}
-soilhealth_compare(fit_repeated, specs = "treatment")
+```{r marginal-means, eval=requireNamespace("nlme", quietly = TRUE) && requireNamespace("emmeans", quietly = TRUE)}
+cmp <- soilhealth_compare(fit_repeated, specs = "treatment")
+cmp$emmeans
+cmp$interaction_note
 ```
 
 ## 11. Propagate uncertainty rather than resampling rows
 
-Independent resampling units must be declared explicitly. In this longitudinal example, a publication analysis would resample persistent plots or whole blocks according to the scientific design, never individual indicator rows.
+Independent resampling units must be declared explicitly. In this longitudinal example, a publication analysis would resample persistent plots or whole blocks according to the scientific design, never individual indicator rows. Here rows within a plot are averaged before resampling, so the summary is over plots; a time-specific analysis should first filter one occasion or resample whole blocks through `soilhealth_propagate()`.
 
-```{r uncertainty, eval=FALSE}
+```{r uncertainty}
 unc <- soilhealth_uncertainty(
   index@index,
   value_col = "soil_health_index",
   unit_col = "plot",
   group = "treatment",
-  B = 2000,
+  B = 999,
   seed = 290826
 )
+unc@estimates
 ```
 
 MDS stability, reference scenarios, scoring scenarios, weight perturbation, bootstrap confidence intervals, and spatial prediction uncertainty are different quantities and should be reported separately.
@@ -265,7 +268,7 @@ kr <- soilhealth_krige(vg_fit, cellsize = 20)
 soilhealth_map(kr)
 ```
 
-Prediction variance and standard error must accompany the prediction surface. Interpolated cells do not create experimental replication.
+Prediction variance and standard error must accompany the prediction surface. Interpolated cells do not create experimental replication. This chunk is `eval=FALSE` because the spatial stack (`sf`, `terra`, `gstat`, `spdep`) is an optional dependency branch; it is declared here rather than silently skipped in the core flow.
 
 ## 14. Biological and microbiological integration
 
@@ -306,14 +309,83 @@ head(soilhealth_table(diagnosis, "diagnosis"))
 soilhealth_provenance(diagnosis)
 ```
 
-Markdown and self-contained HTML are core report formats. DOCX/PDF are optional rendering targets.
+`soilhealth_explain()` also returns the numbers behind the text. Because no classification thresholds were supplied in section 9, `nearest_threshold` and `distance_to_threshold` are `NA` here by design; the strongest and limiting components are still reported descriptively.
 
-```{r report, eval=FALSE}
-soilhealth_report(diagnosis, format = "markdown", file = "soil-health-report.md")
-soilhealth_report(diagnosis, format = "html", file = "soil-health-report.html")
-soilhealth_dashboard(diagnosis, file = "soil-health-dashboard.html")
-soilhealth_export(diagnosis, "soil-health-export", format = "csv_bundle")
-soilhealth_export(diagnosis, "soil-health-diagnosis.rds", format = "rds")
+```{r explain-numeric}
+expl <- soilhealth_explain(diagnosis)
+head(expl[, c("sample_id", "overall_score", "overall_condition",
+              "nearest_threshold", "distance_to_threshold", "completeness",
+              "strongest_component", "limiting_component")])
+```
+
+### Interpretation figures and table
+
+The diagnosis profile for the first unit, its drivers and limitations, and a heatmap of all 24 units by 6 components use fixed first-appearance order and explicit `NA` slots. For `B1-CONV-2025` the overall index is 0.511, `ph` is the strongest component (score 0.967) and `respiration` the limiting one (score 0.168). No threshold lines are drawn, because none were declared; inventing universal cutoffs at the plotting stage would contradict section 9.
+
+```{r diagnosis-figures, fig.width=7, fig.height=5}
+first_id <- as.character(diagnosis@diagnosis$sample_id[1])
+soilhealth_plot(diagnosis, "profile", id = first_id)
+soilhealth_plot(diagnosis, "drivers", id = first_id)
+soilhealth_plot(diagnosis, "limitations", id = first_id, top_n = 3)
+soilhealth_plot_heatmap(
+  diagnosis,
+  main = "Component scores by unit (teaching data)"
+)
+```
+
+The repeated-measures contrasts from section 10 can be read against a declared practical threshold. With `delta = 0.05` index units declared for teaching, Compost - Conventional = 0.228 [0.215, 0.242] and Compost - CoverCrop = 0.076 [0.062, 0.090] both read as `exceeds_delta`, while Conventional - CoverCrop = -0.152 [-0.166, -0.139] reads as `below_minus_delta`.
+
+```{r forest-tutorial, fig.width=7, fig.height=5}
+if (exists("cmp")) {
+  soilhealth_plot_forest(
+    cmp, delta = 0.05,
+    main = "Index contrasts averaged over time (teaching data)",
+    xlab = "Index difference (score units)"
+  )
+  interp <- soilhealth_interpretation_table(cmp, delta = 0.05)
+  interp[, c("label", "estimate", "lower", "upper", "delta", "reading")]
+}
+```
+
+What to look at: the whole interval relative to the ROPE band, the written contrast order, and the subtitle notes. What not to conclude: the model contains a treatment-by-time interaction, so these marginal contrasts average over time and must not be read as a constant effect at each occasion; report conditional by-time comparisons alongside them. The `exceeds_delta` reading also does not make 0.05 an agronomic threshold, and the synthetic data are not field evidence.
+
+A descriptive trajectory of the index by treatment and time, with t intervals computed transparently from the 4 plots per treatment, closes the visual audit. Change over time here is descriptive; it is not by itself a treatment effect, which is the model-based question of section 10.
+
+```{r trajectory-tutorial, fig.width=7, fig.height=5}
+idx <- index@index
+traj <- do.call(rbind, lapply(split(idx, list(idx$treatment, idx$time)), function(z) {
+  m <- mean(z$soil_health_index)
+  half <- stats::qt(0.975, nrow(z) - 1) *
+    stats::sd(z$soil_health_index) / sqrt(nrow(z))
+  data.frame(time = z$time[1], group = z$treatment[1], estimate = m,
+             lower = m - half, upper = m + half, n_units = nrow(z),
+             stringsAsFactors = FALSE)
+}))
+soilhealth_plot_trajectory(
+  traj,
+  main = "Index trajectory by treatment (teaching data)",
+  xlab = "Year", ylab = "Soil-health index (score units)"
+)
+```
+
+Markdown and self-contained HTML are core report formats and are executed here into temporary files; DOCX/PDF remain optional rendering targets. Displayed report numbers are rounded for reading, long tables declare omitted rows, and `scenario_*` weight-sensitivity ranges, when present, are labelled as such rather than as confidence intervals. The CSV export stays complete and unformatted.
+
+```{r report}
+report_md <- tempfile("soil-health-report-", fileext = ".md")
+report_html <- tempfile("soil-health-report-", fileext = ".html")
+dashboard_file <- tempfile("soil-health-dashboard-", fileext = ".html")
+export_dir <- tempfile("soil-health-export-")
+export_rds <- tempfile("soil-health-diagnosis-", fileext = ".rds")
+soilhealth_report(diagnosis, format = "markdown", file = report_md,
+                  overwrite = TRUE)
+soilhealth_report(diagnosis, format = "html", file = report_html,
+                  overwrite = TRUE)
+soilhealth_dashboard(diagnosis, file = dashboard_file, overwrite = TRUE)
+soilhealth_export(diagnosis, export_dir, format = "csv_bundle",
+                  overwrite = TRUE)
+soilhealth_export(diagnosis, export_rds, format = "rds", overwrite = TRUE)
+file.info(c(report_md, report_html, dashboard_file, export_rds))$size
+sort(list.files(export_dir))
 ```
 
 ## 16. Reproducible release information

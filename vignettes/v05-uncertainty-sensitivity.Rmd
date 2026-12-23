@@ -43,14 +43,35 @@ u <- soilhealth_bootstrap(
   value_col = "soil_health_index",
   unit_col = "sample_id",
   group = "treatment",
-  B = 50,
+  B = 999,
   seed = 25
 )
 u@estimates
 ```
 
 The resampling unit is `sample_id`. The function never samples individual
-long-format indicator rows as if they were independent replicates.
+long-format indicator rows as if they were independent replicates: rows within
+a unit are first averaged, so the estimand is a mean over experimental units.
+Because `group = "treatment"` is declared and `strata` is not, resampling is
+stratified by treatment by default, preserving each treatment's sample size
+in every replicate. The default interval for a mean is the studentized
+(bootstrap-t) interval, which in package simulations was closest to nominal
+coverage at small group sizes; the percentile and BCa intervals remain
+available through `interval`. Coverage is nevertheless scenario-dependent:
+across Beta/Normal simulations at 4-10 units per group the studentized
+interval covered roughly 92-96% at a nominal 95% level (94.6-96.0% in a
+2000-replicate prototype simulation; 92.2% at n = 6 and 93.3% at n = 4 in
+an independent Beta(2,5) verification simulation), so it must not be read
+as a guaranteed 95% interval, especially with few, skewed units.
+Percentile intervals undercovered more strongly (about 80-90%), which is
+why the median's percentile interval warns explicitly. When every observed
+unit value is a score in [0, 1], endpoints are truncated to that support
+and the truncation is declared in `interval_truncated_to_support`. Use
+`B = 999` or more for reported intervals: small `B` (for example 50) adds
+substantial Monte Carlo error to interval endpoints and probabilities, and
+a bootstrap probability of exactly 0 or 1 reports an upper-bound Monte
+Carlo standard error floor of `1/B` (flagged in `*_mc_se_type`) rather
+than a silent zero.
 
 ## Complete-pipeline propagation
 
@@ -80,7 +101,7 @@ p <- soilhealth_propagate(
   pipeline = pipe,
   unit_col = "sample_id",
   strata = "treatment",
-  B = 50,
+  B = 499,
   seed = 26
 )
 p@estimates
@@ -115,7 +136,7 @@ scores <- SoilHealthScores(scores = sc, scoring = "rules", reference = list(), m
 ws <- soilhealth_weight_sensitivity(
   scores,
   method = "weighted_mean",
-  B = 50,
+  B = 499,
   concentration = 50,
   seed = 27
 )
@@ -137,7 +158,7 @@ rk <- soilhealth_rank_stability(
   group = "treatment",
   value_col = "soil_health_index",
   unit_col = "sample_id",
-  B = 50,
+  B = 999,
   seed = 28
 )
 rk@estimates
@@ -148,13 +169,96 @@ soilhealth_superiority(
   value_col = "soil_health_index",
   unit_col = "sample_id",
   reference_group = "Control",
-  B = 50,
+  B = 999,
   seed = 28
 )
 ```
 
 In randomized complete-block experiments, provide `block` so complete blocks
 are resampled and the treatment structure inside each block is preserved.
-Probability of superiority supplements, rather than replaces, treatment-effect
-estimates, confidence intervals, model diagnostics, and agronomic relevance.
+`probability_best` and `probability_a_better` are bootstrap frequencies over
+resampled experimental units, not posterior probabilities; they are reported
+with Monte Carlo standard errors (`*_mc_se`). `delta` declares the practical
+difference that matters agronomically, and
+`probability_a_better_by_delta` is the frequency of beating the reference by
+more than that threshold. Probability of superiority supplements, rather than
+replaces, treatment-effect estimates, confidence intervals, model
+diagnostics, and agronomic relevance.
 
+## Reading uncertainty: group profile and superiority against delta
+
+The bootstrap estimates in `u` can be drawn as a group profile. Here the
+single component is the integrated index itself, declared explicitly in a
+`component` column so the figure cannot be mistaken for an indicator
+profile.
+
+```{r profile-bootstrap, fig.width=7, fig.height=5}
+profile_est <- u@estimates
+profile_est$component <- "soil_health_index"
+soilhealth_plot_profile(
+  profile_est,
+  main = "Bootstrap index profile by treatment (teaching data)"
+)
+```
+
+What to look at: with 6 units per treatment, the studentized bootstrap
+intervals are Control 0.445 [0.426, 0.466], Cover 0.615 [0.596, 0.634],
+and Organic 0.725 [0.704, 0.746]. Component order is fixed as supplied,
+groups differ by colour and symbol, and the subtitle names the interval
+type. What not to conclude: non-overlapping intervals in this figure are
+not a formal pairwise test, and the profile does not show which indicator
+produced the index difference. Use the superiority analysis below, or a
+design-based model, for the comparison itself.
+
+Superiority should be read against a declared practical difference, not
+only against zero. Declaring `delta = 0.05` index units as a teaching
+threshold (again an analyst choice, not a package default) gives both a
+figure and the standard interpretation table, each carrying the bootstrap
+probability of exceeding `delta` and its Monte Carlo standard error.
+
+```{r superiority-delta}
+sup_delta <- soilhealth_superiority(
+  d,
+  group = "treatment",
+  value_col = "soil_health_index",
+  unit_col = "sample_id",
+  reference_group = "Control",
+  B = 999,
+  seed = 28,
+  delta = 0.05
+)
+sup_delta[, c("group_a", "group_b", "observed_difference", "lower", "upper",
+              "delta", "probability_a_better_by_delta",
+              "probability_a_better_by_delta_mc_se", "probability_type")]
+```
+
+```{r superiority-plot, fig.width=7, fig.height=5}
+soilhealth_plot_superiority(
+  sup_delta,
+  main = "Bootstrap superiority vs Control (teaching data)",
+  xlab = "Index difference A - Control (score units)"
+)
+```
+
+```{r superiority-table}
+interp_sup <- soilhealth_interpretation_table(sup_delta)
+interp_sup[, c("label", "estimate", "lower", "upper", "delta",
+               "probability", "probability_mc_se", "reading")]
+```
+
+What to look at: Cover - Control = 0.170 [0.147, 0.193] and
+Organic - Control = 0.280 [0.253, 0.302]; both intervals lie entirely
+above `delta = 0.05`, so both readings are `exceeds_delta`. The bootstrap
+probability of exceeding 0.05 is 1.000 in both rows, with Monte Carlo SE
+0.0010. That SE is the declared upper-bound floor `1/B` for a probability
+of exactly 1 with `B = 999`, not a silent zero.
+
+What not to conclude: 1.000 is a bootstrap frequency over resampled
+experimental units (`probability_type =
+"bootstrap_frequency_not_posterior"`), not a posterior probability and
+not certainty about a future field. It says that, in these 999 resamples
+of the 6 units per group, the difference always exceeded 0.05; a larger
+`B` and, more importantly, more experimental units could change it. The
+probability also does not replace the estimate, the interval, or the
+declared `delta`: with a larger practical threshold the same data could
+read as `inconclusive`.

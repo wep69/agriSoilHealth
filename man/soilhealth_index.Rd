@@ -57,11 +57,27 @@ soil-function scores. The package preserves disaggregated results and does not
 present an integrated index as a substitute for the underlying soil functions.
 }
 \details{
+Weights for unknown features are an error. A unit whose available features
+have zero total weight receives an \code{NA} index with
+\code{index_status = "zero_available_weight"} and a warning, never a silent
+\code{NaN}.
+
 PCA and entropy weights are descriptive data-driven weights. They do not encode
 agronomic importance. \code{soilhealth_index_fuzzy()} aggregates membership
 scores that were already created by a declared fuzzy scoring rule. TOPSIS is a
 relative synthesis over the observed alternatives and should be interpreted as
 such.
+}
+\references{
+OECD and Joint Research Centre (2008). \emph{Handbook on Constructing
+Composite Indicators: Methodology and User Guide}. OECD Publishing.
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_functions}, \link{soilhealth_uncertainty}, \link{soilhealth_bayesian}
 }
 \examples{
 d <- data.frame(sample_id = rep(paste0("S", 1:6), each = 3),

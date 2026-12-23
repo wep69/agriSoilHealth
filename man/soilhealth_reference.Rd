@@ -74,6 +74,23 @@ set \code{harmonize = TRUE} when conversions are registered and scientifically
 appropriate. Reference strata below \code{min_n} remain visible but are marked
 ineligible for scoring.
 }
+\references{
+Cornell Soil Health Program. \emph{Comprehensive Assessment of Soil
+Health (CASH) manual and report materials}. Cornell University.
+\url{https://www.css.cornell.edu/extension/soil-health/report.pdf}
+
+Soil Management Assessment Framework (SMAF) literature: indicator
+selection, non-linear scoring curves adjusted by site factors, and
+integration into an index; reviewed in the reference notes shipped
+with the package.
+
+Method notes and the full reference list ship with the package in
+\file{inst/REFERENCE_NOTES.md} (\code{system.file("REFERENCE_NOTES.md",
+package = "agriSoilHealth")}).
+}
+\seealso{
+\link{soilhealth_context}, \link{soilhealth_scoring}, \link{soilhealth_bayesian}
+}
 \examples{
 d <- data.frame(
   sample_id = paste0("S", 1:6), indicator = "soc", value = 10:15,
