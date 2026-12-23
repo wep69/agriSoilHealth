@@ -174,7 +174,7 @@ soilhealth_provenance(d)
 #> 13                          uncertainty_aligned
 #>                                value
 #> 1                              1.2.0
-#> 2            2026-12-23 03:01:57 UTC
+#> 2            2026-12-23 03:13:35 UTC
 #> 3               integrated_diagnosis
 #> 4                                  1
 #> 5                          sample_id
@@ -190,7 +190,7 @@ pdf(NULL)
 soilhealth_plot(d, "profile", id = "A", threshold = 0.50)
 soilhealth_plot(d, "limitations", id = "A", top_n = 1)
 dev.off()
-#> agg_record_1e97487e2bfd 
+#> agg_record_1d22461735e4 
 #>                       2 
 
 
@@ -207,19 +207,19 @@ dir.create(out, showWarnings = FALSE)
 soilhealth_report(d, format = "markdown",
   file = file.path(out, "report.md"), overwrite = TRUE)@files
 #>                                               path   format exists
-#> 1 /tmp/RtmpJewVNE/agriSoilHealth-example/report.md markdown   TRUE
+#> 1 /tmp/RtmprXO1lL/agriSoilHealth-example/report.md markdown   TRUE
 soilhealth_dashboard(d, file = file.path(out, "dashboard.html"),
   overwrite = TRUE)@files
 #>                                                    path    format exists
-#> 1 /tmp/RtmpJewVNE/agriSoilHealth-example/dashboard.html dashboard   TRUE
+#> 1 /tmp/RtmprXO1lL/agriSoilHealth-example/dashboard.html dashboard   TRUE
 soilhealth_export(d, file.path(out, "bundle"), overwrite = TRUE)@files
 #>                                                                path   format
-#> 1       /tmp/RtmpJewVNE/agriSoilHealth-example/bundle/diagnosis.csv      csv
-#> 2      /tmp/RtmpJewVNE/agriSoilHealth-example/bundle/components.csv      csv
-#> 3         /tmp/RtmpJewVNE/agriSoilHealth-example/bundle/drivers.csv      csv
-#> 4     /tmp/RtmpJewVNE/agriSoilHealth-example/bundle/limitations.csv      csv
-#> 5      /tmp/RtmpJewVNE/agriSoilHealth-example/bundle/provenance.csv      csv
-#> 6 /tmp/RtmpJewVNE/agriSoilHealth-example/bundle/EXPORT_MANIFEST.txt manifest
+#> 1       /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/diagnosis.csv      csv
+#> 2      /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/components.csv      csv
+#> 3         /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/drivers.csv      csv
+#> 4     /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/limitations.csv      csv
+#> 5      /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/provenance.csv      csv
+#> 6 /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/EXPORT_MANIFEST.txt manifest
 #>   exists
 #> 1   TRUE
 #> 2   TRUE
