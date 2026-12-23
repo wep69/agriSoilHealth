@@ -4,13 +4,28 @@ Design-aware soil-health diagnosis, monitoring and reporting in R: declared expe
 
 ## Installation
 
+Install from GitHub with either `remotes` or `pak` (equivalent routes; use whichever you already have):
+
 ```r
+# Option A: remotes
 # install.packages("remotes")  # if needed
 remotes::install_github("wep69/agriSoilHealth")
+
+# Option B: pak
+# install.packages("pak")  # if needed
+pak::pak("wep69/agriSoilHealth")
+
 library(agriSoilHealth)
 ```
 
-The core needs only `S7` (plus base/recommended R). Optional layers use packages declared in `Suggests` and fail with an instructive error when absent: `sf`/`terra`/`gstat`/`spdep` for spatial analysis, `brms` for hierarchical Bayesian models, `emmeans`/`nlme` for model-based contrasts.
+The core needs only `S7` (plus base/recommended R), so either command above is sufficient for diagnosis, scoring, bootstrap, Bayesian-bootstrap, interpretation and monitoring workflows. Optional layers use packages declared in `Suggests` and fail with an instructive error when absent: `sf`/`terra`/`gstat`/`spdep` for spatial analysis, `brms` for hierarchical Bayesian models, `emmeans`/`nlme` for model-based contrasts. To install those optional dependencies as well, add `dependencies = TRUE`:
+
+```r
+# With all optional (Suggests) dependencies:
+remotes::install_github("wep69/agriSoilHealth", dependencies = TRUE)
+# or
+pak::pak("wep69/agriSoilHealth", dependencies = TRUE)
+```
 
 ## What this package does differently
 
@@ -79,9 +94,9 @@ Largest limiting components for that sample (diagnostic attribution):
 
 **What not to conclude.** Limiting-component ranking is descriptive attribution, not a causal effect of changing that component, and the class labels come from the thresholds supplied in the call - the package ships no universal cut-offs.
 
-## Examples 2-4 - A simulated multi-site trial
+Examples 2-4 use the same declared simulation (2 sites x 3 treatments x 6 plots = 36 plots, one index value per plot) so the three uncertainty readings can be compared on identical numbers. Each example is self-contained: the simulation block is repeated inside it, so any example can be copied and run on its own in a fresh session (after `library(agriSoilHealth)`). The same holds for Examples 1 and 5.
 
-Examples 2-4 share one declared simulation so the three uncertainty readings can be compared on identical numbers:
+## Example 2 - Stratified bootstrap with studentized intervals
 
 ```r
 set.seed(20261222)
@@ -93,13 +108,7 @@ mu <- c(Conventional = 0.52, CoverCrop = 0.60, Compost = 0.63)[trial$treatment] 
   ifelse(trial$site == "SiteB", 0.02, -0.02)
 trial$plot <- paste(trial$site, trial$treatment, trial$rep, sep = "-")
 trial$index <- pmin(0.98, pmax(0.02, stats::rnorm(nrow(trial), mu, 0.06)))
-```
 
-That is 36 plots (2 sites x 3 treatments x 6 plots), one index value per plot.
-
-## Example 2 - Stratified bootstrap with studentized intervals
-
-```r
 boot <- soilhealth_bootstrap(
   trial, value_col = "index", unit_col = "plot",
   group = c("treatment", "site"), strata = c("treatment", "site"),
@@ -126,6 +135,16 @@ boot@estimates
 ## Example 3 - Forest plot, ROPE band and interpretation table (delta = 0.05)
 
 ```r
+set.seed(20261222)
+trial <- expand.grid(rep = 1:6,
+                     treatment = c("Conventional", "CoverCrop", "Compost"),
+                     site = c("SiteA", "SiteB"),
+                     stringsAsFactors = FALSE)
+mu <- c(Conventional = 0.52, CoverCrop = 0.60, Compost = 0.63)[trial$treatment] +
+  ifelse(trial$site == "SiteB", 0.02, -0.02)
+trial$plot <- paste(trial$site, trial$treatment, trial$rep, sep = "-")
+trial$index <- pmin(0.98, pmax(0.02, stats::rnorm(nrow(trial), mu, 0.06)))
+
 sup <- soilhealth_superiority(
   trial, group = "treatment", value_col = "index", unit_col = "plot",
   reference_group = "Conventional", delta = 0.05, B = 9999, seed = 42
@@ -149,6 +168,16 @@ Generated reading, first contrast: "Estimate 0.112, interval [0.047, 0.171]; the
 ## Example 4 - Bayesian bootstrap (Dirichlet alpha = 0.5, Jeffreys)
 
 ```r
+set.seed(20261222)
+trial <- expand.grid(rep = 1:6,
+                     treatment = c("Conventional", "CoverCrop", "Compost"),
+                     site = c("SiteA", "SiteB"),
+                     stringsAsFactors = FALSE)
+mu <- c(Conventional = 0.52, CoverCrop = 0.60, Compost = 0.63)[trial$treatment] +
+  ifelse(trial$site == "SiteB", 0.02, -0.02)
+trial$plot <- paste(trial$site, trial$treatment, trial$rep, sep = "-")
+trial$index <- pmin(0.98, pmax(0.02, stats::rnorm(nrow(trial), mu, 0.06)))
+
 bb <- soilhealth_bayes_bootstrap(
   trial, value_col = "index", unit_col = "plot", group = "treatment",
   reference_group = "Conventional", delta = 0.05,
@@ -171,6 +200,27 @@ bb@estimates[bb@estimates$kind == "difference", ]
 ## Example 5 - Monitoring, MDC and three-way change classification
 
 ```r
+raw <- utils::read.csv(
+  system.file("extdata", "soilhealth_demo.csv", package = "agriSoilHealth"),
+  stringsAsFactors = FALSE
+)
+x <- soilhealth_data(raw)
+xh <- soilhealth_harmonize(x)
+rules <- list(
+  bulk_density = list(type = "less", low = 1.2, high = 1.7, unit = "Mg m-3"),
+  soc = list(type = "more", low = 10, high = 25, unit = "g kg-1"),
+  aggregate_stability = list(type = "more", low = 30, high = 70, unit = "%"),
+  ph = list(type = "range", outer_low = 4.0, ideal_low = 5.5,
+            ideal_high = 6.5, outer_high = 8.0, unit = "pH"),
+  electrical_conductivity = list(type = "less", low = 0.1, high = 0.5,
+                                 unit = "dS m-1"),
+  respiration = list(type = "more", low = 30, high = 80,
+                     unit = "mg CO2-C kg-1 d-1")
+)
+scores <- soilhealth_score(xh, method = "rules", rules = rules)
+index <- soilhealth_index(scores, method = "weighted_mean",
+                          id_col = "sample_id")
+
 mdc <- soilhealth_mdc(index@index, value_col = "soil_health_index",
                       unit_col = "plot", time_col = "time",
                       group = "treatment")
