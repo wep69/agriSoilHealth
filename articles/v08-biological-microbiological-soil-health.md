@@ -159,19 +159,19 @@ plfa_summary <- soilhealth_plfa(
 )
 head(plfa_summary@estimates)
 #>     sample_id     unit         group group_abundance total_plfa
-#> 1 BIO_B01_COM nmol g-1 actinomycetes           2.750      21.64
-#> 2 BIO_B01_COM nmol g-1           amf           3.395      21.64
-#> 3 BIO_B01_COM nmol g-1      bacteria           6.210      21.64
-#> 4 BIO_B01_COM nmol g-1         fungi           6.045      21.64
-#> 5 BIO_B01_COM nmol g-1         other           3.240      21.64
-#> 6 BIO_B01_CON nmol g-1 actinomycetes           2.750      19.06
+#> 1 BIO_B01_CON nmol g-1      bacteria           5.310      19.06
+#> 2 BIO_B01_CON nmol g-1         fungi           4.765      19.06
+#> 3 BIO_B01_CON nmol g-1 actinomycetes           2.750      19.06
+#> 4 BIO_B01_CON nmol g-1           amf           2.995      19.06
+#> 5 BIO_B01_CON nmol g-1         other           3.240      19.06
+#> 6 BIO_B04_CON nmol g-1      bacteria           6.300      22.60
 #>   group_proportion fungal_bacterial_ratio
-#> 1        0.1270795              0.9734300
-#> 2        0.1568854              0.9734300
-#> 3        0.2869686              0.9734300
-#> 4        0.2793438              0.9734300
-#> 5        0.1497227              0.9734300
-#> 6        0.1442812              0.8973635
+#> 1        0.2785939              0.8973635
+#> 2        0.2500000              0.8973635
+#> 3        0.1442812              0.8973635
+#> 4        0.1571354              0.8973635
+#> 5        0.1699895              0.8973635
+#> 6        0.2787611              0.8968254
 ```
 
 The synthetic marker labels are intentionally generic. They demonstrate
@@ -240,17 +240,17 @@ sc <- data.frame(
 bf <- soilhealth_biofunction(sc)
 head(bf@estimates)
 #>     sample_id        biofunction biofunction_score n_indicators
-#> 1 BIO_B01_COM carbon_acquisition              0.68            1
-#> 2 BIO_B01_COM     carbon_cycling              0.65            1
-#> 3 BIO_B01_COM microbial_activity              0.65            1
-#> 4 BIO_B01_COM  microbial_biomass              0.72            1
-#> 5 BIO_B01_CON carbon_acquisition              0.68            1
-#> 6 BIO_B01_CON     carbon_cycling              0.65            1
+#> 1 BIO_B01_CON microbial_activity              0.65            1
+#> 2 BIO_B01_CON     carbon_cycling              0.65            1
+#> 3 BIO_B01_CON  microbial_biomass              0.72            1
+#> 4 BIO_B01_CON carbon_acquisition              0.68            1
+#> 5 BIO_B02_CON microbial_activity              0.65            1
+#> 6 BIO_B02_CON     carbon_cycling              0.65            1
 #>   expected_indicators completeness
 #> 1                   1          1.0
 #> 2                   1          1.0
-#> 3                   1          1.0
-#> 4                   2          0.5
+#> 3                   2          0.5
+#> 4                   1          1.0
 #> 5                   1          1.0
 #> 6                   1          1.0
 ```

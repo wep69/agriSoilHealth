@@ -40,6 +40,22 @@ A data frame of audit findings.
 Built-in QC limits are not agronomic sufficiency thresholds and should
 not be used to classify soil health status.
 
+## References
+
+Framework and method sources (SMAF, Cornell CASH, composite-indicator
+uncertainty analysis, and the positioning comparison with SQIpro and
+aqp) are documented with URLs in the shipped reference notes.
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_data](https://wep69.github.io/agriSoilHealth/reference/soilhealth_data.md),
+[soilhealth_design](https://wep69.github.io/agriSoilHealth/reference/soilhealth_design.md),
+[soilhealth_plan](https://wep69.github.io/agriSoilHealth/reference/soilhealth_plan.md)
+
 ## Examples
 
 ``` r

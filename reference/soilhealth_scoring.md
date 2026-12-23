@@ -18,9 +18,11 @@ soilhealth_score(
   metadata = list()
 )
 
-soilhealth_score_more(value, low, high, curve = c("linear", "logistic"), steepness = 8, clamp = TRUE)
+soilhealth_score_more(value, low, high, curve = c("linear", "logistic"), steepness = 8,
+  clamp = TRUE)
 
-soilhealth_score_less(value, low, high, curve = c("linear", "logistic"), steepness = 8, clamp = TRUE)
+soilhealth_score_less(value, low, high, curve = c("linear", "logistic"), steepness = 8,
+  clamp = TRUE)
 
 soilhealth_score_optimum(value, optimum, tolerance, shape = c("triangular", "gaussian"))
 
@@ -28,7 +30,8 @@ soilhealth_score_range(value, outer_low, ideal_low, ideal_high, outer_high)
 
 soilhealth_score_fuzzy(value, a, b, c, d)
 
-soilhealth_score_reference(x, reference, direction = NULL, ties = c("midrank", "upper", "lower"))
+soilhealth_score_reference(x, reference, direction = NULL,
+  ties = c("midrank", "upper", "lower"))
 
 soilhealth_score_custom(value, fun, ..., clamp = TRUE)
 ```
@@ -124,6 +127,27 @@ more-is-better or less-is-better. A reference distribution alone does
 not define an agronomic optimum, so optimum and acceptable-range
 indicators require an explicit scoring rule.
 
+## References
+
+Soil Management Assessment Framework (SMAF) literature: indicator
+selection, non-linear scoring curves adjusted by site factors, and
+integration into an index; reviewed in the reference notes shipped with
+the package.
+
+Cornell Soil Health Program. *Comprehensive Assessment of Soil Health
+(CASH) manual and report materials*. Cornell University.
+<https://www.css.cornell.edu/extension/soil-health/report.pdf>
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_reference](https://wep69.github.io/agriSoilHealth/reference/soilhealth_reference.md),
+[soilhealth_context](https://wep69.github.io/agriSoilHealth/reference/soilhealth_context.md),
+[soilhealth_index](https://wep69.github.io/agriSoilHealth/reference/soilhealth_index.md)
+
 ## Examples
 
 ``` r
@@ -169,7 +193,7 @@ soilhealth_score_reference(d, ref)
 #> 6           ok
 soilhealth_score(d, reference = ref)
 #> <agriSoilHealth::SoilHealthScores>
-#>  @ scores   :'data.frame':   6 obs. of  16 variables:
+#>  @ scores   : 'data.frame':  6 obs. of  16 variables:
 #>  .. $ sample_id           : chr  "S1" "S2" "S3" "S4" ...
 #>  .. $ indicator           : chr  "soc" "soc" "soc" "soc" ...
 #>  .. $ value               : int  10 11 12 13 14 15
@@ -187,9 +211,9 @@ soilhealth_score(d, reference = ref)
 #>  .. $ reference_n         : int  6 6 6 6 6 6
 #>  .. $ reference_unit      : chr  "g kg-1" "g kg-1" "g kg-1" "g kg-1" ...
 #>  @ scoring  : chr "percentile"
-#>  @ reference:List of 3
+#>  @ reference: List of 3
 #>  .. $ object: <agriSoilHealth::SoilHealthReference>
-#>  ..  ..@ data    :'data.frame':  6 obs. of  8 variables:
+#>  ..  ..@ data    : 'data.frame': 6 obs. of  8 variables:
 #>  .. .. .. $ sample_id   : chr [1:6] "S1" "S2" "S3" "S4" ...
 #>  .. .. .. $ indicator   : chr [1:6] "soc" "soc" "soc" "soc" ...
 #>  .. .. .. $ value       : int [1:6] 10 11 12 13 14 15
@@ -198,7 +222,7 @@ soilhealth_score(d, reference = ref)
 #>  .. .. .. $ depth_top   : num [1:6] 0 0 0 0 0 0
 #>  .. .. .. $ depth_bottom: num [1:6] 10 10 10 10 10 10
 #>  .. .. .. $ depth_unit  : chr [1:6] "cm" "cm" "cm" "cm" ...
-#>  ..  ..@ summary :'data.frame':  1 obs. of  17 variables:
+#>  ..  ..@ summary : 'data.frame': 1 obs. of  17 variables:
 #>  .. .. .. $ indicator   : chr "soc"
 #>  .. .. .. $ texture     : chr "clay"
 #>  .. .. .. $ depth_top   : num 0
@@ -218,12 +242,12 @@ soilhealth_score(d, reference = ref)
 #>  .. .. .. $ eligible    : logi TRUE
 #>  ..  ..@ type    : chr "local"
 #>  ..  ..@ strata  : chr [1:4] "texture" "depth_top" "depth_bottom" "depth_unit"
-#>  ..  ..@ context :List of 2
+#>  ..  ..@ context : List of 2
 #>  .. .. .. $ group    : NULL
 #>  .. .. .. $ reference: NULL
-#>  ..  ..@ metadata:List of 9
-#>  .. .. .. $ package_version    : chr "1.0.0"
-#>  .. .. .. $ created            : chr "2026-09-03 04:37:05 UTC"
+#>  ..  ..@ metadata: List of 9
+#>  .. .. .. $ package_version    : chr "1.2.0"
+#>  .. .. .. $ created            : chr "2026-12-23 03:01:57 UTC"
 #>  .. .. .. $ source             : chr "reference"
 #>  .. .. .. $ provenance_version : int 1
 #>  .. .. .. $ type               : chr "local"
@@ -233,18 +257,19 @@ soilhealth_score(d, reference = ref)
 #>  .. .. .. $ n_reference_samples: int 6
 #>  .. $ type  : chr "local"
 #>  .. $ strata: chr [1:4] "texture" "depth_top" "depth_bottom" "depth_unit"
-#>  @ metadata :List of 8
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:05 UTC"
+#>  @ metadata : List of 8
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:57 UTC"
 #>  .. $ source            : chr "scoring"
 #>  .. $ provenance_version: int 1
 #>  .. $ method            : chr "percentile"
 #>  .. $ ties              : chr "midrank"
 #>  .. $ n_scored          : int 6
 #>  .. $ n_total           : int 6
-soilhealth_score(d, method = "rules", rules = list(soc = list(type = "more", low = 8, high = 18)))
+soilhealth_score(d, method = "rules",
+  rules = list(soc = list(type = "more", low = 8, high = 18)))
 #> <agriSoilHealth::SoilHealthScores>
-#>  @ scores   :'data.frame':   6 obs. of  16 variables:
+#>  @ scores   : 'data.frame':  6 obs. of  16 variables:
 #>  .. $ sample_id           : chr  "S1" "S2" "S3" "S4" ...
 #>  .. $ indicator           : chr  "soc" "soc" "soc" "soc" ...
 #>  .. $ value               : int  10 11 12 13 14 15
@@ -263,9 +288,9 @@ soilhealth_score(d, method = "rules", rules = list(soc = list(type = "more", low
 #>  .. $ reference_unit      : chr  NA NA NA NA ...
 #>  @ scoring  : chr "rules"
 #>  @ reference: list()
-#>  @ metadata :List of 8
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:05 UTC"
+#>  @ metadata : List of 8
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:57 UTC"
 #>  .. $ source            : chr "scoring"
 #>  .. $ provenance_version: int 1
 #>  .. $ method            : chr "rules"

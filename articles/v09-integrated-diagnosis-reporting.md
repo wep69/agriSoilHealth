@@ -170,14 +170,70 @@ soilhealth_explain(d)
 #> 1       M01
 #> 2       M02
 #> 3       M03
-#>                                                                                                                                                                                                      explanation
-#> 1 Explicit overall index = 0.680 (moderate). Strongest attained component(s): soc. Largest diagnostic limitation(s): respiration. Component attributions are descriptive diagnostics and are not causal effects.
-#> 2  Explicit overall index = 0.538 (moderate). Strongest attained component(s): ph. Largest diagnostic limitation(s): respiration. Component attributions are descriptive diagnostics and are not causal effects.
-#> 3     Explicit overall index = 0.812 (good). Strongest attained component(s): soc. Largest diagnostic limitation(s): respiration. Component attributions are descriptive diagnostics and are not causal effects.
+#>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    explanation
+#> 1 Explicit overall index = 0.680 (moderate). Nearest classification threshold = 0.750; signed distance (index - threshold) = -0.070. No weight-sensitivity range was supplied for this unit. Component completeness = 1.000 (5 of 5 components present). Strongest attained component(s): soc (score 0.820, attained contribution 0.164). Largest diagnostic limitation(s): respiration (score 0.480, limiting pressure 0.104). Component attributions are descriptive diagnostics and are not causal effects.
+#> 2   Explicit overall index = 0.538 (moderate). Nearest classification threshold = 0.500; signed distance (index - threshold) = 0.038. No weight-sensitivity range was supplied for this unit. Component completeness = 1.000 (5 of 5 components present). Strongest attained component(s): ph (score 0.690, attained contribution 0.138). Largest diagnostic limitation(s): respiration (score 0.310, limiting pressure 0.138). Component attributions are descriptive diagnostics and are not causal effects.
+#> 3      Explicit overall index = 0.812 (good). Nearest classification threshold = 0.750; signed distance (index - threshold) = 0.062. No weight-sensitivity range was supplied for this unit. Component completeness = 1.000 (5 of 5 components present). Strongest attained component(s): soc (score 0.910, attained contribution 0.182). Largest diagnostic limitation(s): respiration (score 0.730, limiting pressure 0.054). Component attributions are descriptive diagnostics and are not causal effects.
+#>   overall_score overall_condition nearest_threshold distance_to_threshold
+#> 1         0.680          moderate              0.75                -0.070
+#> 2         0.538          moderate              0.50                 0.038
+#> 3         0.812              good              0.75                 0.062
+#>   sensitivity_lower sensitivity_upper class_stable n_components_present
+#> 1                NA                NA           NA                    5
+#> 2                NA                NA           NA                    5
+#> 3                NA                NA           NA                    5
+#>   n_components_expected completeness strongest_component
+#> 1                     5            1                 soc
+#> 2                     5            1                  ph
+#> 3                     5            1                 soc
+#>   strongest_component_score strongest_contribution limiting_component
+#> 1                      0.82                  0.164        respiration
+#> 2                      0.69                  0.138        respiration
+#> 3                      0.91                  0.182        respiration
+#>   limiting_component_score limiting_pressure
+#> 1                     0.48             0.104
+#> 2                     0.31             0.138
+#> 3                     0.73             0.054
 ```
 
 The explanation is deliberately concise and always includes the
-non-causal interpretation of component attribution.
+non-causal interpretation of component attribution. The same call also
+returns the numbers behind the text, so the prose can be audited instead
+of trusted:
+
+``` r
+
+expl <- soilhealth_explain(d)
+expl[, c("sample_id", "overall_score", "overall_condition",
+         "nearest_threshold", "distance_to_threshold",
+         "sensitivity_lower", "sensitivity_upper", "class_stable",
+         "completeness", "strongest_component", "limiting_component")]
+#>   sample_id overall_score overall_condition nearest_threshold
+#> 1       M01         0.680          moderate              0.75
+#> 2       M02         0.538          moderate              0.50
+#> 3       M03         0.812              good              0.75
+#>   distance_to_threshold sensitivity_lower sensitivity_upper class_stable
+#> 1                -0.070                NA                NA           NA
+#> 2                 0.038                NA                NA           NA
+#> 3                 0.062                NA                NA           NA
+#>   completeness strongest_component limiting_component
+#> 1            1                 soc        respiration
+#> 2            1                  ph        respiration
+#> 3            1                 soc        respiration
+```
+
+What to look at: M01 scores 0.680 (`moderate`), 0.070 below the nearest
+threshold at 0.75; M02 scores 0.538 (`moderate`), only 0.038 above the
+0.50 threshold, so its class is the closest to a boundary; M03 scores
+0.812 (`good`), 0.062 above 0.75. Completeness is 1 for all three units
+and `respiration` is the limiting component in each. No
+weight-sensitivity range was supplied for this diagnosis, so
+`sensitivity_lower`/`sensitivity_upper` and `class_stable` are `NA`
+rather than invented. What not to conclude: the strongest or limiting
+component did not thereby cause the overall condition, and a small
+distance to a threshold does not make the analyst-supplied labels
+universal. If a `scenario_*` weight-sensitivity range is supplied, it is
+reported as such and is not a sampling confidence interval.
 
 ## Standard tables and plots
 
@@ -232,6 +288,54 @@ soilhealth_plot(d, "profile", id = "M01")
 
 ![](v09-integrated-diagnosis-reporting_files/figure-html/plot-profile-1.png)
 
+The profile keeps the component order as first supplied (never sorted by
+value), draws the stored classification thresholds 0.25/0.50/0.75
+because they were declared in the diagnosis, and states the overall
+index (0.680 for M01) and that no uncertainty band was supplied. Missing
+scores, when present, appear as empty dotted slots labelled `NA`, never
+as zeroes. The `threshold` argument can override the drawn thresholds
+for a declared sensitivity view, and `top_n` limits the
+driver/limitation displays while announcing the omitted count:
+
+``` r
+
+soilhealth_plot(d, "drivers", id = "M01")
+```
+
+![](v09-integrated-diagnosis-reporting_files/figure-html/plot-drivers-limitations-1.png)
+
+``` r
+
+soilhealth_plot(d, "limitations", id = "M01", top_n = 2)
+```
+
+![](v09-integrated-diagnosis-reporting_files/figure-html/plot-drivers-limitations-2.png)
+
+What to look at: with equal weights the attained contributions sum to
+the overall index (0.680), and the limiting pressures sum to 1 - 0.680 =
+0.320; both subtitles state this instead of leaving the reader to guess
+the scale. The limitations display shows the top 2 of 5 present
+components and announces that 3 are omitted, retaining fixed component
+order. What not to conclude: a large attained contribution or limiting
+pressure is a descriptive decomposition of the score profile, not
+evidence that changing that indicator would change the index by that
+amount.
+
+A heatmap puts every unit and component on the same 0-1 cividis scale:
+
+``` r
+
+soilhealth_plot_heatmap(d, main = "Component scores by unit (teaching data)")
+```
+
+![](v09-integrated-diagnosis-reporting_files/figure-html/plot-heatmap-1.png)
+
+Rows and columns stay in first-appearance order, cell values are
+printed, and a missing score would be a grey cell labelled `NA`. Read
+patterns across a row or column descriptively; the heatmap carries no
+interval and no test, so do not conclude that a darker cell is a
+significant or causal difference.
+
 ## Provenance and interoperable tables
 
 ``` r
@@ -252,8 +356,8 @@ soilhealth_provenance(d)
 #> 12                        driver_interpretation
 #> 13                          uncertainty_aligned
 #>                                value
-#> 1                              1.0.0
-#> 2            2026-09-03 04:38:00 UTC
+#> 1                              1.2.0
+#> 2            2026-12-23 03:03:04 UTC
 #> 3               integrated_diagnosis
 #> 4                                  1
 #> 5                          sample_id
@@ -281,16 +385,188 @@ to other R packages without discarding the typed source object.
 ## Reports
 
 Markdown and self-contained HTML reports do not require an additional
-reporting framework.
+reporting framework, so they are executed here into temporary files:
 
 ``` r
 
-soilhealth_report(d, format = "markdown", file = "soil-health-report.md")
-soilhealth_report(d, format = "html", file = "soil-health-report.html")
+report_md <- tempfile("soil-health-report-", fileext = ".md")
+report_html <- tempfile("soil-health-report-", fileext = ".html")
+soilhealth_report(d, format = "markdown", file = report_md, overwrite = TRUE)
+#> <agriSoilHealth::SoilHealthReport>
+#>  @ sections: List of 2
+#>  .. $ diagnosis  :'data.frame':  3 obs. of  8 variables:
+#>  ..  ..$ sample_id           : chr [1:3] "M01" "M02" "M03"
+#>  ..  ..$ n_components        : int [1:3] 5 5 5
+#>  ..  ..$ profile_completeness: num [1:3] 1 1 1
+#>  ..  ..$ overall_score       : num [1:3] 0.68 0.538 0.812
+#>  ..  ..$ index_n_features    : num [1:3] 5 5 5
+#>  ..  ..$ index_completeness  : num [1:3] 1 1 1
+#>  ..  ..$ overall_condition   : chr [1:3] "moderate" "moderate" "good"
+#>  ..  ..$ overall_basis       : chr [1:3] "explicit_weighted_mean" "explicit_weighted_mean" "explicit_weighted_mean"
+#>  .. $ explanation:'data.frame':  3 obs. of  18 variables:
+#>  ..  ..$ sample_id                : chr [1:3] "M01" "M02" "M03"
+#>  ..  ..$ explanation              : chr [1:3] "Explicit overall index = 0.680 (moderate). Nearest classification threshold = 0.750; signed distance (index - t"| __truncated__ "Explicit overall index = 0.538 (moderate). Nearest classification threshold = 0.500; signed distance (index - t"| __truncated__ "Explicit overall index = 0.812 (good). Nearest classification threshold = 0.750; signed distance (index - thres"| __truncated__
+#>  ..  ..$ overall_score            : num [1:3] 0.68 0.538 0.812
+#>  ..  ..$ overall_condition        : chr [1:3] "moderate" "moderate" "good"
+#>  ..  ..$ nearest_threshold        : num [1:3] 0.75 0.5 0.75
+#>  ..  ..$ distance_to_threshold    : num [1:3] -0.07 0.038 0.062
+#>  ..  ..$ sensitivity_lower        : num [1:3] NA NA NA
+#>  ..  ..$ sensitivity_upper        : num [1:3] NA NA NA
+#>  ..  ..$ class_stable             : logi [1:3] NA NA NA
+#>  ..  ..$ n_components_present     : int [1:3] 5 5 5
+#>  ..  ..$ n_components_expected    : int [1:3] 5 5 5
+#>  ..  ..$ completeness             : num [1:3] 1 1 1
+#>  ..  ..$ strongest_component      : chr [1:3] "soc" "ph" "soc"
+#>  ..  ..$ strongest_component_score: num [1:3] 0.82 0.69 0.91
+#>  ..  ..$ strongest_contribution   : num [1:3] 0.164 0.138 0.182
+#>  ..  ..$ limiting_component       : chr [1:3] "respiration" "respiration" "respiration"
+#>  ..  ..$ limiting_component_score : num [1:3] 0.48 0.31 0.73
+#>  ..  ..$ limiting_pressure        : num [1:3] 0.104 0.138 0.054
+#>  @ tables  : List of 4
+#>  .. $ components :'data.frame':  15 obs. of  4 variables:
+#>  ..  ..$ sample_id: chr [1:15] "M01" "M01" "M01" "M01" ...
+#>  ..  ..$ component: chr [1:15] "soc" "aggregate_stability" "respiration" "bulk_density" ...
+#>  ..  ..$ score    : num [1:15] 0.82 0.76 0.48 0.62 0.72 0.67 0.58 0.31 0.44 0.69 ...
+#>  ..  ..$ condition: chr [1:15] "good" "good" "low" "moderate" ...
+#>  .. $ drivers    :'data.frame':  15 obs. of  11 variables:
+#>  ..  ..$ sample_id            : chr [1:15] "M01" "M01" "M01" "M01" ...
+#>  ..  ..$ component            : chr [1:15] "soc" "aggregate_stability" "respiration" "bulk_density" ...
+#>  ..  ..$ score                : num [1:15] 0.82 0.76 0.48 0.62 0.72 0.67 0.58 0.31 0.44 0.69 ...
+#>  ..  ..$ nominal_weight       : num [1:15] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 ...
+#>  ..  ..$ available_weight_mass: num [1:15] 1 1 1 1 1 1 1 1 1 1 ...
+#>  ..  ..$ weight               : num [1:15] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 ...
+#>  ..  ..$ attained_contribution: num [1:15] 0.164 0.152 0.096 0.124 0.144 0.134 0.116 0.062 0.088 0.138 ...
+#>  ..  ..$ limiting_pressure    : num [1:15] 0.036 0.048 0.104 0.076 0.056 0.066 0.084 0.138 0.112 0.062 ...
+#>  ..  ..$ attained_rank        : int [1:15] 1 2 5 4 3 2 3 5 4 1 ...
+#>  ..  ..$ limiting_rank        : int [1:15] 5 4 1 2 3 4 3 1 2 5 ...
+#>  ..  ..$ interpretation       : chr [1:15] "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" ...
+#>  .. $ limitations:'data.frame':  9 obs. of  12 variables:
+#>  ..  ..$ sample_id            : chr [1:9] "M01" "M01" "M01" "M02" ...
+#>  ..  ..$ component            : chr [1:9] "respiration" "bulk_density" "ph" "respiration" ...
+#>  ..  ..$ score                : num [1:9] 0.48 0.62 0.72 0.31 0.44 0.58 0.73 0.78 0.8
+#>  ..  ..$ nominal_weight       : num [1:9] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2
+#>  ..  ..$ available_weight_mass: num [1:9] 1 1 1 1 1 1 1 1 1
+#>  ..  ..$ weight               : num [1:9] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2
+#>  ..  ..$ attained_contribution: num [1:9] 0.096 0.124 0.144 0.062 0.088 0.116 0.146 0.156 0.16
+#>  ..  ..$ limiting_pressure    : num [1:9] 0.104 0.076 0.056 0.138 0.112 0.084 0.054 0.044 0.04
+#>  ..  ..$ attained_rank        : int [1:9] 5 4 3 5 4 3 5 4 3
+#>  ..  ..$ limiting_rank        : int [1:9] 1 2 3 1 2 3 1 2 3
+#>  ..  ..$ interpretation       : chr [1:9] "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" ...
+#>  ..  ..$ below_threshold      : logi [1:9] TRUE FALSE FALSE TRUE TRUE FALSE ...
+#>  .. $ uncertainty:'data.frame':  0 obs. of  0 variables
+#>  @ files   : 'data.frame':   1 obs. of  3 variables:
+#>  .. $ path  : chr "/tmp/RtmpVpx7LW/soil-health-report-24e15b662c1e.md"
+#>  .. $ format: chr "markdown"
+#>  .. $ exists: logi TRUE
+#>  @ format  : chr "markdown"
+#>  @ metadata: List of 6
+#>  .. $ package_version    : chr "1.2.0"
+#>  .. $ created            : chr "2026-12-23 03:03:05 UTC"
+#>  .. $ source             : chr "diagnostic_report"
+#>  .. $ provenance_version : int 1
+#>  .. $ title              : chr "agriSoilHealth diagnostic report"
+#>  .. $ self_contained_html: logi FALSE
+soilhealth_report(d, format = "html", file = report_html, overwrite = TRUE)
+#> <agriSoilHealth::SoilHealthReport>
+#>  @ sections: List of 2
+#>  .. $ diagnosis  :'data.frame':  3 obs. of  8 variables:
+#>  ..  ..$ sample_id           : chr [1:3] "M01" "M02" "M03"
+#>  ..  ..$ n_components        : int [1:3] 5 5 5
+#>  ..  ..$ profile_completeness: num [1:3] 1 1 1
+#>  ..  ..$ overall_score       : num [1:3] 0.68 0.538 0.812
+#>  ..  ..$ index_n_features    : num [1:3] 5 5 5
+#>  ..  ..$ index_completeness  : num [1:3] 1 1 1
+#>  ..  ..$ overall_condition   : chr [1:3] "moderate" "moderate" "good"
+#>  ..  ..$ overall_basis       : chr [1:3] "explicit_weighted_mean" "explicit_weighted_mean" "explicit_weighted_mean"
+#>  .. $ explanation:'data.frame':  3 obs. of  18 variables:
+#>  ..  ..$ sample_id                : chr [1:3] "M01" "M02" "M03"
+#>  ..  ..$ explanation              : chr [1:3] "Explicit overall index = 0.680 (moderate). Nearest classification threshold = 0.750; signed distance (index - t"| __truncated__ "Explicit overall index = 0.538 (moderate). Nearest classification threshold = 0.500; signed distance (index - t"| __truncated__ "Explicit overall index = 0.812 (good). Nearest classification threshold = 0.750; signed distance (index - thres"| __truncated__
+#>  ..  ..$ overall_score            : num [1:3] 0.68 0.538 0.812
+#>  ..  ..$ overall_condition        : chr [1:3] "moderate" "moderate" "good"
+#>  ..  ..$ nearest_threshold        : num [1:3] 0.75 0.5 0.75
+#>  ..  ..$ distance_to_threshold    : num [1:3] -0.07 0.038 0.062
+#>  ..  ..$ sensitivity_lower        : num [1:3] NA NA NA
+#>  ..  ..$ sensitivity_upper        : num [1:3] NA NA NA
+#>  ..  ..$ class_stable             : logi [1:3] NA NA NA
+#>  ..  ..$ n_components_present     : int [1:3] 5 5 5
+#>  ..  ..$ n_components_expected    : int [1:3] 5 5 5
+#>  ..  ..$ completeness             : num [1:3] 1 1 1
+#>  ..  ..$ strongest_component      : chr [1:3] "soc" "ph" "soc"
+#>  ..  ..$ strongest_component_score: num [1:3] 0.82 0.69 0.91
+#>  ..  ..$ strongest_contribution   : num [1:3] 0.164 0.138 0.182
+#>  ..  ..$ limiting_component       : chr [1:3] "respiration" "respiration" "respiration"
+#>  ..  ..$ limiting_component_score : num [1:3] 0.48 0.31 0.73
+#>  ..  ..$ limiting_pressure        : num [1:3] 0.104 0.138 0.054
+#>  @ tables  : List of 4
+#>  .. $ components :'data.frame':  15 obs. of  4 variables:
+#>  ..  ..$ sample_id: chr [1:15] "M01" "M01" "M01" "M01" ...
+#>  ..  ..$ component: chr [1:15] "soc" "aggregate_stability" "respiration" "bulk_density" ...
+#>  ..  ..$ score    : num [1:15] 0.82 0.76 0.48 0.62 0.72 0.67 0.58 0.31 0.44 0.69 ...
+#>  ..  ..$ condition: chr [1:15] "good" "good" "low" "moderate" ...
+#>  .. $ drivers    :'data.frame':  15 obs. of  11 variables:
+#>  ..  ..$ sample_id            : chr [1:15] "M01" "M01" "M01" "M01" ...
+#>  ..  ..$ component            : chr [1:15] "soc" "aggregate_stability" "respiration" "bulk_density" ...
+#>  ..  ..$ score                : num [1:15] 0.82 0.76 0.48 0.62 0.72 0.67 0.58 0.31 0.44 0.69 ...
+#>  ..  ..$ nominal_weight       : num [1:15] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 ...
+#>  ..  ..$ available_weight_mass: num [1:15] 1 1 1 1 1 1 1 1 1 1 ...
+#>  ..  ..$ weight               : num [1:15] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 ...
+#>  ..  ..$ attained_contribution: num [1:15] 0.164 0.152 0.096 0.124 0.144 0.134 0.116 0.062 0.088 0.138 ...
+#>  ..  ..$ limiting_pressure    : num [1:15] 0.036 0.048 0.104 0.076 0.056 0.066 0.084 0.138 0.112 0.062 ...
+#>  ..  ..$ attained_rank        : int [1:15] 1 2 5 4 3 2 3 5 4 1 ...
+#>  ..  ..$ limiting_rank        : int [1:15] 5 4 1 2 3 4 3 1 2 5 ...
+#>  ..  ..$ interpretation       : chr [1:15] "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" ...
+#>  .. $ limitations:'data.frame':  9 obs. of  12 variables:
+#>  ..  ..$ sample_id            : chr [1:9] "M01" "M01" "M01" "M02" ...
+#>  ..  ..$ component            : chr [1:9] "respiration" "bulk_density" "ph" "respiration" ...
+#>  ..  ..$ score                : num [1:9] 0.48 0.62 0.72 0.31 0.44 0.58 0.73 0.78 0.8
+#>  ..  ..$ nominal_weight       : num [1:9] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2
+#>  ..  ..$ available_weight_mass: num [1:9] 1 1 1 1 1 1 1 1 1
+#>  ..  ..$ weight               : num [1:9] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2
+#>  ..  ..$ attained_contribution: num [1:9] 0.096 0.124 0.144 0.062 0.088 0.116 0.146 0.156 0.16
+#>  ..  ..$ limiting_pressure    : num [1:9] 0.104 0.076 0.056 0.138 0.112 0.084 0.054 0.044 0.04
+#>  ..  ..$ attained_rank        : int [1:9] 5 4 3 5 4 3 5 4 3
+#>  ..  ..$ limiting_rank        : int [1:9] 1 2 3 1 2 3 1 2 3
+#>  ..  ..$ interpretation       : chr [1:9] "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" ...
+#>  ..  ..$ below_threshold      : logi [1:9] TRUE FALSE FALSE TRUE TRUE FALSE ...
+#>  .. $ uncertainty:'data.frame':  0 obs. of  0 variables
+#>  @ files   : 'data.frame':   1 obs. of  3 variables:
+#>  .. $ path  : chr "/tmp/RtmpVpx7LW/soil-health-report-24e1d0a9ef0.html"
+#>  .. $ format: chr "html"
+#>  .. $ exists: logi TRUE
+#>  @ format  : chr "html"
+#>  @ metadata: List of 6
+#>  .. $ package_version    : chr "1.2.0"
+#>  .. $ created            : chr "2026-12-23 03:03:05 UTC"
+#>  .. $ source             : chr "diagnostic_report"
+#>  .. $ provenance_version : int 1
+#>  .. $ title              : chr "agriSoilHealth diagnostic report"
+#>  .. $ self_contained_html: logi TRUE
+file.info(c(report_md, report_html))$size
+#> [1]  7586 11362
+head(readLines(report_md, warn = FALSE), 8)
+#> [1] "# agriSoilHealth diagnostic report"                                                                                                                                                                                                                                 
+#> [2] ""                                                                                                                                                                                                                                                                   
+#> [3] "This report preserves the component profile and does not manufacture an integrated index. Diagnostic drivers are descriptive attributions, not causal effects. Displayed numbers are rounded for reading; the CSV export bundle keeps complete, unformatted values."
+#> [4] ""                                                                                                                                                                                                                                                                   
+#> [5] "## Integrated diagnosis"                                                                                                                                                                                                                                            
+#> [6] ""                                                                                                                                                                                                                                                                   
+#> [7] "| sample_id | n_components | profile_completeness | overall_score | index_n_features | index_completeness | overall_condition | overall_basis |"                                                                                                                    
+#> [8] "| --- | --- | --- | --- | --- | --- | --- | --- |"
 ```
 
+Displayed numbers in the report are rounded for reading (scores to 3
+decimals), long tables declare how many rows are shown and omitted
+instead of truncating silently, and any `scenario_*` columns are renamed
+and labelled as weight-sensitivity ranges, not sampling confidence
+intervals; this diagnosis has no such columns, so no sensitivity label
+appears. The CSV export below stays complete and unformatted. What not
+to conclude: a rounded displayed value is not the stored value, and an
+omitted-row note means the full table must be read from the export, not
+guessed from the report.
+
 DOCX and PDF rendering are optional and use `rmarkdown` plus the local
-Pandoc and, for PDF, LaTeX toolchain.
+Pandoc and, for PDF, LaTeX toolchain, so they remain `eval=FALSE` here
+and are declared as optional-dependency routes:
 
 ``` r
 
@@ -302,7 +578,60 @@ soilhealth_report(d, format = "pdf", file = "soil-health-report.pdf")
 
 ``` r
 
-soilhealth_dashboard(d, file = "soil-health-dashboard.html")
+dashboard_file <- tempfile("soil-health-dashboard-", fileext = ".html")
+soilhealth_dashboard(d, file = dashboard_file, overwrite = TRUE)
+#> <agriSoilHealth::SoilHealthReport>
+#>  @ sections: List of 1
+#>  .. $ diagnosis:'data.frame':    3 obs. of  8 variables:
+#>  ..  ..$ sample_id           : chr [1:3] "M01" "M02" "M03"
+#>  ..  ..$ n_components        : int [1:3] 5 5 5
+#>  ..  ..$ profile_completeness: num [1:3] 1 1 1
+#>  ..  ..$ overall_score       : num [1:3] 0.68 0.538 0.812
+#>  ..  ..$ index_n_features    : num [1:3] 5 5 5
+#>  ..  ..$ index_completeness  : num [1:3] 1 1 1
+#>  ..  ..$ overall_condition   : chr [1:3] "moderate" "moderate" "good"
+#>  ..  ..$ overall_basis       : chr [1:3] "explicit_weighted_mean" "explicit_weighted_mean" "explicit_weighted_mean"
+#>  @ tables  : List of 2
+#>  .. $ drivers    :'data.frame':  15 obs. of  11 variables:
+#>  ..  ..$ sample_id            : chr [1:15] "M01" "M01" "M01" "M01" ...
+#>  ..  ..$ component            : chr [1:15] "soc" "aggregate_stability" "respiration" "bulk_density" ...
+#>  ..  ..$ score                : num [1:15] 0.82 0.76 0.48 0.62 0.72 0.67 0.58 0.31 0.44 0.69 ...
+#>  ..  ..$ nominal_weight       : num [1:15] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 ...
+#>  ..  ..$ available_weight_mass: num [1:15] 1 1 1 1 1 1 1 1 1 1 ...
+#>  ..  ..$ weight               : num [1:15] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 ...
+#>  ..  ..$ attained_contribution: num [1:15] 0.164 0.152 0.096 0.124 0.144 0.134 0.116 0.062 0.088 0.138 ...
+#>  ..  ..$ limiting_pressure    : num [1:15] 0.036 0.048 0.104 0.076 0.056 0.066 0.084 0.138 0.112 0.062 ...
+#>  ..  ..$ attained_rank        : int [1:15] 1 2 5 4 3 2 3 5 4 1 ...
+#>  ..  ..$ limiting_rank        : int [1:15] 5 4 1 2 3 4 3 1 2 5 ...
+#>  ..  ..$ interpretation       : chr [1:15] "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" ...
+#>  .. $ limitations:'data.frame':  9 obs. of  12 variables:
+#>  ..  ..$ sample_id            : chr [1:9] "M01" "M01" "M01" "M02" ...
+#>  ..  ..$ component            : chr [1:9] "respiration" "bulk_density" "ph" "respiration" ...
+#>  ..  ..$ score                : num [1:9] 0.48 0.62 0.72 0.31 0.44 0.58 0.73 0.78 0.8
+#>  ..  ..$ nominal_weight       : num [1:9] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2
+#>  ..  ..$ available_weight_mass: num [1:9] 1 1 1 1 1 1 1 1 1
+#>  ..  ..$ weight               : num [1:9] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2
+#>  ..  ..$ attained_contribution: num [1:9] 0.096 0.124 0.144 0.062 0.088 0.116 0.146 0.156 0.16
+#>  ..  ..$ limiting_pressure    : num [1:9] 0.104 0.076 0.056 0.138 0.112 0.084 0.054 0.044 0.04
+#>  ..  ..$ attained_rank        : int [1:9] 5 4 3 5 4 3 5 4 3
+#>  ..  ..$ limiting_rank        : int [1:9] 1 2 3 1 2 3 1 2 3
+#>  ..  ..$ interpretation       : chr [1:9] "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" ...
+#>  ..  ..$ below_threshold      : logi [1:9] TRUE FALSE FALSE TRUE TRUE FALSE ...
+#>  @ files   : 'data.frame':   1 obs. of  3 variables:
+#>  .. $ path  : chr "/tmp/RtmpVpx7LW/soil-health-dashboard-24e15c3f01cd.html"
+#>  .. $ format: chr "dashboard"
+#>  .. $ exists: logi TRUE
+#>  @ format  : chr "dashboard"
+#>  @ metadata: List of 7
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:03:06 UTC"
+#>  .. $ source            : chr "diagnostic_dashboard"
+#>  .. $ provenance_version: int 1
+#>  .. $ title             : chr "agriSoilHealth diagnostic dashboard"
+#>  .. $ interactive       : logi FALSE
+#>  .. $ self_contained    : logi TRUE
+file.info(dashboard_file)$size
+#> [1] 10066
 ```
 
 The dashboard is a static, self-contained audit snapshot. It is not a
@@ -312,8 +641,43 @@ reactive application and does not add hidden recalculation.
 
 ``` r
 
-soilhealth_export(d, "soil-health-export", format = "csv_bundle")
-soilhealth_export(d, "soil-health-diagnosis.rds", format = "rds")
+export_dir <- tempfile("soil-health-export-")
+export_rds <- tempfile("soil-health-diagnosis-", fileext = ".rds")
+soilhealth_export(d, export_dir, format = "csv_bundle", overwrite = TRUE)
+#> <agriSoilHealth::SoilHealthReport>
+#>  @ sections: list()
+#>  @ tables  : list()
+#>  @ files   : 'data.frame':   6 obs. of  3 variables:
+#>  .. $ path  : chr  "/tmp/RtmpVpx7LW/soil-health-export-24e13a78277a/diagnosis.csv" "/tmp/RtmpVpx7LW/soil-health-export-24e13a78277a/components.csv" "/tmp/RtmpVpx7LW/soil-health-export-24e13a78277a/drivers.csv" "/tmp/RtmpVpx7LW/soil-health-export-24e13a78277a/limitations.csv" ...
+#>  .. $ format: chr  "csv" "csv" "csv" "csv" ...
+#>  .. $ exists: logi  TRUE TRUE TRUE TRUE TRUE TRUE
+#>  @ format  : chr "export_bundle"
+#>  @ metadata: List of 5
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:03:06 UTC"
+#>  .. $ source            : chr "interoperability_export"
+#>  .. $ provenance_version: int 1
+#>  .. $ export_format     : chr "csv_bundle"
+soilhealth_export(d, export_rds, format = "rds", overwrite = TRUE)
+#> <agriSoilHealth::SoilHealthReport>
+#>  @ sections: list()
+#>  @ tables  : list()
+#>  @ files   : 'data.frame':   1 obs. of  3 variables:
+#>  .. $ path  : chr "/tmp/RtmpVpx7LW/soil-health-diagnosis-24e140b1e0a2.rds"
+#>  .. $ format: chr "rds"
+#>  .. $ exists: logi TRUE
+#>  @ format  : chr "export_bundle"
+#>  @ metadata: List of 5
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:03:06 UTC"
+#>  .. $ source            : chr "interoperability_export"
+#>  .. $ provenance_version: int 1
+#>  .. $ export_format     : chr "rds"
+sort(list.files(export_dir))
+#> [1] "components.csv"      "diagnosis.csv"       "drivers.csv"        
+#> [4] "EXPORT_MANIFEST.txt" "limitations.csv"     "provenance.csv"
+file.info(export_rds)$size
+#> [1] 5823
 ```
 
 The CSV bundle preserves diagnosis, components, drivers, limitations,

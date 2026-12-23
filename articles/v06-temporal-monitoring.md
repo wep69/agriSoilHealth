@@ -237,10 +237,14 @@ md@estimates
 #> 1 Conventional       6            0.2323417    0.09872402     0.04030391
 #> 2    CoverCrop       6            1.0197783    0.10925478     0.04460308
 #> 3      Organic       6            1.4983867    0.09800024     0.04000843
-#>       lower     upper minimum_detectable_mean_change power_message status
-#> 1 0.1287372 0.3359462                      0.1416255          <NA>     ok
-#> 2 0.9051225 1.1344342                      0.1567325          <NA>     ok
-#> 3 1.3955417 1.6012316                      0.1405872          <NA>     ok
+#>             mdc_basis     lower     upper minimum_detectable_mean_change
+#> 1 posthoc_observed_sd 0.1287372 0.3359462                      0.1416255
+#> 2 posthoc_observed_sd 0.9051225 1.1344342                      0.1567325
+#> 3 posthoc_observed_sd 1.3955417 1.6012316                      0.1405872
+#>   power_message status
+#> 1          <NA>     ok
+#> 2          <NA>     ok
+#> 3          <NA>     ok
 ```
 
 This quantity is a minimum detectable **mean** change for a paired
@@ -255,14 +259,14 @@ cls@estimates
 #> 1 Conventional       6            0.2323417    0.09872402     0.04030391
 #> 2    CoverCrop       6            1.0197783    0.10925478     0.04460308
 #> 3      Organic       6            1.4983867    0.09800024     0.04000843
-#>       lower     upper minimum_detectable_mean_change power_message status
-#> 1 0.1287372 0.3359462                      0.1416255          <NA>     ok
-#> 2 0.9051225 1.1344342                      0.1567325          <NA>     ok
-#> 3 1.3955417 1.6012316                      0.1405872          <NA>     ok
-#>     change_classification
-#> 1 improvement_exceeds_mdc
-#> 2 improvement_exceeds_mdc
-#> 3 improvement_exceeds_mdc
+#>             mdc_basis     lower     upper minimum_detectable_mean_change
+#> 1 posthoc_observed_sd 0.1287372 0.3359462                      0.1416255
+#> 2 posthoc_observed_sd 0.9051225 1.1344342                      0.1567325
+#> 3 posthoc_observed_sd 1.3955417 1.6012316                      0.1405872
+#>   power_message status   change_classification
+#> 1          <NA>     ok improvement_exceeds_mdc
+#> 2          <NA>     ok improvement_exceeds_mdc
+#> 3          <NA>     ok improvement_exceeds_mdc
 ```
 
 The direction must be justified for the analysed outcome. For example,

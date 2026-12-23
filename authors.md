@@ -11,16 +11,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/wep69/agriSoilHealth/blob/main/DESCRIPTION)
+[`inst/CITATION`](https://github.com/wep69/agriSoilHealth/blob/main/inst/CITATION)
 
-Esfrain Pereira W, Pereira Martinez M (2026). *agriSoilHealth:
-Design-Aware Soil Health Diagnosis, Monitoring and Reporting*. R package
-version 1.0.0, <https://github.com/wep69/agriSoilHealth>.
+Pereira, W. E. and Pereira Martinez, M. H. (2026). agriSoilHealth:
+Design-Aware Soil Health Diagnosis, Monitoring and Reporting. R package
+version 1.2.0. https://github.com/wep69/agriSoilHealth
 
     @Manual{,
       title = {agriSoilHealth: Design-Aware Soil Health Diagnosis, Monitoring and Reporting},
       author = {Walter {Esfrain Pereira} and Magali Haidee {Pereira Martinez}},
       year = {2026},
-      note = {R package version 1.0.0},
+      note = {R package version 1.2.0},
       url = {https://github.com/wep69/agriSoilHealth},
     }

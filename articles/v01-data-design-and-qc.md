@@ -60,10 +60,10 @@ d <- soilhealth_design(
 )
 d@metadata
 #> $package_version
-#> [1] "1.0.0"
+#> [1] "1.2.0"
 #> 
 #> $created
-#> [1] "2026-09-03 04:37:24 UTC"
+#> [1] "2026-12-23 03:02:15 UTC"
 #> 
 #> $source
 #> [1] "design"
@@ -348,7 +348,7 @@ p@recommendations
 #> [24] "Interpret soilhealth_drivers() as diagnostic attribution and limiting pressure, never as causal effect decomposition."                                                                                              
 #> [25] "Use soilhealth_provenance() and soilhealth_export() when moving results into manuscripts, external workflows, or other packages."                                                                                   
 #> [26] "Generate soilhealth_report() or soilhealth_dashboard() only from an auditable SoilHealthDiagnosis object so component profiles and provenance remain visible."                                                      
-#> [27] "For publication or audit, archive final typed objects, session information, random seeds, scoring/reference definitions, and the checksum of the validated 1.0.0 tarball."
+#> [27] "For publication or audit, archive final typed objects, session information, random seeds, scoring/reference definitions, and the checksum of the validated 1.2.0 tarball."
 ```
 
 The recommendations explicitly stop before scoring, treatment-effect

@@ -30,3 +30,5 @@
   Health](https://wep69.github.io/agriSoilHealth/articles/v08-biological-microbiological-soil-health.md):
 - [Integrated diagnosis, explainability, reporting, and
   interoperability](https://wep69.github.io/agriSoilHealth/articles/v09-integrated-diagnosis-reporting.md):
+- [Bayesian uncertainty: Dirichlet core and optional brms
+  model](https://wep69.github.io/agriSoilHealth/articles/v11-bayesian-uncertainty.md):

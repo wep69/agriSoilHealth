@@ -175,6 +175,20 @@ Most functions return a `SoilHealthSpatial` object.
 property can contain sf prediction objects or, after `soilhealth_map()`,
 a named list of SpatRaster objects.
 
+## References
+
+Moran, P. A. P. (1950). Notes on continuous stochastic phenomena.
+*Biometrika*, 37(1/2), 17–23.
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_data](https://wep69.github.io/agriSoilHealth/reference/soilhealth_data.md),
+[soilhealth_monitoring](https://wep69.github.io/agriSoilHealth/reference/soilhealth_monitoring.md)
+
 ## Examples
 
 ``` r
@@ -222,7 +236,7 @@ if (all(vapply(c("sf", "gstat"), requireNamespace,
   cv_block <- soilhealth_spatial_cv(m, folds = folds)
   cv_block@metadata$folding
 }
-#> Warning: No convergence after 200 iterations: try different initial values?
+#> Warning: Variogram model fitting did not converge (model = Exp, fit_method = 7; gstat reported: No convergence after 200 iterations: try different initial values?). The fitted parameters may be unreliable -- a common cause is a sill not reached within the cutoff or an unmodelled trend. Inspect the empirical variogram, consider a larger cutoff, a trend formula, another model or fit_method, or supply nugget/psill/range starting values. Status recorded in metadata$variogram_fit_status = "no_convergence".
 #> [using ordinary kriging]
 #> [1] "user_supplied_folds"
 
@@ -260,9 +274,9 @@ if (all(vapply(c("sf", "gstat", "terra"), requireNamespace,
 
   terra::global(maps@predictions$standard_error, "mean", na.rm = TRUE)
 }
-#> Warning: No convergence after 200 iterations: try different initial values?
+#> Warning: Variogram model fitting did not converge (model = Exp, fit_method = 7; gstat reported: No convergence after 200 iterations: try different initial values?). The fitted parameters may be unreliable -- a common cause is a sill not reached within the cutoff or an unmodelled trend. Inspect the empirical variogram, consider a larger cutoff, a trend formula, another model or fit_method, or supply nugget/psill/range starting values. Status recorded in metadata$variogram_fit_status = "no_convergence".
 #> [using ordinary kriging]
-#>                      mean
-#> standard_error 0.04747275
+#>                    mean
+#> standard_error 0.036644
 # }
 ```

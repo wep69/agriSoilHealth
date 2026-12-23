@@ -1,11 +1,10 @@
 # Biological and microbiological soil health analysis
 
-Version 0.8.0 tools for auditable biological and microbiological
-indicators, including incubation respiration, fumigation-extraction
-biomass, extracellular enzyme activities, explicitly mapped PLFA
-profiles, descriptive alpha diversity, processed microbiome abundance
-tables, and aggregation of pre-scored indicators into biological
-functions.
+Tools for auditable biological and microbiological indicators, including
+incubation respiration, fumigation-extraction biomass, extracellular
+enzyme activities, explicitly mapped PLFA profiles, descriptive alpha
+diversity, processed microbiome abundance tables, and aggregation of
+pre-scored indicators into biological functions.
 
 ## Usage
 
@@ -231,6 +230,50 @@ sampling depth. `soilhealth_biofunction()` aggregates only already
 scored indicators, never raw enzyme activities, PLFA abundances, or
 sequence counts.
 
+## References
+
+Vance, E. D., Brookes, P. C. and Jenkinson, D. S. (1987). An extraction
+method for measuring soil microbial biomass C. *Soil Biology and
+Biochemistry*, 19(6), 703–707.
+[doi:10.1016/0038-0717(87)90052-6](https://doi.org/10.1016/0038-0717%2887%2990052-6)
+.
+
+Brookes, P. C., Landman, A., Pruden, G. and Jenkinson, D. S. (1985).
+Chloroform fumigation and the release of soil nitrogen. *Soil Biology
+and Biochemistry*, 17(6), 837–842.
+[doi:10.1016/0038-0717(85)90144-0](https://doi.org/10.1016/0038-0717%2885%2990144-0)
+.
+
+Frostegard, A., Tunlid, A. and Baath, E. (2011). Use and misuse of PLFA
+measurements in soils. *Soil Biology and Biochemistry*, 43(8),
+1621–1625.
+[doi:10.1016/j.soilbio.2010.11.021](https://doi.org/10.1016/j.soilbio.2010.11.021)
+.
+
+Taggart, M. G. et al. (2025). Fitting soil extracellular enzyme activity
+into the complex network of abiotic and biotic soil properties often
+associated with soil health. *Frontiers in Microbiology*, 16, 1638267.
+[doi:10.3389/fmicb.2025.1638267](https://doi.org/10.3389/fmicb.2025.1638267)
+.
+
+Peterson, C. B., Saha, S. and Do, K.-A. (2024). Analysis of microbiome
+data. *Annual Review of Statistics and Its Application*, 11, 483–504.
+[doi:10.1146/annurev-statistics-040522-120734](https://doi.org/10.1146/annurev-statistics-040522-120734)
+.
+
+Shannon, C. E. (1948). A mathematical theory of communication. *Bell
+System Technical Journal*, 27(3), 379–423.
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_indicators](https://wep69.github.io/agriSoilHealth/reference/soilhealth_indicators.md),
+[soilhealth_functions](https://wep69.github.io/agriSoilHealth/reference/soilhealth_functions.md),
+[soilhealth_diagnose](https://wep69.github.io/agriSoilHealth/reference/soilhealth_diagnosis.md)
+
 ## Examples
 
 ``` r
@@ -241,20 +284,20 @@ bio_long <- data.frame(sample_id = c("S1", "S1", "S2", "S2"),
   unit = rep(c("mg CO2-C kg-1 d-1", "mg kg-1"), 2), method = "declared")
 soilhealth_biology(bio_long)
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  4 obs. of  5 variables:
+#>  @ data      : 'data.frame': 4 obs. of  5 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S2" "S2"
 #>  .. $ indicator: chr  "respiration" "microbial_biomass_c" "respiration" "microbial_biomass_c"
 #>  .. $ value    : num  120 320 145 360
 #>  .. $ unit     : chr  "mg CO2-C kg-1 d-1" "mg kg-1" "mg CO2-C kg-1 d-1" "mg kg-1"
 #>  .. $ method   : chr  "declared" "declared" "declared" "declared"
-#>  @ estimates :'data.frame':  4 obs. of  6 variables:
+#>  @ estimates : 'data.frame': 4 obs. of  6 variables:
 #>  .. $ sample_id          : chr  "S1" "S1" "S2" "S2"
 #>  .. $ indicator          : chr  "respiration" "microbial_biomass_c" "respiration" "microbial_biomass_c"
 #>  .. $ canonical_indicator: chr  "respiration" "microbial_biomass_c" "respiration" "microbial_biomass_c"
 #>  .. $ value              : num  120 320 145 360
 #>  .. $ unit               : chr  "mg CO2-C kg-1 d-1" "mg kg-1" "mg CO2-C kg-1 d-1" "mg kg-1"
 #>  .. $ analytical_method  : chr  "declared" "declared" "declared" "declared"
-#>  @ components:List of 1
+#>  @ components: List of 1
 #>  .. $ registry:'data.frame': 34 obs. of  9 variables:
 #>  ..  ..$ name          : chr [1:34] "bulk_density" "total_porosity" "aggregate_stability" "infiltration_rate" ...
 #>  ..  ..$ domain        : chr [1:34] "physical" "physical" "physical" "physical" ...
@@ -372,9 +415,9 @@ soilhealth_biology(bio_long)
 #>  ..  .. ..- attr(*, "class")= chr "AsIs"
 #>  @ method    : chr "biology"
 #>  @ unit      : chr "mixed"
-#>  @ metadata  :List of 10
-#>  .. $ package_version              : chr "1.0.0"
-#>  .. $ created                      : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 10
+#>  .. $ package_version              : chr "1.2.0"
+#>  .. $ created                      : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                       : chr "biology_biology"
 #>  .. $ provenance_version           : int 1
 #>  .. $ id_col                       : chr "sample_id"
@@ -385,20 +428,20 @@ soilhealth_biology(bio_long)
 #>  .. $ raw_measurements_not_rescored: logi TRUE
 soilhealth_biology(bio_long, id_col = "sample_id", strict_registry = TRUE)
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  4 obs. of  5 variables:
+#>  @ data      : 'data.frame': 4 obs. of  5 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S2" "S2"
 #>  .. $ indicator: chr  "respiration" "microbial_biomass_c" "respiration" "microbial_biomass_c"
 #>  .. $ value    : num  120 320 145 360
 #>  .. $ unit     : chr  "mg CO2-C kg-1 d-1" "mg kg-1" "mg CO2-C kg-1 d-1" "mg kg-1"
 #>  .. $ method   : chr  "declared" "declared" "declared" "declared"
-#>  @ estimates :'data.frame':  4 obs. of  6 variables:
+#>  @ estimates : 'data.frame': 4 obs. of  6 variables:
 #>  .. $ sample_id          : chr  "S1" "S1" "S2" "S2"
 #>  .. $ indicator          : chr  "respiration" "microbial_biomass_c" "respiration" "microbial_biomass_c"
 #>  .. $ canonical_indicator: chr  "respiration" "microbial_biomass_c" "respiration" "microbial_biomass_c"
 #>  .. $ value              : num  120 320 145 360
 #>  .. $ unit               : chr  "mg CO2-C kg-1 d-1" "mg kg-1" "mg CO2-C kg-1 d-1" "mg kg-1"
 #>  .. $ analytical_method  : chr  "declared" "declared" "declared" "declared"
-#>  @ components:List of 1
+#>  @ components: List of 1
 #>  .. $ registry:'data.frame': 34 obs. of  9 variables:
 #>  ..  ..$ name          : chr [1:34] "bulk_density" "total_porosity" "aggregate_stability" "infiltration_rate" ...
 #>  ..  ..$ domain        : chr [1:34] "physical" "physical" "physical" "physical" ...
@@ -516,9 +559,9 @@ soilhealth_biology(bio_long, id_col = "sample_id", strict_registry = TRUE)
 #>  ..  .. ..- attr(*, "class")= chr "AsIs"
 #>  @ method    : chr "biology"
 #>  @ unit      : chr "mixed"
-#>  @ metadata  :List of 10
-#>  .. $ package_version              : chr "1.0.0"
-#>  .. $ created                      : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 10
+#>  .. $ package_version              : chr "1.2.0"
+#>  .. $ created                      : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                       : chr "biology_biology"
 #>  .. $ provenance_version           : int 1
 #>  .. $ id_col                       : chr "sample_id"
@@ -530,14 +573,14 @@ soilhealth_biology(bio_long, id_col = "sample_id", strict_registry = TRUE)
 bio_rep <- transform(bio_long, replicate = rep(1:2, each = 2))
 soilhealth_biology(bio_rep, replicate_col = "replicate")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  4 obs. of  6 variables:
+#>  @ data      : 'data.frame': 4 obs. of  6 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S2" "S2"
 #>  .. $ indicator: chr  "respiration" "microbial_biomass_c" "respiration" "microbial_biomass_c"
 #>  .. $ value    : num  120 320 145 360
 #>  .. $ unit     : chr  "mg CO2-C kg-1 d-1" "mg kg-1" "mg CO2-C kg-1 d-1" "mg kg-1"
 #>  .. $ method   : chr  "declared" "declared" "declared" "declared"
 #>  .. $ replicate: int  1 1 2 2
-#>  @ estimates :'data.frame':  4 obs. of  7 variables:
+#>  @ estimates : 'data.frame': 4 obs. of  7 variables:
 #>  .. $ sample_id          : chr  "S1" "S1" "S2" "S2"
 #>  .. $ indicator          : chr  "respiration" "microbial_biomass_c" "respiration" "microbial_biomass_c"
 #>  .. $ canonical_indicator: chr  "respiration" "microbial_biomass_c" "respiration" "microbial_biomass_c"
@@ -545,7 +588,7 @@ soilhealth_biology(bio_rep, replicate_col = "replicate")
 #>  .. $ unit               : chr  "mg CO2-C kg-1 d-1" "mg kg-1" "mg CO2-C kg-1 d-1" "mg kg-1"
 #>  .. $ analytical_method  : chr  "declared" "declared" "declared" "declared"
 #>  .. $ replicate_id       : chr  "1" "1" "2" "2"
-#>  @ components:List of 1
+#>  @ components: List of 1
 #>  .. $ registry:'data.frame': 34 obs. of  9 variables:
 #>  ..  ..$ name          : chr [1:34] "bulk_density" "total_porosity" "aggregate_stability" "infiltration_rate" ...
 #>  ..  ..$ domain        : chr [1:34] "physical" "physical" "physical" "physical" ...
@@ -663,9 +706,9 @@ soilhealth_biology(bio_rep, replicate_col = "replicate")
 #>  ..  .. ..- attr(*, "class")= chr "AsIs"
 #>  @ method    : chr "biology"
 #>  @ unit      : chr "mixed"
-#>  @ metadata  :List of 11
-#>  .. $ package_version              : chr "1.0.0"
-#>  .. $ created                      : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 11
+#>  .. $ package_version              : chr "1.2.0"
+#>  .. $ created                      : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                       : chr "biology_biology"
 #>  .. $ provenance_version           : int 1
 #>  .. $ id_col                       : chr "sample_id"
@@ -679,24 +722,25 @@ soilhealth_biology(bio_rep, replicate_col = "replicate")
 # soilhealth_respiration(): three unit/basis specifications
 inc <- data.frame(sample_id = c("S1", "S2"), co2 = c(12, 15),
   mass = c(50, 50), hours = c(24, 24), mbc = c(300, 340))
-soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass", duration_col = "hours")
+soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass",
+  duration_col = "hours")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  2 obs. of  5 variables:
+#>  @ data      : 'data.frame': 2 obs. of  5 variables:
 #>  .. $ sample_id: chr  "S1" "S2"
 #>  .. $ co2      : num  12 15
 #>  .. $ mass     : num  50 50
 #>  .. $ hours    : num  24 24
 #>  .. $ mbc      : num  300 340
-#>  @ estimates :'data.frame':  2 obs. of  3 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  3 variables:
 #>  .. $ sample_id  : chr  "S1" "S2"
 #>  .. $ respiration: num  240 300
 #>  .. $ unit       : chr  "mg CO2-C kg-1 d-1" "mg CO2-C kg-1 d-1"
 #>  @ components: list()
 #>  @ method    : chr "respiration"
 #>  @ unit      : chr "mg CO2-C kg-1 d-1"
-#>  @ metadata  :List of 11
-#>  .. $ package_version       : chr "1.0.0"
-#>  .. $ created               : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 11
+#>  .. $ package_version       : chr "1.2.0"
+#>  .. $ created               : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                : chr "biology_respiration"
 #>  .. $ provenance_version    : int 1
 #>  .. $ id_col                : chr "sample_id"
@@ -706,15 +750,16 @@ soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass", duration_co
 #>  .. $ duration_unit         : chr "h"
 #>  .. $ carbon_conversion     : chr "none"
 #>  .. $ biomass_c_unit_if_used: chr "mg C kg-1"
-soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass", duration_col = "hours", biomass_c_col = "mbc")
+soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass",
+  duration_col = "hours", biomass_c_col = "mbc")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  2 obs. of  5 variables:
+#>  @ data      : 'data.frame': 2 obs. of  5 variables:
 #>  .. $ sample_id: chr  "S1" "S2"
 #>  .. $ co2      : num  12 15
 #>  .. $ mass     : num  50 50
 #>  .. $ hours    : num  24 24
 #>  .. $ mbc      : num  300 340
-#>  @ estimates :'data.frame':  2 obs. of  5 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  5 variables:
 #>  .. $ sample_id  : chr  "S1" "S2"
 #>  .. $ respiration: num  240 300
 #>  .. $ unit       : chr  "mg CO2-C kg-1 d-1" "mg CO2-C kg-1 d-1"
@@ -723,9 +768,9 @@ soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass", duration_co
 #>  @ components: list()
 #>  @ method    : chr "respiration"
 #>  @ unit      : chr "mg CO2-C kg-1 d-1"
-#>  @ metadata  :List of 11
-#>  .. $ package_version       : chr "1.0.0"
-#>  .. $ created               : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 11
+#>  .. $ package_version       : chr "1.2.0"
+#>  .. $ created               : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                : chr "biology_respiration"
 #>  .. $ provenance_version    : int 1
 #>  .. $ id_col                : chr "sample_id"
@@ -735,24 +780,25 @@ soilhealth_respiration(inc, co2_col = "co2", soil_mass_col = "mass", duration_co
 #>  .. $ duration_unit         : chr "h"
 #>  .. $ carbon_conversion     : chr "none"
 #>  .. $ biomass_c_unit_if_used: chr "mg C kg-1"
-soilhealth_respiration(transform(inc, co2 = co2 * 44/12), co2_col = "co2", soil_mass_col = "mass", duration_col = "hours", co2_basis = "CO2")
+soilhealth_respiration(transform(inc, co2 = co2 * 44/12), co2_col = "co2",
+  soil_mass_col = "mass", duration_col = "hours", co2_basis = "CO2")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  2 obs. of  5 variables:
+#>  @ data      : 'data.frame': 2 obs. of  5 variables:
 #>  .. $ sample_id: chr  "S1" "S2"
 #>  .. $ co2      : num  44 55
 #>  .. $ mass     : num  50 50
 #>  .. $ hours    : num  24 24
 #>  .. $ mbc      : num  300 340
-#>  @ estimates :'data.frame':  2 obs. of  3 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  3 variables:
 #>  .. $ sample_id  : chr  "S1" "S2"
 #>  .. $ respiration: num  240 300
 #>  .. $ unit       : chr  "mg CO2-C kg-1 d-1" "mg CO2-C kg-1 d-1"
 #>  @ components: list()
 #>  @ method    : chr "respiration"
 #>  @ unit      : chr "mg CO2-C kg-1 d-1"
-#>  @ metadata  :List of 11
-#>  .. $ package_version       : chr "1.0.0"
-#>  .. $ created               : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 11
+#>  .. $ package_version       : chr "1.2.0"
+#>  .. $ created               : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                : chr "biology_respiration"
 #>  .. $ provenance_version    : int 1
 #>  .. $ id_col                : chr "sample_id"
@@ -765,13 +811,14 @@ soilhealth_respiration(transform(inc, co2 = co2 * 44/12), co2_col = "co2", soil_
 
 # soilhealth_microbial_biomass(): three explicit coefficient/policy uses
 fe <- data.frame(sample_id = c("S1", "S2"), fum = c(190, 220), unf = c(60, 70))
-soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf", k = 0.45, element = "C")
+soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf",
+  k = 0.45, element = "C")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  2 obs. of  3 variables:
+#>  @ data      : 'data.frame': 2 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S2"
 #>  .. $ fum      : num  190 220
 #>  .. $ unf      : num  60 70
-#>  @ estimates :'data.frame':  2 obs. of  6 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  6 variables:
 #>  .. $ sample_id        : chr  "S1" "S2"
 #>  .. $ extraction_flush : num  130 150
 #>  .. $ microbial_biomass: num  289 333
@@ -781,9 +828,9 @@ soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf"
 #>  @ components: list()
 #>  @ method    : chr "microbial_biomass"
 #>  @ unit      : chr "mg C kg-1"
-#>  @ metadata  :List of 10
-#>  .. $ package_version                           : chr "1.0.0"
-#>  .. $ created                                   : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 10
+#>  .. $ package_version                           : chr "1.2.0"
+#>  .. $ created                                   : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                                    : chr "biology_microbial_biomass"
 #>  .. $ provenance_version                        : int 1
 #>  .. $ id_col                                    : chr "sample_id"
@@ -792,13 +839,14 @@ soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf"
 #>  .. $ negative_policy                           : chr "error"
 #>  .. $ method                                    : chr "fumigation_extraction"
 #>  .. $ coefficient_must_match_analytical_protocol: logi TRUE
-soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf", k = 0.54, element = "N")
+soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf",
+  k = 0.54, element = "N")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  2 obs. of  3 variables:
+#>  @ data      : 'data.frame': 2 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S2"
 #>  .. $ fum      : num  190 220
 #>  .. $ unf      : num  60 70
-#>  @ estimates :'data.frame':  2 obs. of  6 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  6 variables:
 #>  .. $ sample_id        : chr  "S1" "S2"
 #>  .. $ extraction_flush : num  130 150
 #>  .. $ microbial_biomass: num  241 278
@@ -808,9 +856,9 @@ soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf"
 #>  @ components: list()
 #>  @ method    : chr "microbial_biomass"
 #>  @ unit      : chr "mg N kg-1"
-#>  @ metadata  :List of 10
-#>  .. $ package_version                           : chr "1.0.0"
-#>  .. $ created                                   : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 10
+#>  .. $ package_version                           : chr "1.2.0"
+#>  .. $ created                                   : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                                    : chr "biology_microbial_biomass"
 #>  .. $ provenance_version                        : int 1
 #>  .. $ id_col                                    : chr "sample_id"
@@ -819,13 +867,14 @@ soilhealth_microbial_biomass(fe, fumigated_col = "fum", nonfumigated_col = "unf"
 #>  .. $ negative_policy                           : chr "error"
 #>  .. $ method                                    : chr "fumigation_extraction"
 #>  .. $ coefficient_must_match_analytical_protocol: logi TRUE
-soilhealth_microbial_biomass(transform(fe, fum = c(55, 220)), fumigated_col = "fum", nonfumigated_col = "unf", k = 0.45, negative = "na")
+soilhealth_microbial_biomass(transform(fe, fum = c(55, 220)), fumigated_col = "fum",
+  nonfumigated_col = "unf", k = 0.45, negative = "na")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  2 obs. of  3 variables:
+#>  @ data      : 'data.frame': 2 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S2"
 #>  .. $ fum      : num  55 220
 #>  .. $ unf      : num  60 70
-#>  @ estimates :'data.frame':  2 obs. of  6 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  6 variables:
 #>  .. $ sample_id        : chr  "S1" "S2"
 #>  .. $ extraction_flush : num  -5 150
 #>  .. $ microbial_biomass: num  NA 333
@@ -835,9 +884,9 @@ soilhealth_microbial_biomass(transform(fe, fum = c(55, 220)), fumigated_col = "f
 #>  @ components: list()
 #>  @ method    : chr "microbial_biomass"
 #>  @ unit      : chr "mg C kg-1"
-#>  @ metadata  :List of 10
-#>  .. $ package_version                           : chr "1.0.0"
-#>  .. $ created                                   : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 10
+#>  .. $ package_version                           : chr "1.2.0"
+#>  .. $ created                                   : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                                    : chr "biology_microbial_biomass"
 #>  .. $ provenance_version                        : int 1
 #>  .. $ id_col                                    : chr "sample_id"
@@ -853,18 +902,18 @@ enz <- data.frame(sample_id = rep(c("S1", "S2"), each = 4),
   activity = c(.9,.5,1.2,.3, 1.1,.6,1.4,.4))
 soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  8 obs. of  3 variables:
+#>  @ data      : 'data.frame': 8 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S1" ...
 #>  .. $ enzyme   : chr  "beta_glucosidase" "nag" "phosphatase" "arylsulfatase" ...
 #>  .. $ activity : num  0.9 0.5 1.2 0.3 1.1 0.6 1.4 0.4
-#>  @ estimates :'data.frame':  8 obs. of  6 variables:
+#>  @ estimates : 'data.frame': 8 obs. of  6 variables:
 #>  .. $ sample_id        : chr  "S1" "S1" "S1" "S1" ...
 #>  .. $ enzyme           : chr  "beta_glucosidase" "nag" "phosphatase" "arylsulfatase" ...
 #>  .. $ process          : chr  "carbon_acquisition" "nitrogen_acquisition" "phosphorus_acquisition" "sulfur_acquisition" ...
 #>  .. $ activity         : num  0.9 0.5 1.2 0.3 1.1 0.6 1.4 0.4
 #>  .. $ unit             : chr  "umol pNP g-1 h-1" "umol pNP g-1 h-1" "umol pNP g-1 h-1" "umol pNP g-1 h-1" ...
 #>  .. $ analytical_method: chr  NA NA NA NA ...
-#>  @ components:List of 2
+#>  @ components: List of 2
 #>  .. $ enzyme_table:'data.frame': 8 obs. of  6 variables:
 #>  ..  ..$ sample_id        : chr [1:8] "S1" "S1" "S1" "S1" ...
 #>  ..  ..$ enzyme           : chr [1:8] "beta_glucosidase" "nag" "phosphatase" "arylsulfatase" ...
@@ -877,9 +926,9 @@ soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1")
 #>  ..  ..$ process: chr [1:4] "carbon_acquisition" "nitrogen_acquisition" "phosphorus_acquisition" "sulfur_acquisition"
 #>  @ method    : chr "enzymes"
 #>  @ unit      : chr "umol pNP g-1 h-1"
-#>  @ metadata  :List of 9
-#>  .. $ package_version                      : chr "1.0.0"
-#>  .. $ created                              : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 9
+#>  .. $ package_version                      : chr "1.2.0"
+#>  .. $ created                              : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                               : chr "biology_enzymes"
 #>  .. $ provenance_version                   : int 1
 #>  .. $ id_col                               : chr "sample_id"
@@ -887,19 +936,20 @@ soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1")
 #>  .. $ unmapped_enzymes                     : chr(0) 
 #>  .. $ no_cross_unit_aggregation            : logi TRUE
 #>  .. $ no_automatic_stoichiometric_inference: logi TRUE
-soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1", method = "synthetic_assay", aggregate_process = TRUE)
+soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1", method = "synthetic_assay",
+  aggregate_process = TRUE)
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  8 obs. of  3 variables:
+#>  @ data      : 'data.frame': 8 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S1" ...
 #>  .. $ enzyme   : chr  "beta_glucosidase" "nag" "phosphatase" "arylsulfatase" ...
 #>  .. $ activity : num  0.9 0.5 1.2 0.3 1.1 0.6 1.4 0.4
-#>  @ estimates :'data.frame':  8 obs. of  5 variables:
+#>  @ estimates : 'data.frame': 8 obs. of  5 variables:
 #>  .. $ sample_id        : chr  "S1" "S1" "S1" "S1" ...
 #>  .. $ process          : chr  "carbon_acquisition" "nitrogen_acquisition" "phosphorus_acquisition" "sulfur_acquisition" ...
 #>  .. $ activity         : num  0.9 0.5 1.2 0.3 1.1 0.6 1.4 0.4
 #>  .. $ unit             : chr  "umol pNP g-1 h-1" "umol pNP g-1 h-1" "umol pNP g-1 h-1" "umol pNP g-1 h-1" ...
 #>  .. $ analytical_method: chr  "synthetic_assay" "synthetic_assay" "synthetic_assay" "synthetic_assay" ...
-#>  @ components:List of 3
+#>  @ components: List of 3
 #>  .. $ enzyme_table   :'data.frame':  8 obs. of  6 variables:
 #>  ..  ..$ sample_id        : chr [1:8] "S1" "S1" "S1" "S1" ...
 #>  ..  ..$ enzyme           : chr [1:8] "beta_glucosidase" "nag" "phosphatase" "arylsulfatase" ...
@@ -918,9 +968,9 @@ soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1", method = "synthetic_assay", a
 #>  ..  ..$ analytical_method: chr [1:8] "synthetic_assay" "synthetic_assay" "synthetic_assay" "synthetic_assay" ...
 #>  @ method    : chr "enzymes"
 #>  @ unit      : chr "umol pNP g-1 h-1"
-#>  @ metadata  :List of 9
-#>  .. $ package_version                      : chr "1.0.0"
-#>  .. $ created                              : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 9
+#>  .. $ package_version                      : chr "1.2.0"
+#>  .. $ created                              : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                               : chr "biology_enzymes"
 #>  .. $ provenance_version                   : int 1
 #>  .. $ id_col                               : chr "sample_id"
@@ -929,20 +979,21 @@ soilhealth_enzymes(enz, unit = "umol pNP g-1 h-1", method = "synthetic_assay", a
 #>  .. $ no_cross_unit_aggregation            : logi TRUE
 #>  .. $ no_automatic_stoichiometric_inference: logi TRUE
 custom_map <- data.frame(enzyme = "beta_glucosidase", process = "C_cycle")
-soilhealth_enzymes(subset(enz, enzyme == "beta_glucosidase"), unit = "umol pNP g-1 h-1", mapping = custom_map)
+soilhealth_enzymes(subset(enz, enzyme == "beta_glucosidase"), unit = "umol pNP g-1 h-1",
+  mapping = custom_map)
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  2 obs. of  3 variables:
+#>  @ data      : 'data.frame': 2 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S2"
 #>  .. $ enzyme   : chr  "beta_glucosidase" "beta_glucosidase"
 #>  .. $ activity : num  0.9 1.1
-#>  @ estimates :'data.frame':  2 obs. of  6 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  6 variables:
 #>  .. $ sample_id        : chr  "S1" "S2"
 #>  .. $ enzyme           : chr  "beta_glucosidase" "beta_glucosidase"
 #>  .. $ process          : chr  "C_cycle" "C_cycle"
 #>  .. $ activity         : num  0.9 1.1
 #>  .. $ unit             : chr  "umol pNP g-1 h-1" "umol pNP g-1 h-1"
 #>  .. $ analytical_method: chr  NA NA
-#>  @ components:List of 2
+#>  @ components: List of 2
 #>  .. $ enzyme_table:'data.frame': 2 obs. of  6 variables:
 #>  ..  ..$ sample_id        : chr [1:2] "S1" "S2"
 #>  ..  ..$ enzyme           : chr [1:2] "beta_glucosidase" "beta_glucosidase"
@@ -955,9 +1006,9 @@ soilhealth_enzymes(subset(enz, enzyme == "beta_glucosidase"), unit = "umol pNP g
 #>  ..  ..$ process: chr "C_cycle"
 #>  @ method    : chr "enzymes"
 #>  @ unit      : chr "umol pNP g-1 h-1"
-#>  @ metadata  :List of 9
-#>  .. $ package_version                      : chr "1.0.0"
-#>  .. $ created                              : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 9
+#>  .. $ package_version                      : chr "1.2.0"
+#>  .. $ created                              : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                               : chr "biology_enzymes"
 #>  .. $ provenance_version                   : int 1
 #>  .. $ id_col                               : chr "sample_id"
@@ -972,11 +1023,11 @@ pl <- data.frame(sample_id = rep(c("S1", "S2"), each = 3),
 pm <- data.frame(marker = c("M1", "M2", "M3"), group = c("bacteria", "fungi", "other"))
 soilhealth_plfa(pl, marker_map = pm, unit = "nmol g-1")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  6 obs. of  3 variables:
+#>  @ data      : 'data.frame': 6 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S2" ...
 #>  .. $ marker   : chr  "M1" "M2" "M3" "M1" ...
 #>  .. $ abundance: num  2 1 0.5 3 1.2 0.8
-#>  @ estimates :'data.frame':  6 obs. of  7 variables:
+#>  @ estimates : 'data.frame': 6 obs. of  7 variables:
 #>  .. $ sample_id             : chr  "S1" "S1" "S1" "S2" ...
 #>  .. $ unit                  : chr  "nmol g-1" "nmol g-1" "nmol g-1" "nmol g-1" ...
 #>  .. $ group                 : chr  "bacteria" "fungi" "other" "bacteria" ...
@@ -984,7 +1035,7 @@ soilhealth_plfa(pl, marker_map = pm, unit = "nmol g-1")
 #>  .. $ total_plfa            : num  3.5 3.5 3.5 5 5 5
 #>  .. $ group_proportion      : num  0.571 0.286 0.143 0.6 0.24 ...
 #>  .. $ fungal_bacterial_ratio: num  0.5 0.5 0.5 0.4 0.4 0.4
-#>  @ components:List of 2
+#>  @ components: List of 2
 #>  .. $ marker_table:'data.frame': 6 obs. of  5 variables:
 #>  ..  ..$ sample_id: chr [1:6] "S1" "S1" "S1" "S2" ...
 #>  ..  ..$ marker   : chr [1:6] "M1" "M2" "M3" "M1" ...
@@ -996,9 +1047,9 @@ soilhealth_plfa(pl, marker_map = pm, unit = "nmol g-1")
 #>  ..  ..$ group : chr [1:3] "bacteria" "fungi" "other"
 #>  @ method    : chr "plfa"
 #>  @ unit      : chr "nmol g-1"
-#>  @ metadata  :List of 10
-#>  .. $ package_version                 : chr "1.0.0"
-#>  .. $ created                         : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 10
+#>  .. $ package_version                 : chr "1.2.0"
+#>  .. $ created                         : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                          : chr "biology_plfa"
 #>  .. $ provenance_version              : int 1
 #>  .. $ id_col                          : chr "sample_id"
@@ -1009,11 +1060,11 @@ soilhealth_plfa(pl, marker_map = pm, unit = "nmol g-1")
 #>  .. $ diversity_from_plfa_not_computed: logi TRUE
 soilhealth_plfa(subset(pl, marker != "M3"), marker_map = pm, unit = "nmol g-1")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  4 obs. of  3 variables:
+#>  @ data      : 'data.frame': 4 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S2" "S2"
 #>  .. $ marker   : chr  "M1" "M2" "M1" "M2"
 #>  .. $ abundance: num  2 1 3 1.2
-#>  @ estimates :'data.frame':  4 obs. of  7 variables:
+#>  @ estimates : 'data.frame': 4 obs. of  7 variables:
 #>  .. $ sample_id             : chr  "S1" "S1" "S2" "S2"
 #>  .. $ unit                  : chr  "nmol g-1" "nmol g-1" "nmol g-1" "nmol g-1"
 #>  .. $ group                 : chr  "bacteria" "fungi" "bacteria" "fungi"
@@ -1021,7 +1072,7 @@ soilhealth_plfa(subset(pl, marker != "M3"), marker_map = pm, unit = "nmol g-1")
 #>  .. $ total_plfa            : num  3 3 4.2 4.2
 #>  .. $ group_proportion      : num  0.667 0.333 0.714 0.286
 #>  .. $ fungal_bacterial_ratio: num  0.5 0.5 0.4 0.4
-#>  @ components:List of 2
+#>  @ components: List of 2
 #>  .. $ marker_table:'data.frame': 4 obs. of  5 variables:
 #>  ..  ..$ sample_id: chr [1:4] "S1" "S1" "S2" "S2"
 #>  ..  ..$ marker   : chr [1:4] "M1" "M2" "M1" "M2"
@@ -1033,9 +1084,9 @@ soilhealth_plfa(subset(pl, marker != "M3"), marker_map = pm, unit = "nmol g-1")
 #>  ..  ..$ group : chr [1:3] "bacteria" "fungi" "other"
 #>  @ method    : chr "plfa"
 #>  @ unit      : chr "nmol g-1"
-#>  @ metadata  :List of 10
-#>  .. $ package_version                 : chr "1.0.0"
-#>  .. $ created                         : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 10
+#>  .. $ package_version                 : chr "1.2.0"
+#>  .. $ created                         : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                          : chr "biology_plfa"
 #>  .. $ provenance_version              : int 1
 #>  .. $ id_col                          : chr "sample_id"
@@ -1044,13 +1095,14 @@ soilhealth_plfa(subset(pl, marker != "M3"), marker_map = pm, unit = "nmol g-1")
 #>  .. $ unmapped_policy                 : chr "error"
 #>  .. $ unmapped_markers                : chr(0) 
 #>  .. $ diversity_from_plfa_not_computed: logi TRUE
-soilhealth_plfa(transform(pl, marker = ifelse(marker == "M3", "UNKNOWN", marker)), marker_map = pm, unit = "nmol g-1", unmapped = "keep")
+soilhealth_plfa(transform(pl, marker = ifelse(marker == "M3", "UNKNOWN", marker)),
+  marker_map = pm, unit = "nmol g-1", unmapped = "keep")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  6 obs. of  3 variables:
+#>  @ data      : 'data.frame': 6 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S2" ...
 #>  .. $ marker   : chr  "M1" "M2" "UNKNOWN" "M1" ...
 #>  .. $ abundance: num  2 1 0.5 3 1.2 0.8
-#>  @ estimates :'data.frame':  6 obs. of  7 variables:
+#>  @ estimates : 'data.frame': 6 obs. of  7 variables:
 #>  .. $ sample_id             : chr  "S1" "S1" "S1" "S2" ...
 #>  .. $ unit                  : chr  "nmol g-1" "nmol g-1" "nmol g-1" "nmol g-1" ...
 #>  .. $ group                 : chr  "bacteria" "fungi" "unmapped" "bacteria" ...
@@ -1058,7 +1110,7 @@ soilhealth_plfa(transform(pl, marker = ifelse(marker == "M3", "UNKNOWN", marker)
 #>  .. $ total_plfa            : num  3.5 3.5 3.5 5 5 5
 #>  .. $ group_proportion      : num  0.571 0.286 0.143 0.6 0.24 ...
 #>  .. $ fungal_bacterial_ratio: num  0.5 0.5 0.5 0.4 0.4 0.4
-#>  @ components:List of 2
+#>  @ components: List of 2
 #>  .. $ marker_table:'data.frame': 6 obs. of  5 variables:
 #>  ..  ..$ sample_id: chr [1:6] "S1" "S1" "S1" "S2" ...
 #>  ..  ..$ marker   : chr [1:6] "M1" "M2" "UNKNOWN" "M1" ...
@@ -1070,9 +1122,9 @@ soilhealth_plfa(transform(pl, marker = ifelse(marker == "M3", "UNKNOWN", marker)
 #>  ..  ..$ group : chr [1:3] "bacteria" "fungi" "other"
 #>  @ method    : chr "plfa"
 #>  @ unit      : chr "nmol g-1"
-#>  @ metadata  :List of 10
-#>  .. $ package_version                 : chr "1.0.0"
-#>  .. $ created                         : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 10
+#>  .. $ package_version                 : chr "1.2.0"
+#>  .. $ created                         : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                          : chr "biology_plfa"
 #>  .. $ provenance_version              : int 1
 #>  .. $ id_col                          : chr "sample_id"
@@ -1087,11 +1139,11 @@ ab <- data.frame(sample_id = rep(c("S1", "S2"), each = 4),
   taxon = rep(paste0("T", 1:4), 2), abundance = c(10,4,2,1, 5,5,5,5))
 soilhealth_diversity(ab)
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  8 obs. of  3 variables:
+#>  @ data      : 'data.frame': 8 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S1" ...
 #>  .. $ taxon    : chr  "T1" "T2" "T3" "T4" ...
 #>  .. $ abundance: num  10 4 2 1 5 5 5 5
-#>  @ estimates :'data.frame':  2 obs. of  8 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  8 variables:
 #>  .. $ sample_id        : chr  "S1" "S2"
 #>  .. $ sampling_depth   : num  17 20
 #>  .. $ observed_features: int  4 4
@@ -1100,16 +1152,16 @@ soilhealth_diversity(ab)
 #>  .. $ simpson          : num  0.581 0.75
 #>  .. $ inverse_simpson  : num  2.39 4
 #>  .. $ pielou           : num  0.773 1
-#>  @ components:List of 1
+#>  @ components: List of 1
 #>  .. $ processed_abundance:'data.frame':  8 obs. of  3 variables:
 #>  ..  ..$ sample_id: chr [1:8] "S1" "S1" "S1" "S1" ...
 #>  ..  ..$ taxon    : chr [1:8] "T1" "T2" "T3" "T4" ...
 #>  ..  ..$ abundance: num [1:8] 10 4 2 1 5 5 5 5
 #>  @ method    : chr "diversity"
 #>  @ unit      : chr "dimensionless"
-#>  @ metadata  :List of 11
-#>  .. $ package_version          : chr "1.0.0"
-#>  .. $ created                  : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 11
+#>  .. $ package_version          : chr "1.2.0"
+#>  .. $ created                  : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                   : chr "biology_diversity"
 #>  .. $ provenance_version       : int 1
 #>  .. $ id_col                   : chr "sample_id"
@@ -1121,26 +1173,26 @@ soilhealth_diversity(ab)
 #>  .. $ interpretation           : chr "descriptive_processed_abundance_only"
 soilhealth_diversity(ab, measures = c("richness", "shannon"))
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  8 obs. of  3 variables:
+#>  @ data      : 'data.frame': 8 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S1" ...
 #>  .. $ taxon    : chr  "T1" "T2" "T3" "T4" ...
 #>  .. $ abundance: num  10 4 2 1 5 5 5 5
-#>  @ estimates :'data.frame':  2 obs. of  5 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  5 variables:
 #>  .. $ sample_id        : chr  "S1" "S2"
 #>  .. $ sampling_depth   : num  17 20
 #>  .. $ observed_features: int  4 4
 #>  .. $ richness         : int  4 4
 #>  .. $ shannon          : num  1.07 1.39
-#>  @ components:List of 1
+#>  @ components: List of 1
 #>  .. $ processed_abundance:'data.frame':  8 obs. of  3 variables:
 #>  ..  ..$ sample_id: chr [1:8] "S1" "S1" "S1" "S1" ...
 #>  ..  ..$ taxon    : chr [1:8] "T1" "T2" "T3" "T4" ...
 #>  ..  ..$ abundance: num [1:8] 10 4 2 1 5 5 5 5
 #>  @ method    : chr "diversity"
 #>  @ unit      : chr "dimensionless"
-#>  @ metadata  :List of 11
-#>  .. $ package_version          : chr "1.0.0"
-#>  .. $ created                  : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 11
+#>  .. $ package_version          : chr "1.2.0"
+#>  .. $ created                  : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                   : chr "biology_diversity"
 #>  .. $ provenance_version       : int 1
 #>  .. $ id_col                   : chr "sample_id"
@@ -1152,26 +1204,26 @@ soilhealth_diversity(ab, measures = c("richness", "shannon"))
 #>  .. $ interpretation           : chr "descriptive_processed_abundance_only"
 soilhealth_diversity(ab, measures = c("shannon", "pielou"), log_base = 2)
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  8 obs. of  3 variables:
+#>  @ data      : 'data.frame': 8 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S1" ...
 #>  .. $ taxon    : chr  "T1" "T2" "T3" "T4" ...
 #>  .. $ abundance: num  10 4 2 1 5 5 5 5
-#>  @ estimates :'data.frame':  2 obs. of  5 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  5 variables:
 #>  .. $ sample_id        : chr  "S1" "S2"
 #>  .. $ sampling_depth   : num  17 20
 #>  .. $ observed_features: int  4 4
 #>  .. $ shannon          : num  1.55 2
 #>  .. $ pielou           : num  0.773 1
-#>  @ components:List of 1
+#>  @ components: List of 1
 #>  .. $ processed_abundance:'data.frame':  8 obs. of  3 variables:
 #>  ..  ..$ sample_id: chr [1:8] "S1" "S1" "S1" "S1" ...
 #>  ..  ..$ taxon    : chr [1:8] "T1" "T2" "T3" "T4" ...
 #>  ..  ..$ abundance: num [1:8] 10 4 2 1 5 5 5 5
 #>  @ method    : chr "diversity"
 #>  @ unit      : chr "dimensionless"
-#>  @ metadata  :List of 11
-#>  .. $ package_version          : chr "1.0.0"
-#>  .. $ created                  : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 11
+#>  .. $ package_version          : chr "1.2.0"
+#>  .. $ created                  : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                   : chr "biology_diversity"
 #>  .. $ provenance_version       : int 1
 #>  .. $ id_col                   : chr "sample_id"
@@ -1185,11 +1237,11 @@ soilhealth_diversity(ab, measures = c("shannon", "pielou"), log_base = 2)
 # soilhealth_microbiome(): three processed-table summaries
 soilhealth_microbiome(ab)
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  8 obs. of  3 variables:
+#>  @ data      : 'data.frame': 8 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S1" ...
 #>  .. $ taxon    : chr  "T1" "T2" "T3" "T4" ...
 #>  .. $ abundance: num  10 4 2 1 5 5 5 5
-#>  @ estimates :'data.frame':  2 obs. of  8 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  8 variables:
 #>  .. $ sample_id        : chr  "S1" "S2"
 #>  .. $ sampling_depth   : num  17 20
 #>  .. $ observed_features: int  4 4
@@ -1198,7 +1250,7 @@ soilhealth_microbiome(ab)
 #>  .. $ simpson          : num  0.581 0.75
 #>  .. $ inverse_simpson  : num  2.39 4
 #>  .. $ pielou           : num  0.773 1
-#>  @ components:List of 3
+#>  @ components: List of 3
 #>  .. $ community_matrix  : num [1:2, 1:4] 0.588 0.25 0.235 0.25 0.118 ...
 #>  ..  ..- attr(*, "dimnames")=List of 2
 #>  ..  .. ..$ : chr [1:2] "S1" "S2"
@@ -1211,9 +1263,9 @@ soilhealth_microbiome(ab)
 #>  ..  ..$ distance: num 0.338
 #>  @ method    : chr "microbiome"
 #>  @ unit      : chr "relative_abundance"
-#>  @ metadata  :List of 13
-#>  .. $ package_version        : chr "1.0.0"
-#>  .. $ created                : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 13
+#>  .. $ package_version        : chr "1.2.0"
+#>  .. $ created                : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                 : chr "biology_microbiome"
 #>  .. $ provenance_version     : int 1
 #>  .. $ id_col                 : chr "sample_id"
@@ -1227,11 +1279,11 @@ soilhealth_microbiome(ab)
 #>  .. $ unequal_depth_caution  : logi FALSE
 soilhealth_microbiome(ab, transform = "none", distance = "none")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  8 obs. of  3 variables:
+#>  @ data      : 'data.frame': 8 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S1" ...
 #>  .. $ taxon    : chr  "T1" "T2" "T3" "T4" ...
 #>  .. $ abundance: num  10 4 2 1 5 5 5 5
-#>  @ estimates :'data.frame':  2 obs. of  8 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  8 variables:
 #>  .. $ sample_id        : chr  "S1" "S2"
 #>  .. $ sampling_depth   : num  17 20
 #>  .. $ observed_features: int  4 4
@@ -1240,7 +1292,7 @@ soilhealth_microbiome(ab, transform = "none", distance = "none")
 #>  .. $ simpson          : num  0.581 0.75
 #>  .. $ inverse_simpson  : num  2.39 4
 #>  .. $ pielou           : num  0.773 1
-#>  @ components:List of 3
+#>  @ components: List of 3
 #>  .. $ community_matrix  : num [1:2, 1:4] 10 5 4 5 2 5 1 5
 #>  ..  ..- attr(*, "dimnames")=List of 2
 #>  ..  .. ..$ : chr [1:2] "S1" "S2"
@@ -1253,9 +1305,9 @@ soilhealth_microbiome(ab, transform = "none", distance = "none")
 #>  ..  ..$ distance: num(0) 
 #>  @ method    : chr "microbiome"
 #>  @ unit      : chr "processed_abundance"
-#>  @ metadata  :List of 13
-#>  .. $ package_version        : chr "1.0.0"
-#>  .. $ created                : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 13
+#>  .. $ package_version        : chr "1.2.0"
+#>  .. $ created                : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                 : chr "biology_microbiome"
 #>  .. $ provenance_version     : int 1
 #>  .. $ id_col                 : chr "sample_id"
@@ -1269,11 +1321,11 @@ soilhealth_microbiome(ab, transform = "none", distance = "none")
 #>  .. $ unequal_depth_caution  : logi FALSE
 soilhealth_microbiome(ab, transform = "relative", distance = "jaccard")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  8 obs. of  3 variables:
+#>  @ data      : 'data.frame': 8 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S1" ...
 #>  .. $ taxon    : chr  "T1" "T2" "T3" "T4" ...
 #>  .. $ abundance: num  10 4 2 1 5 5 5 5
-#>  @ estimates :'data.frame':  2 obs. of  8 variables:
+#>  @ estimates : 'data.frame': 2 obs. of  8 variables:
 #>  .. $ sample_id        : chr  "S1" "S2"
 #>  .. $ sampling_depth   : num  17 20
 #>  .. $ observed_features: int  4 4
@@ -1282,7 +1334,7 @@ soilhealth_microbiome(ab, transform = "relative", distance = "jaccard")
 #>  .. $ simpson          : num  0.581 0.75
 #>  .. $ inverse_simpson  : num  2.39 4
 #>  .. $ pielou           : num  0.773 1
-#>  @ components:List of 3
+#>  @ components: List of 3
 #>  .. $ community_matrix  : num [1:2, 1:4] 0.588 0.25 0.235 0.25 0.118 ...
 #>  ..  ..- attr(*, "dimnames")=List of 2
 #>  ..  .. ..$ : chr [1:2] "S1" "S2"
@@ -1295,9 +1347,9 @@ soilhealth_microbiome(ab, transform = "relative", distance = "jaccard")
 #>  ..  ..$ distance: num 0
 #>  @ method    : chr "microbiome"
 #>  @ unit      : chr "relative_abundance"
-#>  @ metadata  :List of 13
-#>  .. $ package_version        : chr "1.0.0"
-#>  .. $ created                : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 13
+#>  .. $ package_version        : chr "1.2.0"
+#>  .. $ created                : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                 : chr "biology_microbiome"
 #>  .. $ provenance_version     : int 1
 #>  .. $ id_col                 : chr "sample_id"
@@ -1316,18 +1368,18 @@ sc <- data.frame(sample_id = rep(c("S1", "S2"), each = 3),
   score = c(.5,.6,.7,.7,.8,.9))
 soilhealth_biofunction(sc)
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  6 obs. of  3 variables:
+#>  @ data      : 'data.frame': 6 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S2" ...
 #>  .. $ indicator: chr  "respiration" "microbial_biomass_c" "beta_glucosidase" "respiration" ...
 #>  .. $ score    : num  0.5 0.6 0.7 0.7 0.8 0.9
-#>  @ estimates :'data.frame':  8 obs. of  6 variables:
+#>  @ estimates : 'data.frame': 8 obs. of  6 variables:
 #>  .. $ sample_id          : chr  "S1" "S1" "S1" "S1" ...
-#>  .. $ biofunction        : chr  "carbon_acquisition" "carbon_cycling" "microbial_activity" "microbial_biomass" ...
-#>  .. $ biofunction_score  : num  0.7 0.5 0.5 0.6 0.9 0.7 0.7 0.8
+#>  .. $ biofunction        : chr  "microbial_activity" "carbon_cycling" "microbial_biomass" "carbon_acquisition" ...
+#>  .. $ biofunction_score  : num  0.5 0.5 0.6 0.7 0.7 0.7 0.8 0.9
 #>  .. $ n_indicators       : int  1 1 1 1 1 1 1 1
-#>  .. $ expected_indicators: int  1 1 1 2 1 1 1 2
-#>  .. $ completeness       : num  1 1 1 0.5 1 1 1 0.5
-#>  @ components:List of 2
+#>  .. $ expected_indicators: int  1 1 2 1 1 1 2 1
+#>  .. $ completeness       : num  1 1 0.5 1 1 1 0.5 1
+#>  @ components: List of 2
 #>  .. $ mapping       :'data.frame':   15 obs. of  3 variables:
 #>  ..  ..$ indicator  : chr [1:15] "respiration" "respiration" "microbial_biomass_c" "microbial_biomass_n" ...
 #>  ..  ..$ biofunction: chr [1:15] "microbial_activity" "carbon_cycling" "microbial_biomass" "microbial_biomass" ...
@@ -1340,9 +1392,9 @@ soilhealth_biofunction(sc)
 #>  ..  ..$ weight     : num [1:8] 1 1 1 1 1 1 1 1
 #>  @ method    : chr "biofunction"
 #>  @ unit      : chr "score_0_1"
-#>  @ metadata  :List of 7
-#>  .. $ package_version                : chr "1.0.0"
-#>  .. $ created                        : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 7
+#>  .. $ package_version                : chr "1.2.0"
+#>  .. $ created                        : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                         : chr "biology_biofunction"
 #>  .. $ provenance_version             : int 1
 #>  .. $ id_col                         : chr "sample_id"
@@ -1350,18 +1402,18 @@ soilhealth_biofunction(sc)
 #>  .. $ raw_measurements_not_aggregated: logi TRUE
 soilhealth_biofunction(sc, id_col = "sample_id")
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  6 obs. of  3 variables:
+#>  @ data      : 'data.frame': 6 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S1" "S2" ...
 #>  .. $ indicator: chr  "respiration" "microbial_biomass_c" "beta_glucosidase" "respiration" ...
 #>  .. $ score    : num  0.5 0.6 0.7 0.7 0.8 0.9
-#>  @ estimates :'data.frame':  8 obs. of  6 variables:
+#>  @ estimates : 'data.frame': 8 obs. of  6 variables:
 #>  .. $ sample_id          : chr  "S1" "S1" "S1" "S1" ...
-#>  .. $ biofunction        : chr  "carbon_acquisition" "carbon_cycling" "microbial_activity" "microbial_biomass" ...
-#>  .. $ biofunction_score  : num  0.7 0.5 0.5 0.6 0.9 0.7 0.7 0.8
+#>  .. $ biofunction        : chr  "microbial_activity" "carbon_cycling" "microbial_biomass" "carbon_acquisition" ...
+#>  .. $ biofunction_score  : num  0.5 0.5 0.6 0.7 0.7 0.7 0.8 0.9
 #>  .. $ n_indicators       : int  1 1 1 1 1 1 1 1
-#>  .. $ expected_indicators: int  1 1 1 2 1 1 1 2
-#>  .. $ completeness       : num  1 1 1 0.5 1 1 1 0.5
-#>  @ components:List of 2
+#>  .. $ expected_indicators: int  1 1 2 1 1 1 2 1
+#>  .. $ completeness       : num  1 1 0.5 1 1 1 0.5 1
+#>  @ components: List of 2
 #>  .. $ mapping       :'data.frame':   15 obs. of  3 variables:
 #>  ..  ..$ indicator  : chr [1:15] "respiration" "respiration" "microbial_biomass_c" "microbial_biomass_n" ...
 #>  ..  ..$ biofunction: chr [1:15] "microbial_activity" "carbon_cycling" "microbial_biomass" "microbial_biomass" ...
@@ -1374,9 +1426,9 @@ soilhealth_biofunction(sc, id_col = "sample_id")
 #>  ..  ..$ weight     : num [1:8] 1 1 1 1 1 1 1 1
 #>  @ method    : chr "biofunction"
 #>  @ unit      : chr "score_0_1"
-#>  @ metadata  :List of 7
-#>  .. $ package_version                : chr "1.0.0"
-#>  .. $ created                        : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 7
+#>  .. $ package_version                : chr "1.2.0"
+#>  .. $ created                        : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                         : chr "biology_biofunction"
 #>  .. $ provenance_version             : int 1
 #>  .. $ id_col                         : chr "sample_id"
@@ -1386,18 +1438,18 @@ bm <- data.frame(indicator = c("respiration", "microbial_biomass_c"),
   biofunction = c("activity", "biomass"), weight = c(1, 2))
 soilhealth_biofunction(subset(sc, indicator != "beta_glucosidase"), mapping = bm)
 #> <agriSoilHealth::SoilHealthBiology>
-#>  @ data      :'data.frame':  4 obs. of  3 variables:
+#>  @ data      : 'data.frame': 4 obs. of  3 variables:
 #>  .. $ sample_id: chr  "S1" "S1" "S2" "S2"
 #>  .. $ indicator: chr  "respiration" "microbial_biomass_c" "respiration" "microbial_biomass_c"
 #>  .. $ score    : num  0.5 0.6 0.7 0.8
-#>  @ estimates :'data.frame':  4 obs. of  6 variables:
+#>  @ estimates : 'data.frame': 4 obs. of  6 variables:
 #>  .. $ sample_id          : chr  "S1" "S1" "S2" "S2"
 #>  .. $ biofunction        : chr  "activity" "biomass" "activity" "biomass"
 #>  .. $ biofunction_score  : num  0.5 0.6 0.7 0.8
 #>  .. $ n_indicators       : int  1 1 1 1
 #>  .. $ expected_indicators: int  1 1 1 1
 #>  .. $ completeness       : num  1 1 1 1
-#>  @ components:List of 2
+#>  @ components: List of 2
 #>  .. $ mapping       :'data.frame':   2 obs. of  3 variables:
 #>  ..  ..$ indicator  : chr [1:2] "respiration" "microbial_biomass_c"
 #>  ..  ..$ biofunction: chr [1:2] "activity" "biomass"
@@ -1410,9 +1462,9 @@ soilhealth_biofunction(subset(sc, indicator != "beta_glucosidase"), mapping = bm
 #>  ..  ..$ weight     : num [1:4] 1 1 2 2
 #>  @ method    : chr "biofunction"
 #>  @ unit      : chr "score_0_1"
-#>  @ metadata  :List of 7
-#>  .. $ package_version                : chr "1.0.0"
-#>  .. $ created                        : chr "2026-09-03 04:37:01 UTC"
+#>  @ metadata  : List of 7
+#>  .. $ package_version                : chr "1.2.0"
+#>  .. $ created                        : chr "2026-12-23 03:01:52 UTC"
 #>  .. $ source                         : chr "biology_biofunction"
 #>  .. $ provenance_version             : int 1
 #>  .. $ id_col                         : chr "sample_id"

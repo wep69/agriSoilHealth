@@ -66,10 +66,10 @@ s <- soilhealth_spatial(
 )
 s@metadata
 #> $package_version
-#> [1] "1.0.0"
+#> [1] "1.2.0"
 #> 
 #> $created
-#> [1] "2026-09-03 04:37:44 UTC"
+#> [1] "2026-12-23 03:02:50 UTC"
 #> 
 #> $source
 #> [1] "spatial_analysis"
@@ -171,16 +171,22 @@ one defensible direction instead of silently averaging directions.
 ``` r
 
 vm <- soilhealth_spatial_model(vg, model = "Exp")
-#> Warning in gstat::fit.variogram(x@variogram, model = initial, fit.method =
-#> fit_method): No convergence after 200 iterations: try different initial values?
+#> Warning: Variogram model fitting did not converge (model = Exp, fit_method = 7;
+#> gstat reported: No convergence after 200 iterations: try different initial
+#> values?). The fitted parameters may be unreliable -- a common cause is a sill
+#> not reached within the cutoff or an unmodelled trend. Inspect the empirical
+#> variogram, consider a larger cutoff, a trend formula, another model or
+#> fit_method, or supply nugget/psill/range starting values. Status recorded in
+#> metadata$variogram_fit_status = "no_convergence".
 vm@model
-#>   model       psill    range
-#> 1   Nug 0.001247674   0.0000
-#> 2   Exp 0.065384109 990.2393
+#>   model        psill    range
+#> 1   Nug 0.0004346009    0.000
+#> 2   Exp 0.0879774978 1228.274
 vm@diagnostics
-#>         metric        value
-#> 1      fit_sse 3.785428e-06
-#> 2 singular_fit 0.000000e+00
+#>          metric        value
+#> 1       fit_sse 1.789398e-06
+#> 2  singular_fit 0.000000e+00
+#> 3 fit_converged 0.000000e+00
 ```
 
 The current API supports spherical, exponential, Gaussian, and Matern
@@ -202,12 +208,12 @@ head(kr@predictions[c("prediction", "prediction_variance", "prediction_se")])
 #> Bounding box:  xmin: 200010 ymin: 9230010 xmax: 200110 ymax: 9230010
 #> Projected CRS: SIRGAS 2000 / UTM zone 25S
 #>   prediction prediction_variance prediction_se               geometry
-#> 1  0.3973142         0.002270322    0.04764790 POINT (200010 9230010)
-#> 2  0.4141522         0.002258171    0.04752022 POINT (200030 9230010)
-#> 3  0.4247799         0.002257921    0.04751759 POINT (200050 9230010)
-#> 4  0.4357844         0.002257789    0.04751620 POINT (200070 9230010)
-#> 5  0.4560055         0.002257771    0.04751600 POINT (200090 9230010)
-#> 6  0.4873096         0.002257789    0.04751620 POINT (200110 9230010)
+#> 1  0.3970282         0.001344180    0.03666306 POINT (200010 9230010)
+#> 2  0.4156817         0.001343760    0.03665733 POINT (200030 9230010)
+#> 3  0.4252345         0.001343229    0.03665009 POINT (200050 9230010)
+#> 4  0.4348402         0.001343162    0.03664917 POINT (200070 9230010)
+#> 5  0.4546299         0.001343152    0.03664904 POINT (200090 9230010)
+#> 6  0.4867123         0.001343162    0.03664917 POINT (200110 9230010)
 ```
 
 The prediction variance is retained at every grid point. It should be
@@ -220,12 +226,12 @@ inspected with the estimate rather than hidden from the final product.
 cv_loo <- soilhealth_spatial_cv(vm)
 cv_loo@diagnostics
 #>          metric         value
-#> 1          rmse  7.556708e-03
-#> 2           mae  5.874240e-03
-#> 3    mean_error -1.586805e-04
-#> 4 prediction_r2  9.955149e-01
-#> 5   mean_zscore -1.523656e-03
-#> 6    rms_zscore  1.479976e-01
+#> 1          rmse  5.332927e-03
+#> 2           mae  4.176314e-03
+#> 3    mean_error -1.487395e-04
+#> 4 prediction_r2  9.977374e-01
+#> 5   mean_zscore -1.740841e-03
+#> 6    rms_zscore  1.277064e-01
 #> 7   coverage_95  1.000000e+00
 #> 8   n_validated  1.000000e+02
 cv_loo@metadata$folding
@@ -273,10 +279,10 @@ names(map_obj@predictions)
 #> [1] "estimate"       "variance"       "standard_error"
 terra::global(map_obj@predictions$estimate, "mean", na.rm = TRUE)
 #>               mean
-#> estimate 0.5487582
+#> estimate 0.5490731
 terra::global(map_obj@predictions$standard_error, "mean", na.rm = TRUE)
-#>                      mean
-#> standard_error 0.04747275
+#>                    mean
+#> standard_error 0.036644
 ```
 
 The mapping function returns three raster layers together: estimate,

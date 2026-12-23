@@ -24,6 +24,22 @@ soilhealth_plan(x, design = NULL)
 
 A `SoilHealthPlan` object.
 
+## References
+
+Framework and method sources (SMAF, Cornell CASH, composite-indicator
+uncertainty analysis, and the positioning comparison with SQIpro and
+aqp) are documented with URLs in the shipped reference notes.
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_data](https://wep69.github.io/agriSoilHealth/reference/soilhealth_data.md),
+[soilhealth_design](https://wep69.github.io/agriSoilHealth/reference/soilhealth_design.md),
+[soilhealth_validate](https://wep69.github.io/agriSoilHealth/reference/soilhealth_validate.md)
+
 ## Examples
 
 ``` r
@@ -53,7 +69,7 @@ p@recommendations
 #> [18] "Interpret soilhealth_drivers() as diagnostic attribution and limiting pressure, never as causal effect decomposition."                                                            
 #> [19] "Use soilhealth_provenance() and soilhealth_export() when moving results into manuscripts, external workflows, or other packages."                                                 
 #> [20] "Generate soilhealth_report() or soilhealth_dashboard() only from an auditable SoilHealthDiagnosis object so component profiles and provenance remain visible."                    
-#> [21] "For publication or audit, archive final typed objects, session information, random seeds, scoring/reference definitions, and the checksum of the validated 1.0.0 tarball."        
+#> [21] "For publication or audit, archive final typed objects, session information, random seeds, scoring/reference definitions, and the checksum of the validated 1.2.0 tarball."        
 
 p2 <- soilhealth_plan(x)
 p2@warnings

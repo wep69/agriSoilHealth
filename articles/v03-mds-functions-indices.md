@@ -276,13 +276,13 @@ head(idx_equal@index)
 #> 4 simulated_tropical_soil clay_loam maize    CoverCrop         0           10
 #> 5 simulated_tropical_soil clay_loam maize      Compost         0           10
 #> 6 simulated_tropical_soil clay_loam maize      Compost         0           10
-#>   depth_unit
-#> 1         cm
-#> 2         cm
-#> 3         cm
-#> 4         cm
-#> 5         cm
-#> 6         cm
+#>   depth_unit index_status
+#> 1         cm           ok
+#> 2         cm           ok
+#> 3         cm           ok
+#> 4         cm           ok
+#> 5         cm           ok
+#> 6         cm           ok
 ```
 
 Data-driven weighting methods are also available, but their
@@ -334,13 +334,13 @@ head(idx_topsis@index)
 #> 4 simulated_tropical_soil clay_loam maize    CoverCrop         0           10
 #> 5 simulated_tropical_soil clay_loam maize      Compost         0           10
 #> 6 simulated_tropical_soil clay_loam maize      Compost         0           10
-#>   depth_unit
-#> 1         cm
-#> 2         cm
-#> 3         cm
-#> 4         cm
-#> 5         cm
-#> 6         cm
+#>   depth_unit index_status
+#> 1         cm           ok
+#> 2         cm           ok
+#> 3         cm           ok
+#> 4         cm           ok
+#> 5         cm           ok
+#> 6         cm           ok
 ```
 
 ## Function-level synthesis
@@ -373,13 +373,13 @@ head(idx_functions@index)
 #> 4 simulated_tropical_soil clay_loam maize    CoverCrop         0           10
 #> 5 simulated_tropical_soil clay_loam maize      Compost         0           10
 #> 6 simulated_tropical_soil clay_loam maize      Compost         0           10
-#>   depth_unit
-#> 1         cm
-#> 2         cm
-#> 3         cm
-#> 4         cm
-#> 5         cm
-#> 6         cm
+#>   depth_unit index_status
+#> 1         cm           ok
+#> 2         cm           ok
+#> 3         cm           ok
+#> 4         cm           ok
+#> 5         cm           ok
+#> 6         cm           ok
 ```
 
 For scientific reporting, the recommended order is indicator scores, MDS

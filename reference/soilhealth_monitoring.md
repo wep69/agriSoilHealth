@@ -1,10 +1,10 @@
 # Temporal monitoring and change detection for soil health
 
-Version 0.6.0 tools for explicit baselines, paired changes, unit-level
-trajectories, design-aware linear time trends, descriptive monitoring
-summaries, and minimum detectable mean change. Monitoring units and time
-columns must be declared explicitly, and duplicate unit-by-time
-observations are rejected.
+Tools for explicit baselines, paired changes, unit-level trajectories,
+design-aware linear time trends, descriptive monitoring summaries, and
+minimum detectable mean change. Monitoring units and time columns must
+be declared explicitly, and duplicate unit-by-time observations are
+rejected.
 
 ## Usage
 
@@ -37,7 +37,8 @@ soilhealth_mdc(x, value_col = NULL, unit_col, time_col,
   indicator = NULL, function_name = NULL, require_ok = TRUE,
   time_unit = c("native", "year", "occasion"), complete = TRUE,
   alpha = 0.05, power = 0.80,
-  direction = c("two.sided", "increase", "decrease"))
+  direction = c("two.sided", "increase", "decrease"),
+  planning_sd = NULL)
 
 soilhealth_change_classify(x,
   direction = c("higher_better", "lower_better", "neutral"))
@@ -145,6 +146,16 @@ soilhealth_monitor(x, value_col = NULL, unit_col, time_col,
   For `soilhealth_mdc()`, the alternative direction. For
   `soilhealth_change_classify()`, the scientific direction of benefit.
 
+- planning_sd:
+
+  Optional a priori planning standard deviation of within-unit
+  differences. When supplied, the MDC uses it
+  (`mdc_basis = "planning_sd"`); otherwise the observed sample standard
+  deviation is used and declared as descriptive post-hoc
+  (`mdc_basis = "posthoc_observed_sd"`). Zero-variance paired
+  differences give `status = "zero_variance"` and an `NA` MDC, never
+  zero.
+
 - conf:
 
   Confidence level for descriptive time-specific mean intervals.
@@ -164,6 +175,12 @@ provenance metadata.
 
 ## Details
 
+`soilhealth_change_classify()` is three-way: `*_exceeds_mdc`,
+`*_below_mdc_ci_excludes_zero` (positive evidence below the MDC whose
+confidence interval excludes zero), and `inconclusive_within_mdc`. Exact
+and constant unit trajectories are flagged through `status`
+(`perfect_linear_fit`/`constant_values`) instead of leaking warnings.
+
 `soilhealth_mdc()` estimates minimum detectable mean change for a paired
 design using
 [`stats::power.t.test()`](https://rdrr.io/r/stats/power.t.test.html) and
@@ -176,6 +193,22 @@ not replace a repeated-measures treatment-by-time model. For randomized
 experiments, causal interpretation must respect the experimental unit,
 randomization, blocking, repeated-measures structure, and
 treatment-by-time interaction.
+
+## References
+
+Cohen, J. (1988). *Statistical Power Analysis for the Behavioral
+Sciences* (2nd ed.). Lawrence Erlbaum. Paired detectable change uses the
+framework of
+[`stats::power.t.test()`](https://rdrr.io/r/stats/power.t.test.html).
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_inference](https://wep69.github.io/agriSoilHealth/reference/soilhealth_inference.md),
+[soilhealth_interpretation](https://wep69.github.io/agriSoilHealth/reference/soilhealth_interpretation.md)
 
 ## Examples
 
@@ -229,7 +262,59 @@ md@estimates
 #>   treatment n_pairs observed_mean_change sd_difference se_mean_change
 #> 1   Control       3           0.02666667   0.005773503    0.003333333
 #> 2     Cover       3           0.11000000   0.010000000    0.005773503
-#>        lower      upper minimum_detectable_mean_change power_message status
-#> 1 0.01232449 0.04100884                     0.01884198          <NA>     ok
-#> 2 0.08515862 0.13484138                     0.03263526          <NA>     ok
+#>             mdc_basis      lower      upper minimum_detectable_mean_change
+#> 1 posthoc_observed_sd 0.01232449 0.04100884                     0.01884198
+#> 2 posthoc_observed_sd 0.08515862 0.13484138                     0.03263526
+#>   power_message status
+#> 1          <NA>     ok
+#> 2          <NA>     ok
+
+
+# Baseline table, per-unit trajectories and three-way change classes.
+head(soilhealth_baseline(d, value_col = "shi", unit_col = "plot",
+  time_col = "year", group = "treatment",
+  baseline_time = 2022)@baseline)
+#>   plot treatment baseline_time baseline_value .baseline_time_numeric
+#> 1   P1   Control          2022           0.42                   2022
+#> 2   P2   Control          2022           0.44                   2022
+#> 3   P3   Control          2022           0.41                   2022
+#> 4   P4     Cover          2022           0.50                   2022
+#> 5   P5     Cover          2022           0.51                   2022
+#> 6   P6     Cover          2022           0.49                   2022
+head(soilhealth_trajectory(d, value_col = "shi", unit_col = "plot",
+  time_col = "year", group = "treatment")@estimates)
+#>   plot n_time treatment first_time last_time first_value last_value
+#> 1   P1      4   Control       2022      2025        0.42       0.45
+#> 2   P2      4   Control       2022      2025        0.44       0.46
+#> 3   P3      4   Control       2022      2025        0.41       0.44
+#> 4   P4      4     Cover       2022      2025        0.50       0.60
+#> 5   P5      4     Cover       2022      2025        0.51       0.62
+#> 6   P6      4     Cover       2022      2025        0.49       0.61
+#>   change_absolute slope r_squared             status
+#> 1            0.03 0.010 1.0000000 perfect_linear_fit
+#> 2            0.02 0.006 0.9000000                 ok
+#> 3            0.03 0.010 1.0000000 perfect_linear_fit
+#> 4            0.10 0.033 0.9945205                 ok
+#> 5            0.11 0.036 0.9969231                 ok
+#> 6            0.12 0.040 1.0000000 perfect_linear_fit
+soilhealth_change_classify(md)@estimates
+#>   treatment n_pairs observed_mean_change sd_difference se_mean_change
+#> 1   Control       3           0.02666667   0.005773503    0.003333333
+#> 2     Cover       3           0.11000000   0.010000000    0.005773503
+#>             mdc_basis      lower      upper minimum_detectable_mean_change
+#> 1 posthoc_observed_sd 0.01232449 0.04100884                     0.01884198
+#> 2 posthoc_observed_sd 0.08515862 0.13484138                     0.03263526
+#>   power_message status   change_classification
+#> 1          <NA>     ok improvement_exceeds_mdc
+#> 2          <NA>     ok improvement_exceeds_mdc
+
+# A linear trend needs independent units; repeated plots need the mixed
+# engine (optional nlme), so this example uses cross-sectional units.
+cs <- data.frame(unit = paste0("U", 1:12), year = rep(2022:2025, each = 3),
+  shi = seq(.4, .62, length.out = 12))
+soilhealth_trend(cs, value_col = "shi", unit_col = "unit",
+  time_col = "year", method = "lm")@estimates
+#>               term estimate   std_error df statistic      p_value
+#> 1      (Intercept)  -120.90 9.346147584 10 -12.93581 1.437436e-07
+#> 2 .sh_monitor_time     0.06 0.004618802 10  12.99038 1.381174e-07
 ```

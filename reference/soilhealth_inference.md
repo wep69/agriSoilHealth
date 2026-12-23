@@ -2,9 +2,9 @@
 
 Fits experimental models to individual soil health indicators, scored
 indicators, soil-function scores, or integrated indices while preserving
-the declared experimental unit. Version 0.4.0 separates fixed-effect,
-mixed, longitudinal, split-plot, and classical multivariate workflows
-rather than silently treating them as interchangeable analyses.
+the declared experimental unit. The layer separates fixed-effect, mixed,
+longitudinal, split-plot, and classical multivariate workflows rather
+than silently treating them as interchangeable analyses.
 
 ## Usage
 
@@ -33,12 +33,13 @@ soilhealth_anova(model, type = c("sequential", "marginal"),
   test = c("Pillai", "Wilks", "Hotelling-Lawley", "Roy"))
 
 soilhealth_compare(model, specs, by = NULL, pairwise = TRUE,
-  adjust = "tukey", ...)
+  adjust = "tukey", data = NULL, ...)
 
-soilhealth_contrast(model, specs, method, by = NULL, adjust = "none", ...)
+soilhealth_contrast(model, specs, method, by = NULL, adjust = "none",
+  data = NULL, ...)
 
 soilhealth_effect(model, specs, method = "pairwise", sigma = NULL,
-  edf = NULL, by = NULL, ...)
+  edf = NULL, by = NULL, data = NULL, ...)
 
 soilhealth_model_diagnostics(model)
 
@@ -177,6 +178,20 @@ soilhealth_multivariate(x, indicators = NULL, value_col = NULL,
 
   Multiplicity adjustment passed to `emmeans`.
 
+- data:
+
+  Data used to reconstruct the emmeans reference grid in
+  `soilhealth_compare()`, `soilhealth_contrast()`, and
+  `soilhealth_effect()`. Defaults to the analysis data stored in the
+  model object, which repeated-measures (nlme) fits require. Outputs
+  carry an `interaction_note` when a model interaction term is
+  significant, because marginal means average over the interacting
+  factor. For a single `specs` factor, means carry `n_units` and
+  pairwise contrasts/effects carry `n_units_a`/`n_units_b`: distinct
+  experimental units per level in the analysis data (the
+  repeated-measures subject when declared); rows are never counted as
+  units.
+
 - sigma:
 
   Residual scale used to standardize effects.
@@ -228,6 +243,22 @@ repeated, and split-plot models require the optional nlme package. The
 package does not select models based only on p-values and does not
 automatically label model assumptions as passed or failed.
 
+## References
+
+Framework and method sources (SMAF, Cornell CASH, composite-indicator
+uncertainty analysis, and the positioning comparison with SQIpro and
+aqp) are documented with URLs in the shipped reference notes.
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_design](https://wep69.github.io/agriSoilHealth/reference/soilhealth_design.md),
+[soilhealth_uncertainty](https://wep69.github.io/agriSoilHealth/reference/soilhealth_uncertainty.md),
+[soilhealth_interpretation](https://wep69.github.io/agriSoilHealth/reference/soilhealth_interpretation.md)
+
 ## Examples
 
 ``` r
@@ -246,24 +277,24 @@ soilhealth_anova(m)
 soilhealth_model_diagnostics(m)
 #> $metrics
 #>    n residual_mean residual_sd       rmse max_abs_standardized_residual
-#> 1 12  9.829535e-18  0.09923953 0.09501462                      2.104939
+#> 1 12  6.944541e-18  0.09923953 0.09501462                      2.104939
 #>   max_leverage max_cooks_distance
 #> 1          0.5          0.7384615
 #> 
 #> $observations
 #>      fitted      residual standardized_residual leverage cooks_distance
-#> 1  12.02500  7.500000e-02          7.893522e-01      0.5   1.038462e-01
-#> 2  13.87500  1.250000e-01          1.315587e+00      0.5   2.884615e-01
-#> 3  15.40000 -2.000000e-01         -2.104939e+00      0.5   7.384615e-01
-#> 4  11.89167 -9.166667e-02         -9.647638e-01      0.5   1.551282e-01
-#> 5  13.74167 -4.166667e-02         -4.385290e-01      0.5   3.205128e-02
-#> 6  15.26667  1.333333e-01          1.403293e+00      0.5   3.282051e-01
-#> 7  12.42500  7.500000e-02          7.893522e-01      0.5   1.038462e-01
-#> 8  14.27500 -7.500000e-02         -7.893522e-01      0.5   1.038462e-01
-#> 9  15.80000  1.797174e-15          1.891471e-14      0.5   5.962768e-29
-#> 10 12.05833 -5.833333e-02         -6.139406e-01      0.5   6.282051e-02
-#> 11 13.90833 -8.333333e-03         -8.770580e-02      0.5   1.282051e-03
-#> 12 15.43333  6.666667e-02          7.016464e-01      0.5   8.205128e-02
+#> 1  12.02500  7.500000e-02             0.7893522      0.5   1.038462e-01
+#> 2  13.87500  1.250000e-01             1.3155870      0.5   2.884615e-01
+#> 3  15.40000 -2.000000e-01            -2.1049392      0.5   7.384615e-01
+#> 4  11.89167 -9.166667e-02            -0.9647638      0.5   1.551282e-01
+#> 5  13.74167 -4.166667e-02            -0.4385290      0.5   3.205128e-02
+#> 6  15.26667  1.333333e-01             1.4032928      0.5   3.282051e-01
+#> 7  12.42500  7.500000e-02             0.7893522      0.5   1.038462e-01
+#> 8  14.27500 -7.500000e-02            -0.7893522      0.5   1.038462e-01
+#> 9  15.80000  1.474581e-15             0.0000000      0.5   4.014258e-29
+#> 10 12.05833 -5.833333e-02            -0.6139406      0.5   6.282051e-02
+#> 11 13.90833 -8.333333e-03            -0.0877058      0.5   1.282051e-03
+#> 12 15.43333  6.666667e-02             0.7016464      0.5   8.205128e-02
 #> 
 #> $notes
 #> [1] "No automatic assumption decision is made from these summaries."                                           
@@ -287,10 +318,10 @@ if (requireNamespace("emmeans", quietly = TRUE)) {
 #>  Control - Cover     -13.76786 4.036849  6 -23.64567 -3.890041
 #>  Control - Organic   -25.11703 7.285061  6 -42.94294 -7.291131
 #>  Cover - Organic     -11.34918 3.351664  6 -19.55041 -3.147951
-#>  sigma_standardization edf_standardization
-#>               0.134371                   6
-#>               0.134371                   6
-#>               0.134371                   6
+#>  sigma_standardization edf_standardization interaction_note n_units_a n_units_b
+#>               0.134371                   6 NA                       4         4
+#>               0.134371                   6 NA                       4         4
+#>               0.134371                   6 NA                       4         4
 #> 
 #> Results are averaged over the levels of: block 
 #> sigma used for effect sizes: 0.1344 
@@ -325,7 +356,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  @ fit          :List of 18
 #>  .. $ modelStruct :List of 1
 #>  ..  ..$ reStruct:List of 2
-#>  ..  .. ..$ whole_plot:'pdLogChol' with matrix num [1, 1] 3.46e-10
+#>  ..  .. ..$ whole_plot:'pdLogChol' with matrix num [1, 1] 3.38e-10
 #>  ..  .. .. ..- attr(*, "dimnames")=List of 2
 #>  ..  .. .. .. ..$ : chr "(Intercept)"
 #>  ..  .. .. .. ..$ : chr "(Intercept)"
@@ -370,7 +401,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  ..  .. .. ..- attr(*, "dimnames")=List of 2
 #>  ..  .. .. .. ..$ : chr [1:4] "A" "B" "C" "D"
 #>  ..  .. .. .. ..$ : chr "(Intercept)"
-#>  ..  .. ..$ whole_plot: num [1:8, 1] 6.09e-12 -3.85e-11 -6.66e-12 -4.08e-11 -5.86e-12 ...
+#>  ..  .. ..$ whole_plot: num [1:8, 1] 5.95e-12 -3.75e-11 -6.49e-12 -3.98e-11 -5.72e-12 ...
 #>  ..  .. .. ..- attr(*, "dimnames")=List of 2
 #>  ..  .. .. .. ..$ : chr [1:8] "A/1" "A/2" "B/1" "B/2" ...
 #>  ..  .. .. .. ..$ : chr "(Intercept)"
@@ -379,7 +410,13 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  ..  .. ..$ : chr [1:6] "(Intercept)" "whole_trtB" "sub_trtS2" "sub_trtS3" ...
 #>  ..  .. ..$ : chr [1:6] "(Intercept)" "whole_trtB" "sub_trtS2" "sub_trtS3" ...
 #>  .. $ sigma       : num 0.0969
-#>  .. $ apVar       : chr "Non-positive definite approximate variance-covariance"
+#>  .. $ apVar       : num [1:3, 1:3] 1.00e+05 1.69 1.95e-01 1.69 3.72e-01 ...
+#>  ..  ..- attr(*, "dimnames")=List of 2
+#>  ..  .. ..$ : chr [1:3] "reStruct.whole_plot" "reStruct.block" "lSigma"
+#>  ..  .. ..$ : chr [1:3] "reStruct.whole_plot" "reStruct.block" "lSigma"
+#>  ..  ..- attr(*, "Pars")= Named num [1:3] -13.24 -2.86 -2.33
+#>  ..  .. ..- attr(*, "names")= chr [1:3] "reStruct.whole_plot" "reStruct.block" "lSigma"
+#>  ..  ..- attr(*, "natural")= logi TRUE
 #>  .. $ logLik      : num 10.6
 #>  .. $ numIter     : NULL
 #>  .. $ groups      :'data.frame': 24 obs. of  2 variables:
@@ -396,7 +433,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  ..  .. ..- attr(*, "order")= int [1:3] 1 1 2
 #>  ..  .. ..- attr(*, "intercept")= int 1
 #>  ..  .. ..- attr(*, "response")= int 1
-#>  ..  .. ..- attr(*, ".Environment")=<environment: 0x55e95c8900e8> 
+#>  ..  .. ..- attr(*, ".Environment")=<environment: 0x560cb419c320> 
 #>  ..  .. ..- attr(*, "predvars")= language list(value, whole_trt, sub_trt)
 #>  ..  .. ..- attr(*, "dataClasses")= Named chr [1:3] "numeric" "factor" "factor"
 #>  ..  .. .. ..- attr(*, "names")= chr [1:3] "value" "whole_trt" "sub_trt"
@@ -420,7 +457,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  ..  .. ..$ whole_trt        : int 2
 #>  ..  .. ..$ sub_trt          : int [1:2] 3 4
 #>  ..  .. ..$ whole_trt:sub_trt: int [1:2] 5 6
-#>  ..  ..- attr(*, "varFixFact")= num [1:6, 1:6] -0.0348 -0.0198 0.014 0.0242 0.014 ...
+#>  ..  ..- attr(*, "varFixFact")= num [1:6, 1:6] -0.0348 -0.0198 -0.014 -0.0242 -0.014 ...
 #>  .. $ na.action   : NULL
 #>  .. $ data        :'data.frame': 24 obs. of  8 variables:
 #>  ..  ..$ block     : Factor w/ 4 levels "A","B","C","D": 1 2 3 4 1 2 3 4 1 2 ...
@@ -439,7 +476,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  ..  .. .. ..$ whole_plot: chr [1:2] "whole_plot=1" "whole_plot=2"
 #>  ..  .. .. ..$ subplot   : chr [1:3] "subplot=1" "subplot=2" "subplot=3"
 #>  .. - attr(*, "class")= chr "lme"
-#>  @ analysis_data:'data.frame':   24 obs. of  8 variables:
+#>  @ analysis_data: 'data.frame':  24 obs. of  8 variables:
 #>  .. $ block     : Factor w/ 4 levels "A","B","C","D": 1 2 3 4 1 2 3 4 1 2 ...
 #>  .. $ whole_plot: int  1 1 1 1 2 2 2 2 1 1 ...
 #>  .. $ subplot   : int  1 1 1 1 1 1 1 1 2 2 ...
@@ -460,15 +497,15 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  @ formula      : chr "value ~ whole_trt * sub_trt"
 #>  @ random       : chr "~1 | block/whole_plot"
 #>  @ correlation  : chr "nested_whole_plot"
-#>  @ anova        :'data.frame':   4 obs. of  5 variables:
+#>  @ anova        : 'data.frame':  4 obs. of  5 variables:
 #>  .. $ term   : chr  "(Intercept)" "whole_trt" "sub_trt" "whole_trt:sub_trt"
 #>  .. $ numDF  : int  1 1 2 2
 #>  .. $ denDF  : num  12 3 12 12
 #>  .. $ F-value: num  124971.4 637.7 192.5 14.9
 #>  .. $ p-value: num  0.00 1.36e-04 7.64e-10 5.53e-04
-#>  @ metadata     :List of 12
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
+#>  @ metadata     : List of 12
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:54 UTC"
 #>  .. $ source            : chr "splitplot_model"
 #>  .. $ provenance_version: int 1
 #>  .. $ design            : list()

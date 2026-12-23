@@ -1,5 +1,12 @@
 # agriSoilHealth 0.6.0 release summary
 
+> **Historical record (marked 2026-12-22).** This document describes the
+> construction of that version as it stood then. Counts, versions and
+> validation claims below are not the current state of the package (135
+> exports, 12 vignettes, development version in `DESCRIPTION`); see
+> `RELEASE_STATUS.md` for the executed current numbers. Kept for
+> provenance; excluded from the built tarball.
+
 ## Scientific milestone
 
 Version 0.6.0 completes the first temporal-monitoring layer of

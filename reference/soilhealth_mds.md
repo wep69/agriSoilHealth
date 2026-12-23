@@ -143,6 +143,26 @@ Bootstrap stability resamples sampling units and quantifies selection
 frequency; it is not full uncertainty propagation for the final soil
 health index.
 
+## References
+
+Soil Management Assessment Framework (SMAF) literature: indicator
+selection, non-linear scoring curves adjusted by site factors, and
+integration into an index; reviewed in the reference notes shipped with
+the package.
+
+OECD and Joint Research Centre (2008). *Handbook on Constructing
+Composite Indicators: Methodology and User Guide*. OECD Publishing.
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_functions](https://wep69.github.io/agriSoilHealth/reference/soilhealth_functions.md),
+[soilhealth_index](https://wep69.github.io/agriSoilHealth/reference/soilhealth_index.md),
+[soilhealth_uncertainty](https://wep69.github.io/agriSoilHealth/reference/soilhealth_uncertainty.md)
+
 ## Examples
 
 ``` r
@@ -189,26 +209,26 @@ soilhealth_redundancy(d, value_col = "score", threshold = 0.7)
 #> 
 soilhealth_mds_pca(d, value_col = "score")
 #> <agriSoilHealth::SoilHealthMDS>
-#>  @ selected   :'data.frame': 1 obs. of  2 variables:
-#>  .. $ indicator : chr "respiration"
+#>  @ selected   : 'data.frame':    1 obs. of  2 variables:
+#>  .. $ indicator : chr "aggregate_stability"
 #>  .. $ importance: num 0.577
-#>  @ candidates :'data.frame': 3 obs. of  4 variables:
-#>  .. $ indicator : chr  "respiration" "soc" "aggregate_stability"
+#>  @ candidates : 'data.frame':    3 obs. of  4 variables:
+#>  .. $ indicator : chr  "aggregate_stability" "respiration" "soc"
 #>  .. $ importance: num  0.577 0.577 0.577
 #>  .. $ candidate : logi  TRUE TRUE TRUE
 #>  .. $ selected  : logi  TRUE FALSE FALSE
 #>  @ method     : chr "pca"
-#>  @ stability  :'data.frame': 0 obs. of  0 variables
-#>  @ diagnostics:List of 10
-#>  .. $ eigenvalues        : num [1:3] 3.00 2.19e-31 1.07e-32
-#>  .. $ variance_explained : num [1:3] 1.00 7.29e-32 3.56e-33
+#>  @ stability  : 'data.frame':    0 obs. of  0 variables
+#>  @ diagnostics: List of 10
+#>  .. $ eigenvalues        : num [1:3] 3.00 1.55e-31 3.94e-33
+#>  .. $ variance_explained : num [1:3] 1.00 5.18e-32 1.31e-33
 #>  .. $ cumulative_variance: num [1:3] 1 1 1
 #>  .. $ retained_components: int 1
 #>  .. $ pc_candidates      :List of 1
 #>  ..  ..$ PC1: chr [1:3] "aggregate_stability" "respiration" "soc"
 #>  .. $ removed_redundancy :'data.frame':  2 obs. of  4 variables:
-#>  ..  ..$ indicator      : chr [1:2] "aggregate_stability" "soc"
-#>  ..  ..$ retained       : chr [1:2] "respiration" "respiration"
+#>  ..  ..$ indicator      : chr [1:2] "respiration" "soc"
+#>  ..  ..$ retained       : chr [1:2] "aggregate_stability" "aggregate_stability"
 #>  ..  ..$ abs_correlation: num [1:2] 1 1
 #>  ..  ..$ reason         : chr [1:2] "redundant_candidate" "redundant_candidate"
 #>  .. $ correlation        : num [1:3, 1:3] 1 -1 1 -1 1 -1 1 -1 1
@@ -227,9 +247,9 @@ soilhealth_mds_pca(d, value_col = "score")
 #>  ..  ..$ duplicate       : chr "error"
 #>  ..  ..$ id_col          : chr "sample_id"
 #>  ..  ..$ value_col       : chr "score"
-#>  @ metadata   :List of 4
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:04 UTC"
+#>  @ metadata   : List of 4
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:55 UTC"
 #>  .. $ source            : chr "mds_pca"
 #>  .. $ provenance_version: int 1
 # Factor analysis requires a non-singular correlation matrix; the synthetic
@@ -239,19 +259,19 @@ set.seed(1)
 d_factor <- transform(d, score = score + rnorm(nrow(d), sd = 0.02))
 soilhealth_mds_factor(d_factor, value_col = "score", factors = 1)
 #> <agriSoilHealth::SoilHealthMDS>
-#>  @ selected   :'data.frame': 1 obs. of  3 variables:
+#>  @ selected   : 'data.frame':    1 obs. of  3 variables:
 #>  .. $ indicator      : chr "respiration"
 #>  .. $ communality    : num 0.995
 #>  .. $ max_abs_loading: num 0.998
-#>  @ candidates :'data.frame': 3 obs. of  5 variables:
+#>  @ candidates : 'data.frame':    3 obs. of  5 variables:
 #>  .. $ indicator      : chr  "respiration" "soc" "aggregate_stability"
 #>  .. $ communality    : num  0.995 0.995 0.978
 #>  .. $ max_abs_loading: num  0.998 0.999 0.989
 #>  .. $ candidate      : logi  TRUE TRUE TRUE
 #>  .. $ selected       : logi  TRUE FALSE FALSE
 #>  @ method     : chr "factor"
-#>  @ stability  :'data.frame': 0 obs. of  0 variables
-#>  @ diagnostics:List of 10
+#>  @ stability  : 'data.frame':    0 obs. of  0 variables
+#>  @ diagnostics: List of 10
 #>  .. $ factors           : int 1
 #>  .. $ rotation          : chr "varimax"
 #>  .. $ loadings          : 'loadings' num [1:3, 1] 0.989 -0.998 0.999
@@ -280,24 +300,24 @@ soilhealth_mds_factor(d_factor, value_col = "score", factors = 1)
 #>  ..  ..$ duplicate       : chr "error"
 #>  ..  ..$ id_col          : chr "sample_id"
 #>  ..  ..$ value_col       : chr "score"
-#>  @ metadata   :List of 4
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:04 UTC"
+#>  @ metadata   : List of 4
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:55 UTC"
 #>  .. $ source            : chr "mds_factor"
 #>  .. $ provenance_version: int 1
 soilhealth_mds_cluster(d, value_col = "score", corr_threshold = 0.7)
 #> <agriSoilHealth::SoilHealthMDS>
-#>  @ selected   :'data.frame': 1 obs. of  3 variables:
+#>  @ selected   : 'data.frame':    1 obs. of  3 variables:
 #>  .. $ indicator : chr "aggregate_stability"
 #>  .. $ importance: num 1
 #>  .. $ cluster   : int 1
-#>  @ candidates :'data.frame': 3 obs. of  3 variables:
+#>  @ candidates : 'data.frame':    3 obs. of  3 variables:
 #>  .. $ indicator: chr  "aggregate_stability" "respiration" "soc"
 #>  .. $ cluster  : int  1 1 1
 #>  .. $ selected : logi  TRUE FALSE FALSE
 #>  @ method     : chr "cluster"
-#>  @ stability  :'data.frame': 0 obs. of  0 variables
-#>  @ diagnostics:List of 7
+#>  @ stability  : 'data.frame':    0 obs. of  0 variables
+#>  @ diagnostics: List of 7
 #>  .. $ correlation       : num [1:3, 1:3] 1 -1 1 -1 1 -1 1 -1 1
 #>  ..  ..- attr(*, "dimnames")=List of 2
 #>  ..  .. ..$ : chr [1:3] "aggregate_stability" "respiration" "soc"
@@ -317,33 +337,33 @@ soilhealth_mds_cluster(d, value_col = "score", corr_threshold = 0.7)
 #>  .. $ correlation_method: chr "spearman"
 #>  .. $ id_col            : chr "sample_id"
 #>  .. $ value_col         : chr "score"
-#>  @ metadata   :List of 4
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:04 UTC"
+#>  @ metadata   : List of 4
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:55 UTC"
 #>  .. $ source            : chr "mds_cluster"
 #>  .. $ provenance_version: int 1
 soilhealth_mds(d, method = "pca", value_col = "score")
 #> <agriSoilHealth::SoilHealthMDS>
-#>  @ selected   :'data.frame': 1 obs. of  2 variables:
-#>  .. $ indicator : chr "respiration"
+#>  @ selected   : 'data.frame':    1 obs. of  2 variables:
+#>  .. $ indicator : chr "aggregate_stability"
 #>  .. $ importance: num 0.577
-#>  @ candidates :'data.frame': 3 obs. of  4 variables:
-#>  .. $ indicator : chr  "respiration" "soc" "aggregate_stability"
+#>  @ candidates : 'data.frame':    3 obs. of  4 variables:
+#>  .. $ indicator : chr  "aggregate_stability" "respiration" "soc"
 #>  .. $ importance: num  0.577 0.577 0.577
 #>  .. $ candidate : logi  TRUE TRUE TRUE
 #>  .. $ selected  : logi  TRUE FALSE FALSE
 #>  @ method     : chr "pca"
-#>  @ stability  :'data.frame': 0 obs. of  0 variables
-#>  @ diagnostics:List of 10
-#>  .. $ eigenvalues        : num [1:3] 3.00 2.19e-31 1.07e-32
-#>  .. $ variance_explained : num [1:3] 1.00 7.29e-32 3.56e-33
+#>  @ stability  : 'data.frame':    0 obs. of  0 variables
+#>  @ diagnostics: List of 10
+#>  .. $ eigenvalues        : num [1:3] 3.00 1.55e-31 3.94e-33
+#>  .. $ variance_explained : num [1:3] 1.00 5.18e-32 1.31e-33
 #>  .. $ cumulative_variance: num [1:3] 1 1 1
 #>  .. $ retained_components: int 1
 #>  .. $ pc_candidates      :List of 1
 #>  ..  ..$ PC1: chr [1:3] "aggregate_stability" "respiration" "soc"
 #>  .. $ removed_redundancy :'data.frame':  2 obs. of  4 variables:
-#>  ..  ..$ indicator      : chr [1:2] "aggregate_stability" "soc"
-#>  ..  ..$ retained       : chr [1:2] "respiration" "respiration"
+#>  ..  ..$ indicator      : chr [1:2] "respiration" "soc"
+#>  ..  ..$ retained       : chr [1:2] "aggregate_stability" "aggregate_stability"
 #>  ..  ..$ abs_correlation: num [1:2] 1 1
 #>  ..  ..$ reason         : chr [1:2] "redundant_candidate" "redundant_candidate"
 #>  .. $ correlation        : num [1:3, 1:3] 1 -1 1 -1 1 -1 1 -1 1
@@ -362,9 +382,9 @@ soilhealth_mds(d, method = "pca", value_col = "score")
 #>  ..  ..$ duplicate       : chr "error"
 #>  ..  ..$ id_col          : chr "sample_id"
 #>  ..  ..$ value_col       : chr "score"
-#>  @ metadata   :List of 4
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:04 UTC"
+#>  @ metadata   : List of 4
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:55 UTC"
 #>  .. $ source            : chr "mds_pca"
 #>  .. $ provenance_version: int 1
 soilhealth_mds_stability(d, B = 20, method = "cluster", value_col = "score")
@@ -381,7 +401,7 @@ b <- soilhealth_mds_cluster(d, value_col = "score")
 soilhealth_mds_compare(pca = a, cluster = b)
 #> $selections
 #> $selections$pca
-#> [1] "respiration"
+#> [1] "aggregate_stability"
 #> 
 #> $selections$cluster
 #> [1] "aggregate_stability"
@@ -389,6 +409,6 @@ soilhealth_mds_compare(pca = a, cluster = b)
 #> 
 #> $pairwise
 #>   method1 method2 n1 n2 intersection union jaccard
-#> 1     pca cluster  1  1            0     2       0
+#> 1     pca cluster  1  1            1     1       1
 #> 
 ```

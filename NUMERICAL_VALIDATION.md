@@ -1,7 +1,10 @@
-# Numerical validation controls for agriSoilHealth 1.0.0
+# Numerical validation controls for agriSoilHealth
 
-The stable release must be checked against deterministic numerical
-identities in addition to unit tests.
+Updated 2026-12-22. Repository process document; excluded from the
+tarball. A release must be checked against deterministic numerical
+identities in addition to unit tests. The deterministic controls below
+originate in the 1.0.0 consolidation and remain in force; the executed
+calibration controls after them were added in the development cycle.
 
 ## Core conversion controls
 
@@ -92,3 +95,22 @@ numeric tolerance of `1e-6`. Exact file identity remains the
 responsibility of the SHA-256 dataset manifest. A mismatch is a
 release-blocking event until the generator, frozen data, and manifest
 are reconciled deliberately.
+
+## Executed calibration controls (development cycle, 2026-12-22)
+
+These are simulation results with known truth, declared in the help
+pages, vignettes and NEWS. They are controls on honesty of labelling,
+not promises:
+
+- Studentized bootstrap interval: roughly 92-96% coverage at nominal 95%
+  across Beta/Normal scenarios at 4-10 units per group; percentile
+  intervals undercovered (about 80-90%).
+- Bayesian HDI at alpha = 0.5 (2000 replicates, B = 999, Beta(2,5)):
+  difference coverage 88.0/94.2/96.8% and group-mean coverage
+  80.1/90.3/94.2% at n = 4/6/10 per group.
+- Two-sided `pd > 0.95` under the null: calibrated nominal rate 10% (5%
+  per tail); observed about 15.8-15.9% (n = 4), 8.8-10.3% (n = 6),
+  5.8-6.3% (n = 10).
+- Executed suites: VM PASS 886/FAIL 0/SKIP 14/WARN 0; Windows PC with
+  all Suggests PASS 953/FAIL 0/SKIP 0/WARN 5 (gstat variogram
+  non-convergence warnings on synthetic scenarios).

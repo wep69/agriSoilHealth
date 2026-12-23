@@ -77,6 +77,27 @@ soilhealth_function_map(registry = soilhealth_indicators())
 A `SoilHealthIndicator`, a registry data frame, an invisible updated
 registry, or a long indicator-function map, depending on the function.
 
+## References
+
+Soil Management Assessment Framework (SMAF) literature: indicator
+selection, non-linear scoring curves adjusted by site factors, and
+integration into an index; reviewed in the reference notes shipped with
+the package.
+
+Cornell Soil Health Program. *Comprehensive Assessment of Soil Health
+(CASH) manual and report materials*. Cornell University.
+<https://www.css.cornell.edu/extension/soil-health/report.pdf>
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_units](https://wep69.github.io/agriSoilHealth/reference/soilhealth_units.md),
+[soilhealth_scoring](https://wep69.github.io/agriSoilHealth/reference/soilhealth_scoring.md),
+[soilhealth_biology](https://wep69.github.io/agriSoilHealth/reference/soilhealth_biology.md)
+
 ## Examples
 
 ``` r

@@ -99,7 +99,7 @@ silently switching among sums-of-squares conventions.
 diag <- soilhealth_model_diagnostics(fit_2027)
 diag$metrics
 #>    n residual_mean residual_sd      rmse max_abs_standardized_residual
-#> 1 18  -4.77049e-18   0.0506055 0.0491797                      1.963739
+#> 1 18 -3.012237e-18   0.0506055 0.0491797                      1.963739
 #>   max_leverage max_cooks_distance
 #> 1    0.4444444          0.3856272
 tail(diag$observations)
@@ -130,6 +130,10 @@ if (requireNamespace("emmeans", quietly = TRUE)) {
 #>  Conventional - CoverCrop -1.908392 0.03809443 10 -50.096 <0.0001
 #>  Conventional - Organic   -3.280825 0.03809443 10 -86.123 <0.0001
 #>  CoverCrop - Organic      -1.372433 0.03809443 10 -36.027 <0.0001
+#>  interaction_note n_units_a n_units_b
+#>  NA                       6         6
+#>  NA                       6         6
+#>  NA                       6         6
 #> 
 #> Results are averaged over the levels of: block 
 #> P value adjustment: tukey method for comparing a family of 3 estimates
@@ -151,6 +155,8 @@ if (requireNamespace("emmeans", quietly = TRUE)) {
 }
 #>  contrast                estimate         SE df t.ratio p.value
 #>  managed_vs_conventional 2.594608 0.03299075 10  78.647 <0.0001
+#>  interaction_note n_units_a n_units_b
+#>  NA                      NA        NA
 #> 
 #> Results are averaged over the levels of: block
 ```
@@ -167,10 +173,10 @@ if (requireNamespace("emmeans", quietly = TRUE)) {
 #>  Conventional - CoverCrop   -28.92313  6.493129 10 -43.39073 -14.45554
 #>  Conventional - Organic     -49.72341 11.133473 10 -74.53033 -24.91649
 #>  CoverCrop - Organic        -20.80028  4.686780 10 -31.24307 -10.35748
-#>  sigma_standardization edf_standardization
-#>              0.0659815                  10
-#>              0.0659815                  10
-#>              0.0659815                  10
+#>  sigma_standardization edf_standardization interaction_note n_units_a n_units_b
+#>              0.0659815                  10 NA                       6         6
+#>              0.0659815                  10 NA                       6         6
+#>              0.0659815                  10 NA                       6         6
 #> 
 #> Results are averaged over the levels of: block 
 #> sigma used for effect sizes: 0.06598 
@@ -179,6 +185,63 @@ if (requireNamespace("emmeans", quietly = TRUE)) {
 
 Statistical significance and agronomic relevance remain separate
 interpretations.
+
+### Reading the contrasts: forest plot and interpretation table
+
+The same `cmp` object can be read against a declared practical
+threshold. Suppose, purely as a teaching declaration for this synthetic
+SOC example, that a difference smaller than `delta = 0.5` g kg-1 would
+not change a management decision. That value is an analyst choice, not a
+package default and not an agronomic recommendation. The forest plot
+draws each contrast and its interval against zero and the shaded ROPE
+band `[-0.5, 0.5]`; the interpretation table applies the declared rule
+to the whole interval.
+
+``` r
+
+if (requireNamespace("emmeans", quietly = TRUE) && exists("cmp")) {
+  soilhealth_plot_forest(
+    cmp, delta = 0.5,
+    main = "SOC contrasts in 2027 (teaching data)",
+    xlab = "SOC difference (g kg-1)"
+  )
+}
+```
+
+![](v04-experimental-inference_files/figure-html/forest-contrasts-1.png)
+
+``` r
+
+if (requireNamespace("emmeans", quietly = TRUE) && exists("cmp")) {
+  interp <- soilhealth_interpretation_table(cmp, delta = 0.5)
+  interp[, c("label", "estimate", "lower", "upper", "delta", "reading")]
+}
+#>                      label  estimate     lower     upper delta
+#> 1 Conventional - CoverCrop -1.908392 -1.993271 -1.823512   0.5
+#> 2   Conventional - Organic -3.280825 -3.365705 -3.195945   0.5
+#> 3      CoverCrop - Organic -1.372433 -1.457313 -1.287554   0.5
+#>             reading
+#> 1 below_minus_delta
+#> 2 below_minus_delta
+#> 3 below_minus_delta
+```
+
+What to look at: the sign follows the contrast order as written, so
+Conventional - CoverCrop = -1.908 g kg-1 with interval \[-1.993,
+-1.824\] means CoverCrop is higher by about 1.9 g kg-1 in these teaching
+data. All three intervals lie entirely below -0.5, so every reading is
+`below_minus_delta`: the differences exceed the declared 0.5 g kg-1
+practical threshold in the negative direction of each written contrast.
+The subtitle records the Tukey multiplicity adjustment carried by `cmp`;
+intervals derived from the supplied standard errors are declared as
+such.
+
+What not to conclude: a `below_minus_delta` reading is not proof of
+agronomic importance, because `delta` was declared for teaching and the
+data are synthetic. It is also not, by itself, causal evidence: that
+depends on the experimental design and on whether the fitted model
+matches it. Do not read the ROPE band as a confidence interval, and do
+not replace the estimate and interval with the one-word reading.
 
 ## Mixed block model
 
@@ -243,10 +306,10 @@ if (requireNamespace("nlme", quietly = TRUE)) {
   soilhealth_anova(repeated_ar1, type = "marginal")
 }
 #>             term numDF denDF     F-value      p-value
-#> 1    (Intercept)     1    45 15637.81687 0.000000e+00
-#> 2      treatment     2    15    94.32512 3.191888e-09
+#> 1    (Intercept)     1    45 15637.81668 0.000000e+00
+#> 2      treatment     2    15    94.32511 3.191888e-09
 #> 3           time     3    45   155.98051 0.000000e+00
-#> 4 treatment:time     6    45  1098.64270 0.000000e+00
+#> 4 treatment:time     6    45  1098.64269 0.000000e+00
 ```
 
 AR(1) is not automatically better than compound symmetry. The selected
@@ -338,7 +401,7 @@ mv_fit <- soilhealth_multivariate(
 )
 soilhealth_anova(mv_fit, test = "Pillai")
 #>        term Df   Pillai  approx F num Df den Df       Pr(>F)
-#> 1 treatment  2 1.818059 49.963001      4     20 3.916514e-10
+#> 1 treatment  2 1.818059 49.962997      4     20 3.916516e-10
 #> 2     block  5 1.385696  4.511433     10     20 2.034808e-03
 #> 3 Residuals 10       NA        NA     NA     NA           NA
 ```

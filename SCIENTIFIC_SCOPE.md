@@ -1,6 +1,10 @@
 # Scientific scope and guardrails
 
-## Stable scope in version 1.0.0
+## Scope
+
+Updated 2026-12-22. Repository process document; excluded from the
+tarball; the user-facing scope and positioning statement is in the
+overview vignette and `inst/REFERENCE_NOTES.md`.
 
 The package supports soil-health studies in agricultural experiments,
 monitoring networks, farm comparisons, restoration studies, spatial
@@ -89,18 +93,26 @@ The package supports tropical and highly weathered soils but does not
 ship invented Brazilian scoring curves. Context-specific scoring
 parameters require verified provenance.
 
-## Outside the stable 1.0.0 core
+## Bayesian layer and remaining exclusions
 
-Bayesian posterior propagation, Bayesian spatial models, automated
-anisotropy selection, raw microbiome sequence processing,
-differential-abundance inference, microbial network inference, and
-remote-sensing fusion remain outside the stable 1.0.0 core. Reporting is
-implemented, but it remains downstream of the scientific analysis and
+A Bayesian layer is part of the package: a dependency-free Dirichlet
+Bayesian bootstrap core (default alpha = 0.5, Jeffreys prior, declared;
+alpha = 1 is the canonical Rubin bootstrap), Beta/Dirichlet posteriors
+for proportions and reference percentiles, a declared-source Monte Carlo
+decomposition, and an optional brms/Stan tier via Suggests (never an
+Import). Calibration is declared from executed simulation (difference
+HDI coverage 88.0/94.2/96.8% and group-mean 80.1/90.3/94.2% at n =
+4/6/10 per group; two-sided pd nominal 10% under the null); the
+studentized bootstrap remains the calibrated-interval tool. Bayesian
+spatial models, automated anisotropy selection, raw microbiome sequence
+processing, differential-abundance inference, microbial network
+inference, and remote-sensing fusion remain outside the core. Reporting
+is implemented, but it remains downstream of the scientific analysis and
 does not hide model selection, rescoring, or index construction.
 
 ## Integrated diagnosis and explainability policy
 
-Version 1.0.0 retains diagnosis as a downstream interpretation layer.
+Diagnosis is a downstream interpretation layer.
 [`soilhealth_diagnose()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_diagnosis.md)
 accepts bounded indicator, soil-function, or biological-function scores
 and retains their complete profile. It reports an overall condition only

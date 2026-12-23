@@ -119,6 +119,27 @@ first or set `harmonize = TRUE` when conversions are registered and
 scientifically appropriate. Reference strata below `min_n` remain
 visible but are marked ineligible for scoring.
 
+## References
+
+Cornell Soil Health Program. *Comprehensive Assessment of Soil Health
+(CASH) manual and report materials*. Cornell University.
+<https://www.css.cornell.edu/extension/soil-health/report.pdf>
+
+Soil Management Assessment Framework (SMAF) literature: indicator
+selection, non-linear scoring curves adjusted by site factors, and
+integration into an index; reviewed in the reference notes shipped with
+the package.
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_context](https://wep69.github.io/agriSoilHealth/reference/soilhealth_context.md),
+[soilhealth_scoring](https://wep69.github.io/agriSoilHealth/reference/soilhealth_scoring.md),
+[soilhealth_bayesian](https://wep69.github.io/agriSoilHealth/reference/soilhealth_bayesian.md)
+
 ## Examples
 
 ``` r

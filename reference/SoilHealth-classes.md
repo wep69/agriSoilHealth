@@ -120,15 +120,36 @@ such as
 and
 [`soilhealth_score()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_scoring.md)
 because those functions add package-level validation and provenance
-metadata. \`SoilHealthUncertainty\` is constructed by the version 0.5.0
-bootstrap, propagation, sensitivity, and ranking functions.
-\`SoilHealthMonitoring\` is constructed by the version 0.6.0 baseline,
-change, trajectory, trend, detectable-change, and monitoring functions.
-\`SoilHealthSpatial\` is constructed by the version 0.7.0 CRS-aware
-spatial diagnostics, variogram, kriging, cross-validation, hotspot, and
-mapping functions. \`SoilHealthBiology\` is constructed by the version
-0.8.0 biological and microbiological functions and always retains
-method-specific provenance.
+metadata. \`SoilHealthUncertainty\` is constructed by the bootstrap,
+propagation, sensitivity, and ranking functions.
+\`SoilHealthMonitoring\` is constructed by the baseline, change,
+trajectory, trend, detectable-change, and monitoring functions.
+\`SoilHealthSpatial\` is constructed by the CRS-aware spatial
+diagnostics, variogram, kriging, cross-validation, hotspot, and mapping
+functions. \`SoilHealthBiology\` is constructed by the biological and
+microbiological functions and always retains method-specific provenance.
+
+## Value
+
+S7 class constructors; see the layer topics in
+[`agriSoilHealth-package`](https://wep69.github.io/agriSoilHealth/reference/agriSoilHealth-package.md)
+for the functions that create and consume each class.
+
+## References
+
+Framework and method sources (SMAF, Cornell CASH, composite-indicator
+uncertainty analysis, and the positioning comparison with SQIpro and
+aqp) are documented with URLs in the shipped reference notes.
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_data](https://wep69.github.io/agriSoilHealth/reference/soilhealth_data.md),
+[soilhealth_diagnose](https://wep69.github.io/agriSoilHealth/reference/soilhealth_diagnosis.md),
+[soilhealth_report](https://wep69.github.io/agriSoilHealth/reference/soilhealth_reporting.md)
 
 ## Examples
 
@@ -141,10 +162,10 @@ S7::S7_inherits(x, SoilHealthData)
 #> [1] TRUE
 soilhealth_metadata(x)
 #> $package_version
-#> [1] "1.0.0"
+#> [1] "1.2.0"
 #> 
 #> $created
-#> [1] "2026-09-03 04:37:00 UTC"
+#> [1] "2026-12-23 03:01:48 UTC"
 #> 
 #> $source
 #> [1] "user"
@@ -167,10 +188,10 @@ S7::S7_inherits(ref, SoilHealthReference)
 #> [1] TRUE
 soilhealth_metadata(ref)
 #> $package_version
-#> [1] "1.0.0"
+#> [1] "1.2.0"
 #> 
 #> $created
-#> [1] "2026-09-03 04:37:00 UTC"
+#> [1] "2026-12-23 03:01:48 UTC"
 #> 
 #> $source
 #> [1] "reference"
@@ -199,10 +220,10 @@ S7::S7_inherits(sc, SoilHealthScores)
 #> [1] TRUE
 soilhealth_metadata(sc)
 #> $package_version
-#> [1] "1.0.0"
+#> [1] "1.2.0"
 #> 
 #> $created
-#> [1] "2026-09-03 04:37:00 UTC"
+#> [1] "2026-12-23 03:01:48 UTC"
 #> 
 #> $source
 #> [1] "scoring"

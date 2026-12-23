@@ -96,6 +96,26 @@ scores are therefore not assumed to be statistically independent.
 Multifunctionality is a descriptive summary and should be interpreted
 together with the complete function profile.
 
+## References
+
+OECD and Joint Research Centre (2008). *Handbook on Constructing
+Composite Indicators: Methodology and User Guide*. OECD Publishing.
+
+Soil Management Assessment Framework (SMAF) literature: indicator
+selection, non-linear scoring curves adjusted by site factors, and
+integration into an index; reviewed in the reference notes shipped with
+the package.
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_mds](https://wep69.github.io/agriSoilHealth/reference/soilhealth_mds.md),
+[soilhealth_index](https://wep69.github.io/agriSoilHealth/reference/soilhealth_index.md),
+[soilhealth_indicators](https://wep69.github.io/agriSoilHealth/reference/soilhealth_indicators.md)
+
 ## Examples
 
 ``` r
@@ -116,21 +136,21 @@ soilhealth_multifunction(f, threshold = 0.7)
 m <- soilhealth_function("carbon_support", c("soc", "respiration"), c(2, 1))
 soilhealth_function_score(d, mapping = m)
 #> <agriSoilHealth::SoilHealthFunctions>
-#>  @ scores  :'data.frame':    2 obs. of  5 variables:
+#>  @ scores  : 'data.frame':   2 obs. of  5 variables:
 #>  .. $ sample_id     : chr  "S1" "S2"
 #>  .. $ function_name : chr  "carbon_support" "carbon_support"
 #>  .. $ function_score: num  0.733 0.833
 #>  .. $ n_indicators  : int  2 2
 #>  .. $ indicators    : chr  "respiration;soc" "respiration;soc"
-#>  @ mapping :'data.frame':    2 obs. of  4 variables:
+#>  @ mapping : 'data.frame':   2 obs. of  4 variables:
 #>  .. $ function_name: chr  "carbon_support" "carbon_support"
 #>  .. $ indicator    : chr  "soc" "respiration"
 #>  .. $ weight       : num  0.667 0.333
 #>  .. $ description  : chr  "" ""
 #>  @ method  : chr "weighted_mean"
-#>  @ metadata:List of 7
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
+#>  @ metadata: List of 7
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:53 UTC"
 #>  .. $ source            : chr "soil_functions"
 #>  .. $ provenance_version: int 1
 #>  .. $ id_col            : chr "sample_id"

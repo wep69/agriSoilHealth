@@ -1,5 +1,13 @@
 # Static validation report for agriSoilHealth 1.0.0
 
+> **Historical record (marked 2026-12-22).** This document describes the
+> static validation of the 1.0.0 snapshot (999 checks, 122 exports, 11
+> vignettes; R was unavailable in that build environment) as it stood
+> then. Counts, versions and validation claims below are not the current
+> state of the package (135 exports, 12 vignettes, development version
+> in `DESCRIPTION`); see `RELEASE_STATUS.md` for the executed current
+> numbers. Kept for provenance; excluded from the built tarball.
+
 The consolidated 1.0.0 source snapshot was checked with
 `tools/validate_static.py` after the 0.1.0 through 0.9.0 APIs were
 merged into the stable release surface and after the 1.0.0

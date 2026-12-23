@@ -1,6 +1,6 @@
 # Package index
 
-## Package
+## Package and classes
 
 - [`agriSoilHealth-package`](https://wep69.github.io/agriSoilHealth/reference/agriSoilHealth-package.md)
   [`agriSoilHealth`](https://wep69.github.io/agriSoilHealth/reference/agriSoilHealth-package.md)
@@ -26,7 +26,7 @@
 - [`SoilHealthReport`](https://wep69.github.io/agriSoilHealth/reference/SoilHealthReport.md)
   : Soil Health Report and Export Artifact
 
-## Data and design
+## Data, design and validation
 
 - [`soilhealth_data()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_data.md)
   [`soilhealth_dictionary()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_data.md)
@@ -40,10 +40,18 @@
   [`soilhealth_convert()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_units.md)
   [`soilhealth_harmonize()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_units.md)
   : Dimension-Safe Unit Conversion and Harmonisation
+- [`soilhealth_validate()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_validate.md)
+  [`soilhealth_qc()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_validate.md)
+  : Validate Soil Health Data and Apply Conservative Quality Control
 - [`soilhealth_plan()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_plan.md)
   : Build a Design-Aware Soil Health Analysis Plan
+- [`soilhealth_indicator()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_indicators.md)
+  [`soilhealth_indicators()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_indicators.md)
+  [`soilhealth_register()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_indicators.md)
+  [`soilhealth_function_map()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_indicators.md)
+  : Soil Health Indicator Registry
 
-## Context and scoring
+## Context, reference and scoring
 
 - [`soilhealth_context()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_context.md)
   : Audit Soil Health Interpretation Context
@@ -63,7 +71,7 @@
   [`soilhealth_score_custom()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_scoring.md)
   : Transparent Indicator-Level Soil Health Scoring
 
-## MDS and functions
+## Minimum data set, functions and indices
 
 - [`soilhealth_screen()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_mds.md)
   [`soilhealth_redundancy()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_mds.md)
@@ -91,7 +99,7 @@
   [`soilhealth_index_compare()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_index.md)
   : Optional Integrated Soil Health Indices
 
-## Inference
+## Experimental inference
 
 - [`soilhealth_model()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_inference.md)
   [`soilhealth_mixed()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_inference.md)
@@ -105,7 +113,7 @@
   [`soilhealth_multivariate()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_inference.md)
   : Design-Aware Experimental Inference for Soil Health Outcomes
 
-## Uncertainty
+## Uncertainty and sensitivity
 
 - [`soilhealth_bootstrap()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_uncertainty.md)
   [`soilhealth_uncertainty()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_uncertainty.md)
@@ -118,7 +126,29 @@
   [`soilhealth_superiority()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_uncertainty.md)
   : Uncertainty propagation and sensitivity analysis for soil health
 
-## Monitoring
+## Bayesian layer
+
+- [`soilhealth_hdi()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_bayesian.md)
+  [`soilhealth_bayes_bootstrap()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_bayesian.md)
+  [`soilhealth_bayes_weights()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_bayesian.md)
+  [`soilhealth_bayes_percentile()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_bayesian.md)
+  [`soilhealth_bayes_proportion()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_bayesian.md)
+  [`soilhealth_uncertainty_sources()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_bayesian.md)
+  [`soilhealth_bayes()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_bayesian.md)
+  : Bayesian layer: Dirichlet core and optional brms model
+
+## Interpretation
+
+- [`soilhealth_plot_forest()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_interpretation.md)
+  [`soilhealth_plot_profile()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_interpretation.md)
+  [`soilhealth_plot_superiority()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_interpretation.md)
+  [`soilhealth_plot_heatmap()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_interpretation.md)
+  [`soilhealth_plot_trajectory()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_interpretation.md)
+  [`soilhealth_interpretation_table()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_interpretation.md)
+  : Interpretation Figures and Reading Tables for Estimates and
+  Differences
+
+## Temporal monitoring
 
 - [`soilhealth_baseline()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_monitoring.md)
   [`soilhealth_change()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_monitoring.md)
@@ -129,7 +159,7 @@
   [`soilhealth_monitor()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_monitoring.md)
   : Temporal monitoring and change detection for soil health
 
-## Spatial
+## Spatial analysis
 
 - [`soilhealth_spatial()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_spatial.md)
   [`soilhealth_spatial_autocorrelation()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_spatial.md)
@@ -142,7 +172,7 @@
   [`soilhealth_map()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_spatial.md)
   : Spatial Soil Health Diagnostics, Geostatistics, and Mapping
 
-## Biology
+## Biological and microbiological integration
 
 - [`soilhealth_biology()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_biology.md)
   [`soilhealth_respiration()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_biology.md)
@@ -169,14 +199,3 @@
   [`soilhealth_dashboard()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_reporting.md)
   [`soilhealth_export()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_reporting.md)
   : Reporting, Visualization, Provenance, and Interoperability
-
-## Indicators and validation
-
-- [`soilhealth_indicator()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_indicators.md)
-  [`soilhealth_indicators()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_indicators.md)
-  [`soilhealth_register()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_indicators.md)
-  [`soilhealth_function_map()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_indicators.md)
-  : Soil Health Indicator Registry
-- [`soilhealth_validate()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_validate.md)
-  [`soilhealth_qc()`](https://wep69.github.io/agriSoilHealth/reference/soilhealth_validate.md)
-  : Validate Soil Health Data and Apply Conservative Quality Control

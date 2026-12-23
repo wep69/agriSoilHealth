@@ -79,6 +79,22 @@ interpretation. Optional `composite_id` and `subsample_id` preserve
 sampling hierarchy. Depth selection never averages or extrapolates
 values to a new interval.
 
+## References
+
+Framework and method sources (SMAF, Cornell CASH, composite-indicator
+uncertainty analysis, and the positioning comparison with SQIpro and
+aqp) are documented with URLs in the shipped reference notes.
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_design](https://wep69.github.io/agriSoilHealth/reference/soilhealth_design.md),
+[soilhealth_validate](https://wep69.github.io/agriSoilHealth/reference/soilhealth_validate.md),
+[soilhealth_units](https://wep69.github.io/agriSoilHealth/reference/soilhealth_units.md)
+
 ## Examples
 
 ``` r
@@ -96,10 +112,10 @@ soilhealth_dictionary()[1:6, ]
 #> 6         unit character     TRUE           measurement unit
 soilhealth_metadata(x)
 #> $package_version
-#> [1] "1.0.0"
+#> [1] "1.2.0"
 #> 
 #> $created
-#> [1] "2026-09-03 04:37:02 UTC"
+#> [1] "2026-12-23 03:01:53 UTC"
 #> 
 #> $source
 #> [1] "user"

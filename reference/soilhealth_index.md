@@ -81,11 +81,31 @@ agreement summaries.
 
 ## Details
 
+Weights for unknown features are an error. A unit whose available
+features have zero total weight receives an `NA` index with
+`index_status = "zero_available_weight"` and a warning, never a silent
+`NaN`.
+
 PCA and entropy weights are descriptive data-driven weights. They do not
 encode agronomic importance. `soilhealth_index_fuzzy()` aggregates
 membership scores that were already created by a declared fuzzy scoring
 rule. TOPSIS is a relative synthesis over the observed alternatives and
 should be interpreted as such.
+
+## References
+
+OECD and Joint Research Centre (2008). *Handbook on Constructing
+Composite Indicators: Methodology and User Guide*. OECD Publishing.
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_functions](https://wep69.github.io/agriSoilHealth/reference/soilhealth_functions.md),
+[soilhealth_uncertainty](https://wep69.github.io/agriSoilHealth/reference/soilhealth_uncertainty.md),
+[soilhealth_bayesian](https://wep69.github.io/agriSoilHealth/reference/soilhealth_bayesian.md)
 
 ## Examples
 
@@ -106,18 +126,19 @@ soilhealth_weights(d, method = "entropy")
 #> 3                 soc 0.4929038 entropy indicator
 soilhealth_index(d)
 #> <agriSoilHealth::SoilHealthIndex>
-#>  @ index   :'data.frame':    6 obs. of  4 variables:
+#>  @ index   : 'data.frame':   6 obs. of  5 variables:
 #>  .. $ sample_id        : chr  "S1" "S2" "S3" "S4" ...
 #>  .. $ soil_health_index: num  0.3 0.41 0.52 0.63 0.74 0.85
 #>  .. $ n_features       : num  3 3 3 3 3 3
 #>  .. $ completeness     : num  1 1 1 1 1 1
+#>  .. $ index_status     : chr  "ok" "ok" "ok" "ok" ...
 #>  @ method  : chr "weighted_mean"
-#>  @ weights :'data.frame':    3 obs. of  2 variables:
+#>  @ weights : 'data.frame':   3 obs. of  2 variables:
 #>  .. $ feature: chr  "aggregate_stability" "respiration" "soc"
 #>  .. $ weight : num  0.333 0.333 0.333
-#>  @ metadata:List of 7
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
+#>  @ metadata: List of 7
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:54 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -125,18 +146,19 @@ soilhealth_index(d)
 #>  .. $ min_features      : int 2
 soilhealth_index_linear(d)
 #> <agriSoilHealth::SoilHealthIndex>
-#>  @ index   :'data.frame':    6 obs. of  4 variables:
+#>  @ index   : 'data.frame':   6 obs. of  5 variables:
 #>  .. $ sample_id        : chr  "S1" "S2" "S3" "S4" ...
 #>  .. $ soil_health_index: num  0.3 0.41 0.52 0.63 0.74 0.85
 #>  .. $ n_features       : num  3 3 3 3 3 3
 #>  .. $ completeness     : num  1 1 1 1 1 1
+#>  .. $ index_status     : chr  "ok" "ok" "ok" "ok" ...
 #>  @ method  : chr "weighted_mean"
-#>  @ weights :'data.frame':    3 obs. of  2 variables:
+#>  @ weights : 'data.frame':   3 obs. of  2 variables:
 #>  .. $ feature: chr  "aggregate_stability" "respiration" "soc"
 #>  .. $ weight : num  0.333 0.333 0.333
-#>  @ metadata:List of 7
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
+#>  @ metadata: List of 7
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:54 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -144,18 +166,19 @@ soilhealth_index_linear(d)
 #>  .. $ min_features      : int 2
 soilhealth_index_pca(d)
 #> <agriSoilHealth::SoilHealthIndex>
-#>  @ index   :'data.frame':    6 obs. of  4 variables:
+#>  @ index   : 'data.frame':   6 obs. of  5 variables:
 #>  .. $ sample_id        : chr  "S1" "S2" "S3" "S4" ...
 #>  .. $ soil_health_index: num  0.3 0.41 0.52 0.63 0.74 0.85
 #>  .. $ n_features       : num  3 3 3 3 3 3
 #>  .. $ completeness     : num  1 1 1 1 1 1
+#>  .. $ index_status     : chr  "ok" "ok" "ok" "ok" ...
 #>  @ method  : chr "weighted_mean"
-#>  @ weights :'data.frame':    3 obs. of  2 variables:
+#>  @ weights : 'data.frame':   3 obs. of  2 variables:
 #>  .. $ feature: chr  "aggregate_stability" "respiration" "soc"
 #>  .. $ weight : num  0.333 0.333 0.333
-#>  @ metadata:List of 7
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
+#>  @ metadata: List of 7
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:54 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -163,18 +186,19 @@ soilhealth_index_pca(d)
 #>  .. $ min_features      : int 2
 soilhealth_index_entropy(d)
 #> <agriSoilHealth::SoilHealthIndex>
-#>  @ index   :'data.frame':    6 obs. of  4 variables:
+#>  @ index   : 'data.frame':   6 obs. of  5 variables:
 #>  .. $ sample_id        : chr  "S1" "S2" "S3" "S4" ...
 #>  .. $ soil_health_index: num  0.268 0.383 0.498 0.612 0.727 ...
 #>  .. $ n_features       : num  3 3 3 3 3 3
 #>  .. $ completeness     : num  1 1 1 1 1 1
+#>  .. $ index_status     : chr  "ok" "ok" "ok" "ok" ...
 #>  @ method  : chr "weighted_mean"
-#>  @ weights :'data.frame':    3 obs. of  2 variables:
+#>  @ weights : 'data.frame':   3 obs. of  2 variables:
 #>  .. $ feature: chr  "aggregate_stability" "respiration" "soc"
 #>  .. $ weight : num  0.336 0.171 0.493
-#>  @ metadata:List of 7
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
+#>  @ metadata: List of 7
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:54 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -182,18 +206,19 @@ soilhealth_index_entropy(d)
 #>  .. $ min_features      : int 2
 soilhealth_index_fuzzy(d)
 #> <agriSoilHealth::SoilHealthIndex>
-#>  @ index   :'data.frame':    6 obs. of  4 variables:
+#>  @ index   : 'data.frame':   6 obs. of  5 variables:
 #>  .. $ sample_id        : chr  "S1" "S2" "S3" "S4" ...
 #>  .. $ soil_health_index: num  0.3 0.41 0.52 0.63 0.74 0.85
 #>  .. $ n_features       : num  3 3 3 3 3 3
 #>  .. $ completeness     : num  1 1 1 1 1 1
+#>  .. $ index_status     : chr  "ok" "ok" "ok" "ok" ...
 #>  @ method  : chr "fuzzy_membership_mean"
-#>  @ weights :'data.frame':    3 obs. of  2 variables:
+#>  @ weights : 'data.frame':   3 obs. of  2 variables:
 #>  .. $ feature: chr  "aggregate_stability" "respiration" "soc"
 #>  .. $ weight : num  0.333 0.333 0.333
-#>  @ metadata:List of 8
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
+#>  @ metadata: List of 8
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:54 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -202,18 +227,19 @@ soilhealth_index_fuzzy(d)
 #>  .. $ synthesis         : chr "fuzzy_membership_mean"
 soilhealth_index_topsis(d)
 #> <agriSoilHealth::SoilHealthIndex>
-#>  @ index   :'data.frame':    6 obs. of  4 variables:
+#>  @ index   : 'data.frame':   6 obs. of  5 variables:
 #>  .. $ sample_id        : chr  "S1" "S2" "S3" "S4" ...
 #>  .. $ soil_health_index: num  0 0.2 0.4 0.6 0.8 1
 #>  .. $ n_features       : num  3 3 3 3 3 3
 #>  .. $ completeness     : num  1 1 1 1 1 1
+#>  .. $ index_status     : chr  "ok" "ok" "ok" "ok" ...
 #>  @ method  : chr "topsis"
-#>  @ weights :'data.frame':    3 obs. of  2 variables:
+#>  @ weights : 'data.frame':   3 obs. of  2 variables:
 #>  .. $ feature: chr  "aggregate_stability" "respiration" "soc"
 #>  .. $ weight : num  0.333 0.333 0.333
-#>  @ metadata:List of 7
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
+#>  @ metadata: List of 7
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:54 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"
@@ -221,16 +247,17 @@ soilhealth_index_topsis(d)
 #>  .. $ min_features      : int 2
 soilhealth_index_custom(d, mean)
 #> <agriSoilHealth::SoilHealthIndex>
-#>  @ index   :'data.frame':    6 obs. of  4 variables:
+#>  @ index   : 'data.frame':   6 obs. of  5 variables:
 #>  .. $ sample_id        : chr  "S1" "S2" "S3" "S4" ...
 #>  .. $ soil_health_index: num  0.3 0.41 0.52 0.63 0.74 0.85
 #>  .. $ n_features       : num  3 3 3 3 3 3
 #>  .. $ completeness     : num  1 1 1 1 1 1
+#>  .. $ index_status     : chr  "ok" "ok" "ok" "ok" ...
 #>  @ method  : chr "custom"
-#>  @ weights :'data.frame':    0 obs. of  0 variables
-#>  @ metadata:List of 7
-#>  .. $ package_version   : chr "1.0.0"
-#>  .. $ created           : chr "2026-09-03 04:37:03 UTC"
+#>  @ weights : 'data.frame':   0 obs. of  0 variables
+#>  @ metadata: List of 7
+#>  .. $ package_version   : chr "1.2.0"
+#>  .. $ created           : chr "2026-12-23 03:01:54 UTC"
 #>  .. $ source            : chr "integrated_index"
 #>  .. $ provenance_version: int 1
 #>  .. $ level             : chr "indicator"

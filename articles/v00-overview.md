@@ -4,10 +4,10 @@
 
 A soil health value can only be interpreted correctly when the
 measurement, sampling unit, depth, analytical method, management
-context, and experimental design are known. For this reason, the first
-release of `agriSoilHealth` is not a Soil Quality Index calculator. It
-creates the scientific data objects that later reference, scoring,
-uncertainty, experimental, temporal, and spatial modules will use.
+context, and experimental design are known. For this reason,
+`agriSoilHealth` is not a Soil Quality Index calculator. It creates the
+scientific data objects that the reference, scoring, uncertainty,
+experimental, temporal, and spatial layers use.
 
 The intended long-term flow is:
 
@@ -23,13 +23,13 @@ sampling and design
   -> diagnosis and reporting
 ```
 
-Version 1.0.0 consolidates the workflow from data foundations through
+The workflow runs from data foundations through
 context/reference/scoring, MDS selection, soil-function aggregation,
 optional integrated synthesis, design-aware experimental inference,
-uncertainty and sensitivity, temporal monitoring, spatial analysis,
-biological/microbiological integration, diagnosis, reporting, and
-export. The stable release also freezes the public API, teaching data,
-and release-validation assets.
+uncertainty and sensitivity, an interpretation layer read against a
+declared practical threshold, a Bayesian layer, temporal monitoring,
+spatial analysis, biological/microbiological integration, diagnosis,
+reporting, and export.
 
 ## A deterministic teaching dataset
 
@@ -85,10 +85,10 @@ with(raw, table(indicator, unit))
 sh <- soilhealth_data(raw)
 soilhealth_metadata(sh)
 #> $package_version
-#> [1] "1.0.0"
+#> [1] "1.2.0"
 #> 
 #> $created
-#> [1] "2026-09-03 04:37:21 UTC"
+#> [1] "2026-12-23 03:02:11 UTC"
 #> 
 #> $source
 #> [1] "user"
@@ -152,10 +152,10 @@ design@repeated
 #> [1] TRUE
 design@metadata
 #> $package_version
-#> [1] "1.0.0"
+#> [1] "1.2.0"
 #> 
 #> $created
-#> [1] "2026-09-03 04:37:21 UTC"
+#> [1] "2026-12-23 03:02:11 UTC"
 #> 
 #> $source
 #> [1] "design"
@@ -268,11 +268,10 @@ registry[registry$name %in% c("bulk_density", "soc", "respiration"),
 #> 15  respiration biological mg CO2-C kg-1 d-1 respiration_specific      more
 ```
 
-The `direction` field remains interpretation metadata. Version 0.8.0
-retains the context-aware scoring behavior: `more` and `less` can be
-used for empirical percentile scoring after a reference population is
-declared, while `optimum` and `range` require explicit rules and
-context.
+The `direction` field remains interpretation metadata. Scoring is
+context-aware: `more` and `less` can be used for empirical percentile
+scoring after a reference population is declared, while `optimum` and
+`range` require explicit rules and context.
 
 Soil functions are stored separately from domains:
 
@@ -409,7 +408,7 @@ plan@recommendations
 #> [24] "Interpret soilhealth_drivers() as diagnostic attribution and limiting pressure, never as causal effect decomposition."                                                                                              
 #> [25] "Use soilhealth_provenance() and soilhealth_export() when moving results into manuscripts, external workflows, or other packages."                                                                                   
 #> [26] "Generate soilhealth_report() or soilhealth_dashboard() only from an auditable SoilHealthDiagnosis object so component profiles and provenance remain visible."                                                      
-#> [27] "For publication or audit, archive final typed objects, session information, random seeds, scoring/reference definitions, and the checksum of the validated 1.0.0 tarball."
+#> [27] "For publication or audit, archive final typed objects, session information, random seeds, scoring/reference definitions, and the checksum of the validated 1.2.0 tarball."
 ```
 
 The plan does not claim that one treatment is better. It identifies the
@@ -431,11 +430,45 @@ The package does not assume centimetres when the unit is absent.
 Optional `composite_id` and `subsample_id` preserve sampling hierarchy
 and should never be treated automatically as independent replicates.
 
-## Stable diagnosis and reporting in version 1.0.0
+## Diagnosis and reporting
 
-Version 1.0.0 retains explicit diagnosis, non-causal diagnostic
-attribution, limiting-component ranking, provenance extraction, standard
-tables and plots, portable reports, a static HTML dashboard, and
-interoperable export. An overall condition is never manufactured during
-diagnosis; it is reported only when an explicit integrated index is
-supplied.
+Diagnosis is explicit, non-causal diagnostic attribution,
+limiting-component ranking, provenance extraction, standard tables and
+plots, portable reports, a static HTML dashboard, and interoperable
+export. An overall condition is never manufactured during diagnosis; it
+is reported only when an explicit integrated index is supplied.
+
+## Scope and positioning: what this package is and is not
+
+`agriSoilHealth` is design-aware: the experimental or monitoring unit is
+declared before inference, subsamples are never silently treated as
+replication, uncertainty is propagated by resampling units (with
+declared interval calibration), results are read as function profiles
+and effects against an analyst-declared practical threshold, and an
+integrated index or categorical threshold exists only when the analyst
+asks for it. The table below states the neighbouring tools honestly;
+versions and licences are those declared on the official pages as
+indexed on 2026-12-22 and may have changed since. The full notes ship
+with the package
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+| Tool | What it does | Relation to this package |
+|----|----|----|
+| SQIpro (CRAN, 0.1.0, GPL \>= 3 as indexed 2026-12-22) | Single 0-1 Soil Quality Index by six methods (linear, regression, PCA, fuzzy, entropy, TOPSIS), PCA minimum data set, one-way ANOVA/Tukey | A catalogue of index recipes; overlapping index methods, but no declared experimental design, unit-level uncertainty propagation, monitoring/MDC, or Bayesian layer. One-way ANOVA ignores block and repeated-measure structure |
+| SMAF / Cornell CASH (frameworks and laboratory service; no official open R implementation confirmed in the 2026-12-22 review) | Non-linear scoring curves adjusted by site factors (SMAF); cumulative-normal scores by textural group, 0-100, unweighted mean (CASH) | Calibrated external benchmarks. This package ships no published curves and no universal thresholds, so there is no external benchmark to compare against; in exchange, no calibration from a dissimilar pedoclimatic context is imported silently |
+| aqp (CRAN, 2.3.3, GPL \>= 3 as indexed 2026-12-22) | Quantitative pedology: soil profile collections, horizon/depth handling, profile visualisation and classification | Complementary, not competing: profile structure belongs there, experimental soil-health inference here |
+
+Sources: SQIpro CRAN page
+<https://cran.rstudio.com/web/packages/SQIpro/index.html>; aqp CRAN page
+<https://cran.r-project.org/web/packages/aqp/index.html>; Cornell CASH
+manual/report materials
+<https://www.css.cornell.edu/extension/soil-health/report.pdf>; OECD and
+Joint Research Centre (2008), *Handbook on Constructing Composite
+Indicators*, for the Monte Carlo uncertainty discipline.
+
+What the package refuses to do, and the cost: no universal index or
+thresholds (conclusions stay relative to a declared reference), no
+invented regional scoring curves (local calibration is the analyst’s
+declared work), no causal reading of diagnostic attribution (drivers are
+descriptive), and no interval or posterior promise beyond the executed
+calibration numbers declared in the uncertainty and Bayesian vignettes.

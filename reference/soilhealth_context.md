@@ -9,7 +9,8 @@ generated.
 ``` r
 soilhealth_context(
   x,
-  variables = c("soil_class", "texture", "depth_top", "depth_bottom", "depth_unit", "crop", "system", "site"),
+  variables = c("soil_class", "texture", "depth_top", "depth_bottom",
+                "depth_unit", "crop", "system", "site"),
   require = NULL
 )
 ```
@@ -32,6 +33,26 @@ soilhealth_context(
 
 A data frame reporting availability, missingness, and distinct-value
 counts.
+
+## References
+
+Soil Management Assessment Framework (SMAF) literature: indicator
+selection, non-linear scoring curves adjusted by site factors, and
+integration into an index; reviewed in the reference notes shipped with
+the package.
+
+Cornell Soil Health Program. *Comprehensive Assessment of Soil Health
+(CASH) manual and report materials*. Cornell University.
+<https://www.css.cornell.edu/extension/soil-health/report.pdf>
+
+Method notes and the full reference list ship with the package in
+`inst/REFERENCE_NOTES.md`
+(`system.file("REFERENCE_NOTES.md", package = "agriSoilHealth")`).
+
+## See also
+
+[soilhealth_reference](https://wep69.github.io/agriSoilHealth/reference/soilhealth_reference.md),
+[soilhealth_scoring](https://wep69.github.io/agriSoilHealth/reference/soilhealth_scoring.md)
 
 ## Examples
 
