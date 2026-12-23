@@ -44,7 +44,7 @@ soilhealth_metadata(x)
 #> [1] "1.2.0"
 #> 
 #> $created
-#> [1] "2026-12-23 03:14:46 UTC"
+#> [1] "2026-12-23 03:19:10 UTC"
 #> 
 #> $source
 #> [1] "user"
@@ -533,9 +533,9 @@ fit_repeated <- soilhealth_repeated(
 )
 soilhealth_anova(fit_repeated)
 #>             term numDF denDF     F-value      p-value
-#> 1    (Intercept)     1     9 67967.96745 0.000000e+00
+#> 1    (Intercept)     1     9 67967.96791 0.000000e+00
 #> 2      treatment     2     9   724.85112 1.138259e-10
-#> 3           time     1     9   402.60171 8.823592e-09
+#> 3           time     1     9   402.60170 8.823592e-09
 #> 4 treatment:time     2     9    65.96167 4.204052e-06
 ```
 
@@ -829,7 +829,7 @@ soilhealth_provenance(diagnosis)
 #> 13                          uncertainty_aligned
 #>                                value
 #> 1                              1.2.0
-#> 2            2026-12-23 03:14:47 UTC
+#> 2            2026-12-23 03:19:11 UTC
 #> 3               integrated_diagnosis
 #> 4                                  1
 #> 5                          sample_id
@@ -1064,13 +1064,13 @@ soilhealth_report(diagnosis, format = "markdown", file = report_md,
 #>  ..  ..$ below_threshold      : logi [1:72] TRUE TRUE TRUE TRUE TRUE TRUE ...
 #>  .. $ uncertainty:'data.frame':  0 obs. of  0 variables
 #>  @ files   : 'data.frame':   1 obs. of  3 variables:
-#>  .. $ path  : chr "/tmp/RtmpnBXvjj/soil-health-report-23a01568ff26.md"
+#>  .. $ path  : chr "/tmp/RtmpXFcnwR/soil-health-report-2345708dfad8.md"
 #>  .. $ format: chr "markdown"
 #>  .. $ exists: logi TRUE
 #>  @ format  : chr "markdown"
 #>  @ metadata: List of 6
 #>  .. $ package_version    : chr "1.2.0"
-#>  .. $ created            : chr "2026-12-23 03:14:50 UTC"
+#>  .. $ created            : chr "2026-12-23 03:19:13 UTC"
 #>  .. $ source             : chr "diagnostic_report"
 #>  .. $ provenance_version : int 1
 #>  .. $ title              : chr "agriSoilHealth diagnostic report"
@@ -1140,13 +1140,13 @@ soilhealth_report(diagnosis, format = "html", file = report_html,
 #>  ..  ..$ below_threshold      : logi [1:72] TRUE TRUE TRUE TRUE TRUE TRUE ...
 #>  .. $ uncertainty:'data.frame':  0 obs. of  0 variables
 #>  @ files   : 'data.frame':   1 obs. of  3 variables:
-#>  .. $ path  : chr "/tmp/RtmpnBXvjj/soil-health-report-23a043a4a081.html"
+#>  .. $ path  : chr "/tmp/RtmpXFcnwR/soil-health-report-2345501cb8bf.html"
 #>  .. $ format: chr "html"
 #>  .. $ exists: logi TRUE
 #>  @ format  : chr "html"
 #>  @ metadata: List of 6
 #>  .. $ package_version    : chr "1.2.0"
-#>  .. $ created            : chr "2026-12-23 03:14:51 UTC"
+#>  .. $ created            : chr "2026-12-23 03:19:13 UTC"
 #>  .. $ source             : chr "diagnostic_report"
 #>  .. $ provenance_version : int 1
 #>  .. $ title              : chr "agriSoilHealth diagnostic report"
@@ -1190,13 +1190,13 @@ soilhealth_dashboard(diagnosis, file = dashboard_file, overwrite = TRUE)
 #>  ..  ..$ interpretation       : chr [1:72] "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" "diagnostic_attribution_not_causal" ...
 #>  ..  ..$ below_threshold      : logi [1:72] TRUE TRUE TRUE TRUE TRUE TRUE ...
 #>  @ files   : 'data.frame':   1 obs. of  3 variables:
-#>  .. $ path  : chr "/tmp/RtmpnBXvjj/soil-health-dashboard-23a02769cde7.html"
+#>  .. $ path  : chr "/tmp/RtmpXFcnwR/soil-health-dashboard-23456d9e040b.html"
 #>  .. $ format: chr "dashboard"
 #>  .. $ exists: logi TRUE
 #>  @ format  : chr "dashboard"
 #>  @ metadata: List of 7
 #>  .. $ package_version   : chr "1.2.0"
-#>  .. $ created           : chr "2026-12-23 03:14:51 UTC"
+#>  .. $ created           : chr "2026-12-23 03:19:14 UTC"
 #>  .. $ source            : chr "diagnostic_dashboard"
 #>  .. $ provenance_version: int 1
 #>  .. $ title             : chr "agriSoilHealth diagnostic dashboard"
@@ -1208,13 +1208,13 @@ soilhealth_export(diagnosis, export_dir, format = "csv_bundle",
 #>  @ sections: list()
 #>  @ tables  : list()
 #>  @ files   : 'data.frame':   6 obs. of  3 variables:
-#>  .. $ path  : chr  "/tmp/RtmpnBXvjj/soil-health-export-23a03bef6c01/diagnosis.csv" "/tmp/RtmpnBXvjj/soil-health-export-23a03bef6c01/components.csv" "/tmp/RtmpnBXvjj/soil-health-export-23a03bef6c01/drivers.csv" "/tmp/RtmpnBXvjj/soil-health-export-23a03bef6c01/limitations.csv" ...
+#>  .. $ path  : chr  "/tmp/RtmpXFcnwR/soil-health-export-2345750b3fe/diagnosis.csv" "/tmp/RtmpXFcnwR/soil-health-export-2345750b3fe/components.csv" "/tmp/RtmpXFcnwR/soil-health-export-2345750b3fe/drivers.csv" "/tmp/RtmpXFcnwR/soil-health-export-2345750b3fe/limitations.csv" ...
 #>  .. $ format: chr  "csv" "csv" "csv" "csv" ...
 #>  .. $ exists: logi  TRUE TRUE TRUE TRUE TRUE TRUE
 #>  @ format  : chr "export_bundle"
 #>  @ metadata: List of 5
 #>  .. $ package_version   : chr "1.2.0"
-#>  .. $ created           : chr "2026-12-23 03:14:51 UTC"
+#>  .. $ created           : chr "2026-12-23 03:19:14 UTC"
 #>  .. $ source            : chr "interoperability_export"
 #>  .. $ provenance_version: int 1
 #>  .. $ export_format     : chr "csv_bundle"
@@ -1223,13 +1223,13 @@ soilhealth_export(diagnosis, export_rds, format = "rds", overwrite = TRUE)
 #>  @ sections: list()
 #>  @ tables  : list()
 #>  @ files   : 'data.frame':   1 obs. of  3 variables:
-#>  .. $ path  : chr "/tmp/RtmpnBXvjj/soil-health-diagnosis-23a02541e8c2.rds"
+#>  .. $ path  : chr "/tmp/RtmpXFcnwR/soil-health-diagnosis-234515453894.rds"
 #>  .. $ format: chr "rds"
 #>  .. $ exists: logi TRUE
 #>  @ format  : chr "export_bundle"
 #>  @ metadata: List of 5
 #>  .. $ package_version   : chr "1.2.0"
-#>  .. $ created           : chr "2026-12-23 03:14:51 UTC"
+#>  .. $ created           : chr "2026-12-23 03:19:14 UTC"
 #>  .. $ source            : chr "interoperability_export"
 #>  .. $ provenance_version: int 1
 #>  .. $ export_format     : chr "rds"

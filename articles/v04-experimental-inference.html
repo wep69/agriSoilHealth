@@ -146,7 +146,7 @@ than silently switching among sums-of-squares conventions.</p>
 <code class="sourceCode R"><span><span class="va">diag</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/soilhealth_inference.html">soilhealth_model_diagnostics</a></span><span class="op">(</span><span class="va">fit_2027</span><span class="op">)</span></span>
 <span><span class="va">diag</span><span class="op">$</span><span class="va">metrics</span></span>
 <span><span class="co">#&gt;    n residual_mean residual_sd      rmse max_abs_standardized_residual</span></span>
-<span><span class="co">#&gt; 1 18 -3.012237e-18   0.0506055 0.0491797                      1.963739</span></span>
+<span><span class="co">#&gt; 1 18 -2.657801e-19   0.0506055 0.0491797                      1.963739</span></span>
 <span><span class="co">#&gt;   max_leverage max_cooks_distance</span></span>
 <span><span class="co">#&gt; 1    0.4444444          0.3856272</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">diag</span><span class="op">$</span><span class="va">observations</span><span class="op">)</span></span>
@@ -328,10 +328,10 @@ correlation explicitly.</p>
 <span>  <span class="fu"><a href="../reference/soilhealth_inference.html">soilhealth_anova</a></span><span class="op">(</span><span class="va">repeated_ar1</span>, type <span class="op">=</span> <span class="st">"marginal"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="co">#&gt;             term numDF denDF     F-value      p-value</span></span>
-<span><span class="co">#&gt; 1    (Intercept)     1    45 15637.81668 0.000000e+00</span></span>
-<span><span class="co">#&gt; 2      treatment     2    15    94.32511 3.191888e-09</span></span>
+<span><span class="co">#&gt; 1    (Intercept)     1    45 15637.81642 0.000000e+00</span></span>
+<span><span class="co">#&gt; 2      treatment     2    15    94.32511 3.191889e-09</span></span>
 <span><span class="co">#&gt; 3           time     3    45   155.98051 0.000000e+00</span></span>
-<span><span class="co">#&gt; 4 treatment:time     6    45  1098.64269 0.000000e+00</span></span></code></pre></div>
+<span><span class="co">#&gt; 4 treatment:time     6    45  1098.64273 0.000000e+00</span></span></code></pre></div>
 <p>AR(1) is not automatically better than compound symmetry. The
 selected covariance structure should be justified from measurement
 spacing, biological expectations, diagnostics, and model comparison
@@ -415,7 +415,7 @@ appropriate.</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/soilhealth_inference.html">soilhealth_anova</a></span><span class="op">(</span><span class="va">mv_fit</span>, test <span class="op">=</span> <span class="st">"Pillai"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;        term Df   Pillai  approx F num Df den Df       Pr(&gt;F)</span></span>
-<span><span class="co">#&gt; 1 treatment  2 1.818059 49.962997      4     20 3.916516e-10</span></span>
+<span><span class="co">#&gt; 1 treatment  2 1.818059 49.963002      4     20 3.916513e-10</span></span>
 <span><span class="co">#&gt; 2     block  5 1.385696  4.511433     10     20 2.034808e-03</span></span>
 <span><span class="co">#&gt; 3 Residuals 10       NA        NA     NA     NA           NA</span></span></code></pre></div>
 <p>MANOVA does not remove the need for indicator-level interpretation.

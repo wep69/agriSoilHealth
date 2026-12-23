@@ -277,7 +277,7 @@ soilhealth_anova(m)
 soilhealth_model_diagnostics(m)
 #> $metrics
 #>    n residual_mean residual_sd       rmse max_abs_standardized_residual
-#> 1 12  6.944541e-18  0.09923953 0.09501462                      2.104939
+#> 1 12   4.29841e-18  0.09923953 0.09501462                      2.104939
 #>   max_leverage max_cooks_distance
 #> 1          0.5          0.7384615
 #> 
@@ -291,7 +291,7 @@ soilhealth_model_diagnostics(m)
 #> 6  15.26667  1.333333e-01             1.4032928      0.5   3.282051e-01
 #> 7  12.42500  7.500000e-02             0.7893522      0.5   1.038462e-01
 #> 8  14.27500 -7.500000e-02            -0.7893522      0.5   1.038462e-01
-#> 9  15.80000  1.474581e-15             0.0000000      0.5   4.014258e-29
+#> 9  15.80000  1.446289e-15             0.0000000      0.5   3.861695e-29
 #> 10 12.05833 -5.833333e-02            -0.6139406      0.5   6.282051e-02
 #> 11 13.90833 -8.333333e-03            -0.0877058      0.5   1.282051e-03
 #> 12 15.43333  6.666667e-02             0.7016464      0.5   8.205128e-02
@@ -356,7 +356,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  @ fit          :List of 18
 #>  .. $ modelStruct :List of 1
 #>  ..  ..$ reStruct:List of 2
-#>  ..  .. ..$ whole_plot:'pdLogChol' with matrix num [1, 1] 3.38e-10
+#>  ..  .. ..$ whole_plot:'pdLogChol' with matrix num [1, 1] 3.01e-10
 #>  ..  .. .. ..- attr(*, "dimnames")=List of 2
 #>  ..  .. .. .. ..$ : chr "(Intercept)"
 #>  ..  .. .. .. ..$ : chr "(Intercept)"
@@ -401,7 +401,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  ..  .. .. ..- attr(*, "dimnames")=List of 2
 #>  ..  .. .. .. ..$ : chr [1:4] "A" "B" "C" "D"
 #>  ..  .. .. .. ..$ : chr "(Intercept)"
-#>  ..  .. ..$ whole_plot: num [1:8, 1] 5.95e-12 -3.75e-11 -6.49e-12 -3.98e-11 -5.72e-12 ...
+#>  ..  .. ..$ whole_plot: num [1:8, 1] 5.29e-12 -3.34e-11 -5.78e-12 -3.54e-11 -5.08e-12 ...
 #>  ..  .. .. ..- attr(*, "dimnames")=List of 2
 #>  ..  .. .. .. ..$ : chr [1:8] "A/1" "A/2" "B/1" "B/2" ...
 #>  ..  .. .. .. ..$ : chr "(Intercept)"
@@ -410,13 +410,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  ..  .. ..$ : chr [1:6] "(Intercept)" "whole_trtB" "sub_trtS2" "sub_trtS3" ...
 #>  ..  .. ..$ : chr [1:6] "(Intercept)" "whole_trtB" "sub_trtS2" "sub_trtS3" ...
 #>  .. $ sigma       : num 0.0969
-#>  .. $ apVar       : num [1:3, 1:3] 1.00e+05 1.69 1.95e-01 1.69 3.72e-01 ...
-#>  ..  ..- attr(*, "dimnames")=List of 2
-#>  ..  .. ..$ : chr [1:3] "reStruct.whole_plot" "reStruct.block" "lSigma"
-#>  ..  .. ..$ : chr [1:3] "reStruct.whole_plot" "reStruct.block" "lSigma"
-#>  ..  ..- attr(*, "Pars")= Named num [1:3] -13.24 -2.86 -2.33
-#>  ..  .. ..- attr(*, "names")= chr [1:3] "reStruct.whole_plot" "reStruct.block" "lSigma"
-#>  ..  ..- attr(*, "natural")= logi TRUE
+#>  .. $ apVar       : chr "Non-positive definite approximate variance-covariance"
 #>  .. $ logLik      : num 10.6
 #>  .. $ numIter     : NULL
 #>  .. $ groups      :'data.frame': 24 obs. of  2 variables:
@@ -433,7 +427,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  ..  .. ..- attr(*, "order")= int [1:3] 1 1 2
 #>  ..  .. ..- attr(*, "intercept")= int 1
 #>  ..  .. ..- attr(*, "response")= int 1
-#>  ..  .. ..- attr(*, ".Environment")=<environment: 0x5624c6858080> 
+#>  ..  .. ..- attr(*, ".Environment")=<environment: 0x560fc21a4140> 
 #>  ..  .. ..- attr(*, "predvars")= language list(value, whole_trt, sub_trt)
 #>  ..  .. ..- attr(*, "dataClasses")= Named chr [1:3] "numeric" "factor" "factor"
 #>  ..  .. .. ..- attr(*, "names")= chr [1:3] "value" "whole_trt" "sub_trt"
@@ -457,7 +451,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  ..  .. ..$ whole_trt        : int 2
 #>  ..  .. ..$ sub_trt          : int [1:2] 3 4
 #>  ..  .. ..$ whole_trt:sub_trt: int [1:2] 5 6
-#>  ..  ..- attr(*, "varFixFact")= num [1:6, 1:6] -0.0348 -0.0198 -0.014 -0.0242 -0.014 ...
+#>  ..  ..- attr(*, "varFixFact")= num [1:6, 1:6] -0.0348 -0.0198 -0.014 -0.0242 0.014 ...
 #>  .. $ na.action   : NULL
 #>  .. $ data        :'data.frame': 24 obs. of  8 variables:
 #>  ..  ..$ block     : Factor w/ 4 levels "A","B","C","D": 1 2 3 4 1 2 3 4 1 2 ...
@@ -505,7 +499,7 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #>  .. $ p-value: num  0.00 1.36e-04 7.64e-10 5.53e-04
 #>  @ metadata     : List of 12
 #>  .. $ package_version   : chr "1.2.0"
-#>  .. $ created           : chr "2026-12-23 03:13:32 UTC"
+#>  .. $ created           : chr "2026-12-23 03:18:09 UTC"
 #>  .. $ source            : chr "splitplot_model"
 #>  .. $ provenance_version: int 1
 #>  .. $ design            : list()

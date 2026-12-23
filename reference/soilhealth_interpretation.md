@@ -272,6 +272,6 @@ traj <- data.frame(
 )
 soilhealth_plot_trajectory(traj, ylab = "Soil-health index (score units)")
 dev.off()
-#> agg_record_1d2274a22ab6 
+#> agg_record_1cc76efe447d 
 #>                       2 
 ```

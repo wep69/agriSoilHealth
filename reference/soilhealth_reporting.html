@@ -193,7 +193,7 @@ package = "agriSoilHealth")</code>).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 13                          uncertainty_aligned</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                value</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                              1.2.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2            2026-12-23 03:13:35 UTC</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2            2026-12-23 03:18:11 UTC</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3               integrated_diagnosis</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4                                  1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5                          sample_id</span>
@@ -209,7 +209,7 @@ package = "agriSoilHealth")</code>).</p>
 <span class="r-in"><span><span class="fu">soilhealth_plot</span><span class="op">(</span><span class="va">d</span>, <span class="st">"profile"</span>, id <span class="op">=</span> <span class="st">"A"</span>, threshold <span class="op">=</span> <span class="fl">0.50</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">soilhealth_plot</span><span class="op">(</span><span class="va">d</span>, <span class="st">"limitations"</span>, id <span class="op">=</span> <span class="st">"A"</span>, top_n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html" class="external-link">dev.off</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> agg_record_1d22461735e4 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> agg_record_1cc7498dd34e </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                       2 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
@@ -226,19 +226,19 @@ package = "agriSoilHealth")</code>).</p>
 <span class="r-in"><span><span class="fu">soilhealth_report</span><span class="op">(</span><span class="va">d</span>, format <span class="op">=</span> <span class="st">"markdown"</span>,</span></span>
 <span class="r-in"><span>  file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"report.md"</span><span class="op">)</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">@</span><span class="va">files</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                               path   format exists</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 /tmp/RtmprXO1lL/agriSoilHealth-example/report.md markdown   TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 /tmp/Rtmp2I4Mre/agriSoilHealth-example/report.md markdown   TRUE</span>
 <span class="r-in"><span><span class="fu">soilhealth_dashboard</span><span class="op">(</span><span class="va">d</span>, file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"dashboard.html"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">@</span><span class="va">files</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                    path    format exists</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 /tmp/RtmprXO1lL/agriSoilHealth-example/dashboard.html dashboard   TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 /tmp/Rtmp2I4Mre/agriSoilHealth-example/dashboard.html dashboard   TRUE</span>
 <span class="r-in"><span><span class="fu">soilhealth_export</span><span class="op">(</span><span class="va">d</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"bundle"</span><span class="op">)</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">@</span><span class="va">files</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                                path   format</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/diagnosis.csv      csv</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2      /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/components.csv      csv</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3         /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/drivers.csv      csv</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/limitations.csv      csv</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5      /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/provenance.csv      csv</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 /tmp/RtmprXO1lL/agriSoilHealth-example/bundle/EXPORT_MANIFEST.txt manifest</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       /tmp/Rtmp2I4Mre/agriSoilHealth-example/bundle/diagnosis.csv      csv</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      /tmp/Rtmp2I4Mre/agriSoilHealth-example/bundle/components.csv      csv</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         /tmp/Rtmp2I4Mre/agriSoilHealth-example/bundle/drivers.csv      csv</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     /tmp/Rtmp2I4Mre/agriSoilHealth-example/bundle/limitations.csv      csv</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5      /tmp/Rtmp2I4Mre/agriSoilHealth-example/bundle/provenance.csv      csv</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 /tmp/Rtmp2I4Mre/agriSoilHealth-example/bundle/EXPORT_MANIFEST.txt manifest</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   exists</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2   TRUE</span>

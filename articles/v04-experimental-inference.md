@@ -99,7 +99,7 @@ silently switching among sums-of-squares conventions.
 diag <- soilhealth_model_diagnostics(fit_2027)
 diag$metrics
 #>    n residual_mean residual_sd      rmse max_abs_standardized_residual
-#> 1 18 -3.012237e-18   0.0506055 0.0491797                      1.963739
+#> 1 18 -2.657801e-19   0.0506055 0.0491797                      1.963739
 #>   max_leverage max_cooks_distance
 #> 1    0.4444444          0.3856272
 tail(diag$observations)
@@ -306,10 +306,10 @@ if (requireNamespace("nlme", quietly = TRUE)) {
   soilhealth_anova(repeated_ar1, type = "marginal")
 }
 #>             term numDF denDF     F-value      p-value
-#> 1    (Intercept)     1    45 15637.81668 0.000000e+00
-#> 2      treatment     2    15    94.32511 3.191888e-09
+#> 1    (Intercept)     1    45 15637.81642 0.000000e+00
+#> 2      treatment     2    15    94.32511 3.191889e-09
 #> 3           time     3    45   155.98051 0.000000e+00
-#> 4 treatment:time     6    45  1098.64269 0.000000e+00
+#> 4 treatment:time     6    45  1098.64273 0.000000e+00
 ```
 
 AR(1) is not automatically better than compound symmetry. The selected
@@ -401,7 +401,7 @@ mv_fit <- soilhealth_multivariate(
 )
 soilhealth_anova(mv_fit, test = "Pillai")
 #>        term Df   Pillai  approx F num Df den Df       Pr(>F)
-#> 1 treatment  2 1.818059 49.962997      4     20 3.916516e-10
+#> 1 treatment  2 1.818059 49.963002      4     20 3.916513e-10
 #> 2     block  5 1.385696  4.511433     10     20 2.034808e-03
 #> 3 Residuals 10       NA        NA     NA     NA           NA
 ```
